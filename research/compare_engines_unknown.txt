@@ -1,0 +1,30 @@
+Synthetic, 10 cases per scenario (unknown pixel scale): correct/wrong/no model (* incl. crashes), median err [ref px], median ms
+scenario                                          back                      engine
+1 few stars                             5/0/5 0.37 325               8/0/2 0.38 69
+2 normal density                       10/0/0 0.51 189             10/0/0 0.51 152
+3 many stars                           10/0/0 0.71 424             10/0/0 0.71 261
+4 few, ref 10x                          1/0/9 0.25 456               5/0/5 0.52 72
+5 normal, ref 10x                      10/0/0 0.47 180             10/0/0 0.47 180
+6 many, ref 10x                        10/0/0 0.57 210             10/0/0 0.57 223
+7 cluster in field                     10/0/0 0.47 265              10/0/0 0.47 90
+8 cluster outside field                1/0/9 0.46 6215              10/0/0 0.52 83
+9 coverage 50%                         10/0/0 0.49 106              10/0/0 0.48 99
+10 coverage 25%                        4/0/6 0.53 2804              9/0/1 0.52 196
+11 coverage 10%                          0/0/10 - 4139              4/0/6 0.53 551
+12 shallow ref -3 mag                   10/0/0 0.54 70              10/0/0 0.54 74
+13 deep ref +2 mag                     10/0/0 0.30 191             10/0/0 0.30 169
+14 other band                          10/0/0 0.48 178             10/0/0 0.47 141
+15 saturated                           10/0/0 0.54 226             10/0/0 0.54 239
+16 false detections 10%                10/0/0 0.58 159             10/0/0 0.58 140
+17 pixscale 1% off                     10/0/0 0.53 129             10/0/0 0.53 114
+18 pixscale 3% off                     10/0/0 0.51 131             10/0/0 0.51 106
+19 pixscale 6% off                     10/0/0 0.53 106              10/0/0 0.53 80
+20 distortion 0.5%                     10/0/0 0.53 100              10/0/0 0.52 86
+21 holes 20%                            10/0/0 0.50 96              10/0/0 0.51 91
+22 elongated 1:4                       10/0/0 0.54 102              10/0/0 0.53 55
+23a unrelated, few                     0 false, 376 ms              0 false, 83 ms
+23b unrelated, normal                 0 false, 2133 ms             0 false, 244 ms
+23c unrelated, many                   0 false, 8196 ms             0 false, 850 ms
+24 mirror                               10/0/0 0.58 79              10/0/0 0.59 74
+all related                          191/0/39 0.52 164           216/0/14 0.51 111
+back: total 173.1 s, mean 752 ms; engine: total 48.9 s, mean 213 ms;

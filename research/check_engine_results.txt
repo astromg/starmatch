@@ -1,0 +1,16 @@
+scenario                    old schedule        new engine   success [median ms]
+full                         100% [  41]       100% [  25]
+small 1/16                    87% [  16]       100% [  17]
+small 1/36                    37% [  40]        93% [ 419]
+few 10                        83% [  11]        93% [  12]
+few 8                         78% [  12]        78% [  13]
+few 6                         70% [  45]        70% [  42]
+overlap 50%                  100% [  20]       100% [  17]
+overlap 25%                  100% [  17]       100% [  16]
+overlap 10%                   73% [  14]        73% [  23]
+Gaia-like                    100% [  25]       100% [  18]
+Gaia-like small+sat           80% [  13]       100% [  16]
+Gaia-like few 12              83% [  32]        90% [  31]
+TOTAL                          595/720           659/720  
+FALSE matches                 0/420 [  41]        0/420 [ 165]
+  max rejection time             243 ms             6808 ms   

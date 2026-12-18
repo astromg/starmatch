@@ -1,230 +1,315 @@
-"""Readers for star catalogues (daophot formats, plain text) and ``.xytr`` files."""
+"""Star files (daophot, field, reference), ``.wcs`` files (text FITS header), reference catalogue download."""
 
 from __future__ import annotations
 
-import os
+import logging
+import re  # claude
+from io import BytesIO  # claude
 from pathlib import Path
 
+import astropy.units as u
 import numpy as np
+import requests
+from astropy.coordinates import Angle, SkyCoord
+from astropy.io import fits
+from astropy.table import Table
+from astropy.wcs import WCS
+from astroquery.exceptions import RemoteServiceError  # claude
+from astroquery.vizier import Vizier
 
-from .transform import XYTransform
+log = logging.getLogger(__name__)
 
-DAOPHOT_HEADER_LINES = 3
-# daophot photometry files with one line per star: ID X Y MAG ...
-DAOPHOT_SINGLE_LINE = {".out", ".coo", ".lst", ".als", ".nst", ".mag", ".pk"}
-
-
-def _rows(path, skip: int = 0, comment: str = "#"):
-    """Yield split, non-empty, non-comment lines after skipping ``skip`` header lines."""
-    with open(path) as f:
-        for i, line in enumerate(f):
-            if i < skip:
-                continue
-            parts = line.split()
-            if parts and not parts[0].startswith(comment):
-                yield parts
-
-
-def read_daophot_ap(path):
-    """Read a daophot ``.ap`` file (two lines per star: values, errors).
-
-    Returns ``(data, errors)`` as lists of columns (strings), like the legacy ``loadap``.
-    """
-    rows = list(_rows(path, skip=DAOPHOT_HEADER_LINES))
-    data = list(zip(*rows[0::2]))
-    errors = list(zip(*rows[1::2]))
-    return data, errors
+DAOPHOT_FILES_EXTENSIONS = [".coo", ".ap", ".als", ".out", ".nst", ".pk"]
+CATALOG_RADIUS_STEPS = [5, 10, 15, 20, 30, 45, 60, 90, 120]   # arcmin
+# claude: CDS na koncu (awaria od 11.2026), dodany mirror IDIA
+VIZIER_SERVERS = ["vizier.cfa.harvard.edu", "vizier.idia.ac.za", "vizier.cds.unistra.fr"]
+GAIA_SERVER = "https://gea.esac.esa.int/tap-server/tap/sync"  # claude
+REF_CATALOG = {"name": "I/355/gaiadr3", "band": "G", "epoch": 2016.0,
+               "columns" : {
+                   "id" : "Source",
+                   "ra" : "RA_ICRS",
+                   "dec" : "DE_ICRS",
+                   "mag" : "Gmag",
+                   "pmra": "pmRA",
+                   "pmdec": "pmDE",
+                    }
+               }
 
 
-def read_columns(path, skip: int = 0):
-    """Read a whitespace-separated text file and return a list of columns (strings)."""
-    return list(zip(*_rows(path, skip=skip)))
+# --------------------------------------------------------------------------- wcs
 
 
-class Catalog(tuple):
-    """Star list: behaves like the tuple ``(x, y, mag)``, plus optional ``id`` and ``path``.
-
-    ``x, y, m = catalog`` works as for a plain tuple.
-    """
-
-    def __new__(cls, x, y, mag, id=None, path=None):  # noqa: A002
-        obj = super().__new__(cls, (np.asarray(x, float), np.asarray(y, float), np.asarray(mag, float)))
-        obj.id = None if id is None else np.asarray(id)
-        obj.path = path
-        return obj
-
-    x = property(lambda self: self[0])
-    y = property(lambda self: self[1])
-    mag = property(lambda self: self[2])
-
-    def __repr__(self):
-        src = f", path={os.fspath(self.path)!r}" if self.path is not None else ""
-        return f"Catalog({len(self.x)} stars{src})"
-
-
-def _ids(col):
-    try:
-        return np.asarray(col, dtype=np.int64)
-    except ValueError:
-        return np.asarray(col)
-
-
-def load_catalog(path, fmt: str | None = None, columns=(1, 2, 3), id_column: int | None = 0) -> Catalog:
-    """Load star positions and magnitudes from a catalogue file.
-
-    The format is chosen from the file extension (or ``fmt``):
-
-    * ``.ap``  - daophot aperture photometry (two lines per star),
-    * ``.out``, ``.coo``, ``.lst``, ``.als``, ... - daophot, one line per star,
-    * anything else - plain text; ``#`` comments are skipped.
-
-    ``columns`` are the 0-based indices of x, y and magnitude and ``id_column`` the index of the
-    star ID (``None`` = no IDs). Daophot default: ``ID X Y MAG``.
-
-    Returns a :class:`Catalog` - unpacks as ``x, y, mag`` (float arrays); ``.id`` holds star IDs.
-    """
-    ext = (fmt or Path(path).suffix).lower()
-    if not ext.startswith("."):
-        ext = "." + ext
-    if ext == ".ap":
-        cols, _ = read_daophot_ap(path)
-    elif ext in DAOPHOT_SINGLE_LINE:
-        cols = read_columns(path, skip=DAOPHOT_HEADER_LINES)
-    else:
-        cols = read_columns(path)
-    if not cols:
-        raise ValueError(f"no stars found in {path}")
-    ix, iy, im = columns
-    ids = _ids(cols[id_column]) if id_column is not None else None
-    return Catalog(cols[ix], cols[iy], cols[im], id=ids, path=path)
-
-
-# --------------------------------------------------------------------------- xytr
-
-
-def save_xytr(path, transform: XYTransform) -> Path:
-    """Save transformation coefficients to an ``.xytr`` text file."""
-
-    def fmt(p):
-        return "".join(repr(float(v)) + " " for v in p)
-
-    txt = (
-        f"# reference={transform.reference} field={transform.field}\n"
-        "# x' = px[0] + px[1] * x + px[2] * y + px[3] * x*y + px[4] * x*x + px[5] * y*y\n"
-        "# y' = py[0] + py[1] * x + py[2] * y + py[3] * x*y + py[4] * x*x + py[5] * y*y\n"
-        "# Field to Reference\n"
-        f"F2R Px=  {fmt(transform.fr_x)}\n"
-        f"F2R Py=  {fmt(transform.fr_y)}\n"
-        "# Reference to Field\n"
-        f"R2F Px=  {fmt(transform.rf_x)}\n"
-        f"R2F Py=  {fmt(transform.rf_y)}\n"
-    )
+def save_wcs(path, wcs: WCS) -> Path:
+    """Save a WCS (``match``/``match_sky`` result ``.wcs``) as a text FITS header; SIP kept (``relax=True``)."""
     path = Path(path)
-    path.write_text(txt)
+    wcs.to_header(relax=True).totextfile(path, overwrite=True)
     return path
 
 
-def load_xytr(path) -> XYTransform:
-    """Load transformation coefficients from an ``.xytr`` file."""
-    ref = field = None
-    coeffs = {}
-    with open(path) as f:
-        for line in f:
-            if "reference=" in line:
-                ref = line.split("reference=")[1].split()[0]
-            if "field=" in line:
-                field = line.split("field=")[1].split()[0]
-            for key in ("F2R Px=", "F2R Py=", "R2F Px=", "R2F Py="):
-                if line.startswith(key):
-                    coeffs[key] = np.array(line.split("=")[1].split(), dtype=float)
-    return XYTransform(
-        fr_x=coeffs["F2R Px="],
-        fr_y=coeffs["F2R Py="],
-        rf_x=coeffs["R2F Px="],
-        rf_y=coeffs["R2F Py="],
-        reference=ref,
-        field=field,
-    )
+def load_wcs(path) -> WCS:
+    """Read a WCS saved by :func:`save_wcs` (or any text FITS header)."""
+    return WCS(fits.Header.fromtextfile(path))
 
 
-def default_xytr_path(field_path) -> Path:
-    """``dir/field.ap`` -> ``dir/field.xytr``."""
-    return Path(field_path).with_suffix(".xytr")
-
-
-# ------------------------------------------------------------- legacy API (v0.0)
-
-
-def loadap(file):
-    """Legacy: ``dane, bledy = loadap('x.ap')``."""
-    return read_daophot_ap(file)
-
-
-def loadout(file):
-    """Legacy: ``dane = loadout('x.out')``."""
-    return read_columns(file, skip=DAOPHOT_HEADER_LINES)
-
-
-def load_file(min, file):  # noqa: A002 - legacy signature
-    """Legacy: ``dane = load_file(skip_lines, 'x.txt')``."""
-    return read_columns(file, skip=min)
-
-
-def loadxytr(fname):
-    """Legacy: returns ``(ref_file, field_file, p_fr_x, p_fr_y, p_rf_x, p_rf_y)``."""
-    t = load_xytr(fname)
-    return t.reference, t.field, t.fr_x, t.fr_y, t.rf_x, t.rf_y
-
-
-def saveP2file(file_name_1, file_name_2, p_fr_x, p_fr_y, p_rf_x, p_rf_y):  # noqa: N802
-    """Legacy: writes ``<field>.xytr`` next to the field file."""
-    t = XYTransform(p_fr_x, p_fr_y, p_rf_x, p_rf_y, reference=os.fspath(file_name_1), field=os.fspath(file_name_2))
-    return save_xytr(default_xytr_path(file_name_2), t)
-
-
-# --------------------------------------------------------------------------- FITS
-
-
-def read_fits_header(path) -> dict:
-    """Primary FITS header as a dict (standard library only; values converted to int/float/bool/str).
-
-    Handy for ``DATE-OBS`` (epoch), ``RA``/``DEC`` (pointing) and ``HIERARCH ESO INS PIXSCALE``.
-    """
-    hdr = {}
-    with open(path, "rb") as f:
-        while True:
-            block = f.read(2880)
-            if not block:
-                break
-            for i in range(0, len(block), 80):
-                card = block[i : i + 80].decode("ascii", "replace")
-                key = card[:8].strip()
-                if key == "END":
-                    return hdr
-                if key == "HIERARCH" and "=" in card:
-                    key, _, rest = card[9:].partition("=")
-                    key = key.strip()
-                elif card[8:10] == "= ":
-                    rest = card[10:]
-                else:
-                    continue
-                hdr[key] = _fits_value(rest)
-    return hdr
-
-
-def _fits_value(rest: str):
-    rest = rest.strip()
-    if rest.startswith("'"):
-        end = rest.find("'", 1)
-        while end != -1 and rest[end + 1 : end + 2] == "'":  # escaped quote
-            end = rest.find("'", end + 2)
-        return rest[1:end].replace("''", "'").rstrip()
-    value = rest.split("/")[0].strip()
-    if value in ("T", "F"):
-        return value == "T"
-    for conv in (int, float):
+# mg ok, nie modyfikowac claudem
+def load_reference_file(file,columns = None, daophot_f_ext=DAOPHOT_FILES_EXTENSIONS):
+    file_path = Path(file)
+    extension = file_path.suffix
+    if extension in daophot_f_ext:
         try:
-            return conv(value)
+            reference = load_daophot_file(file)
+            return reference     # pierwsza zwrotka, daophot
         except ValueError:
             pass
-    return value
+    if columns is None:
+        reference = Table.read(file_path, format="ascii", fill_values=[("--", "0"), ("", "0")])
+        for k in ("x", "y", "mag", "ra", "dec", "pmra", "pmdec"):
+            if k in reference.colnames and hasattr(reference[k], "mask"):
+                reference[k] = reference[k].filled(np.nan)  # uzupelnia nan tam gdzie pusty
+        return reference    # druga zwrotka, plik z normalnymi naglowkami
+
+    else:
+        if {"x", "y", "mag"} <= set(columns) or {"ra", "dec", "mag"} <= set(columns):
+            if all(isinstance(v,(int)) for v in columns.values()):
+                reference = Table.read(file_path, format="ascii", fill_values=[("--", "0"), ("", "0")])
+                for k in columns.keys():
+                    reference.rename_column(reference.colnames[columns[k]], k)
+                for k in ("x", "y", "mag", "ra", "dec", "pmra", "pmdec"):
+                    if k in reference.colnames and hasattr(reference[k], "mask"):
+                        reference[k] = reference[k].filled(np.nan)  # uzupelnia nan tam gdzie pusty
+                return reference    # trzecia zwrotka, sami podajemy numery kolumn
+
+    raise ValueError(f"{file}: cant load file")
+
+
+# mg ok - nie modyfikowac claudem
+def load_field_file(file,columns = None, daophot_f_ext=DAOPHOT_FILES_EXTENSIONS):
+
+    file_path = Path(file)
+    extension = file_path.suffix
+    if extension in daophot_f_ext:
+        try:
+            field = load_daophot_file(file)
+            return field     # pierwsza zwrotka, daophot
+        except ValueError:
+            pass
+    if columns is None:
+        field = Table.read(file_path, format="ascii")
+        for k in ("x", "y", "mag"):
+            if k in field.colnames and hasattr(field[k], "mask"):
+                field[k] = field[k].filled(np.nan)  # uzupelnia nan tam gdzie pusty
+        return field    # druga zwrotka, plik z normalnymi naglowkami
+
+    else:
+        if all(k in columns.keys() for k in ("x","y","mag")):
+            if all(isinstance(v,(int)) for v in columns.values()):
+                field = Table.read(file_path, format="ascii")
+                for k in columns.keys():
+                    field.rename_column(field.colnames[columns[k]], k)
+                for k in ("x", "y", "mag"):
+                    if k in field.colnames and hasattr(field[k], "mask"):
+                        field[k] = field[k].filled(np.nan)  # uzupelnia nan tam gdzie pusty
+                return field    # trzecia zwrotka, sami podajemy numery kolumn
+
+    raise ValueError(f"{file}: cant load file")
+
+
+
+
+
+# mg ok - nie modyfikowac claudem
+def load_daophot_file(file, daophot_f_ext=DAOPHOT_FILES_EXTENSIONS):
+    file_path = Path(file)
+    extension = file_path.suffix
+    if extension in daophot_f_ext:
+        with open(file, encoding="utf-8") as daophot_file:
+            lines = [ln for ln in daophot_file if ln.strip()]
+            if lines and lines[0].split()[:1] == ["NL"]:
+                header = dict(zip(lines[0].split(), lines[1].split(), strict=False))  # claude: strict=False as before
+                rows = [ln.split() for ln in lines[2:] if ln.strip()] # czy tu jest dobry index?
+
+                if header["NL"] == "2":       # ap files
+                    data = np.array(list(zip(*rows[0::2], strict=False)), dtype=float)  # claude: strict=False
+                    errors = np.array(list(zip(*rows[1::2], strict=False)), dtype=float)  # claude: strict=False
+                    asp_table = Table({"id": data[0], "x": data[1], "y": data[2], "mag": data[3], "mag_err": errors[3]})
+                    n_ap = len(data) - 3
+                    for i in range(n_ap):
+                        k_name = f'mag{i+1}'
+                        asp_table[k_name] = data[i+3]
+                        k_name = f'mag_err{i+1}'
+                        asp_table[k_name] = errors[i+3]
+                else:
+                    data = np.array(list(zip(*rows, strict=False)), dtype=float)  # claude: strict=False
+                    if extension == ".coo":
+                        asp_table = Table({"id": data[0], "x": data[1], "y": data[2], "mag": data[3],
+                                           "sharp": data[4], "round": data[5]})
+                    else:
+                        asp_table = Table({"id": data[0], "x": data[1], "y": data[2], "mag": data[3],
+                                           "mag_err": data[4], "sky": data[5], "chi": data[7], "sharp": data[8]})
+
+                asp_table["id"] = asp_table["id"].astype(int)
+
+                for k_name in asp_table.keys():
+                    if "mag_err" in k_name:
+                        mk = asp_table[k_name] > 9.
+                        asp_table[k_name][mk] = np.nan
+                    elif "mag" in k_name:
+                        mk = asp_table[k_name] > 99.
+                        asp_table[k_name][mk] = np.nan
+
+                return asp_table
+            else:
+                raise ValueError(f"{file}: not recognised as a daophot file (no NL header)")
+    else:
+        raise ValueError(f"{file}: not recognised as a daophot file ({extension})")
+
+
+# mg ok - nie modyfikowac claudem
+def get_reference(ra,dec,radius, reference_catalog = REF_CATALOG, max_stars = 50000, max_mag = None,
+                  servers = VIZIER_SERVERS, timeout=60, cache="~/.cache/starmatch/"):
+
+    save_cache = None
+    download_radius = next((s for s in CATALOG_RADIUS_STEPS if s >= radius * 1.5), radius * 1.5)
+
+    ra = ra2deg(ra)
+    dec = dec2deg(dec)
+
+    if cache is not None:
+        cache_dir = Path(cache).expanduser() / reference_catalog["name"].replace("/", "_")
+        save_cache = True
+        # claude: tylko pliki z nazwa ra..._dec..._r... (inne pliki w katalogu sa pomijane)
+        files = [f for f in cache_dir.glob("*.ecsv") if re.fullmatch(r"ra\d+\.\d+_dec[+-]\d+\.\d+_r\d+\.\d+", f.stem)]
+        names = [f.stem.split("_") for f in files]
+        f_ra = np.array([float(n[0][2:]) for n in names])
+        f_dec = np.array([float(n[1][3:]) for n in names])
+        f_r = np.array([float(n[2][1:]) for n in names])
+        dist = SkyCoord(ra, dec, unit="deg").separation(
+            SkyCoord(f_ra, f_dec, unit="deg")).arcmin
+        for i in np.flatnonzero(dist + radius <= f_r + 0.01):
+            catalog = load_reference_file(files[i])
+            if catalog.meta.get("max_mag") == max_mag and catalog.meta.get("max_stars") == max_stars:
+                log.info(f"reference from cache: {files[i]}")
+                sep = SkyCoord(catalog["ra"], catalog["dec"], unit="deg").separation(  # claude: ruff
+                    SkyCoord(ra, dec, unit="deg")).arcmin
+                catalog = catalog[sep <= radius]
+                return catalog  # wczytuje z cacha jak jest
+
+    try:  # claude: zaden VizieR nie odpowiada - archiwum ESA (tylko Gaia DR3; servers=[] = bez sieci)
+        reference = query_vizier(ra, dec, download_radius, reference_catalog = reference_catalog, max_stars = max_stars,
+                                 max_mag = max_mag, servers = servers, timeout=timeout)
+    except ConnectionError:
+        if not servers or reference_catalog != REF_CATALOG:
+            raise
+        log.warning("no VizieR server answered, trying the ESA Gaia archive")
+        reference = query_gaia(ra, dec, download_radius, max_stars = max_stars, max_mag = max_mag, timeout=timeout)
+
+    if save_cache:
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        cache_file = cache_dir / f"ra{ra:09.5f}_dec{dec:+09.5f}_r{download_radius:.1f}.ecsv"
+        reference.meta.update({"ra": ra, "dec": dec, "radius": download_radius,  # claude: ruff, za dluga linia
+                               "max_mag": max_mag, "max_stars": max_stars})
+        reference.write(cache_file, format="ascii.ecsv", overwrite=True)
+        log.info(f"reference saved: {cache_file}")
+
+    sep = SkyCoord(reference["ra"], reference["dec"], unit="deg").separation(SkyCoord(ra, dec, unit="deg")).arcmin
+    catalog = reference[sep <= radius]
+    return catalog
+
+# mg ok - nie modyfikowac claudem
+def query_vizier(ra,dec,radius, reference_catalog = REF_CATALOG, max_stars = 50000, max_mag = None,
+                 servers = VIZIER_SERVERS, timeout=60):
+
+    columns = reference_catalog["columns"]
+
+    q_columns = [("+" + v if k == "mag" else v) for k, v in columns.items()]
+    q_filters = {}
+    if max_mag is not None: # bo moze byc max_mag = 0
+        q_filters[columns["mag"]] = f"<{max_mag}"
+
+    result = None  # claude: None = zaden serwer nie odpowiedzial
+    for server in servers:
+        try:
+            vizier = Vizier(columns=q_columns, column_filters=q_filters, row_limit=int(max_stars),
+                            vizier_server=server, timeout=timeout)
+            result = vizier.query_region(SkyCoord(ra, dec, unit="deg"), radius=radius * u.arcmin,
+                                         catalog=reference_catalog["name"], cache=False)
+            if len(result) > 0:  # claude: pusty wynik - probuje nastepny serwer
+                log.info(f"{server}: {len(result[0])} stars")  # claude: skad przyszly dane
+                break
+            log.warning(f"{server}: no stars")  # claude
+        except requests.exceptions.RequestException as e:
+            log.warning(f"{server}: {e}")
+        # claude: serwer zglasza blad bazy; FileNotFoundError = blad astroquery przy cache=False (kasuje brakujacy plik)
+        except (RemoteServiceError, FileNotFoundError):
+            log.warning(f"{server}: server error (database not available?)")
+    else:
+        if result is None:  # claude
+            raise ConnectionError("no VizieR server answered.")
+        # claude: serwer odpowiedzial, ale pusto (np. bardzo maly promien)
+        raise ValueError(f"no stars from {reference_catalog['name']} at ({ra}, {dec}), r={radius}'")
+
+    # czytanie katalogu
+    catalog = result[0]
+    catalog.rename_columns(list(columns.values()), list(columns.keys()))
+    for k in ("ra", "dec", "mag", "pmra", "pmdec"):
+        if k in catalog.colnames and hasattr(catalog[k], "mask"):
+            catalog[k] = catalog[k].filled(np.nan)
+
+    catalog.meta["epoch"] = reference_catalog["epoch"]
+
+    if len(catalog) >= max_stars:
+        log.warning(f"limit of {max_stars} stars reached: catalogue not complete.")
+
+    return catalog
+
+
+# claude: cala funkcja
+def query_gaia(ra, dec, radius, max_stars=50000, max_mag=None, timeout=60):
+    """Gaia DR3 from the ESA archive (TAP); the same table as ``query_vizier``. ra, dec [deg], radius [arcmin]."""
+    mag_limit = "" if max_mag is None else f"AND phot_g_mean_mag < {max_mag}"
+    query = f"""SELECT TOP {int(max_stars)} source_id AS id, ra, dec, phot_g_mean_mag AS mag, pmra, pmdec
+                FROM gaiadr3.gaia_source
+                WHERE 1 = CONTAINS(POINT(ra, dec), CIRCLE({ra}, {dec}, {radius / 60})) {mag_limit}
+                ORDER BY mag"""
+    try:
+        response = requests.post(GAIA_SERVER, timeout=timeout, data={
+            "REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "votable", "QUERY": query})
+        response.raise_for_status()
+    except requests.exceptions.RequestException as e:
+        raise ConnectionError(f"ESA Gaia archive: {e}") from e
+
+    catalog = Table.read(BytesIO(response.content), format="votable")
+    if len(catalog) == 0:
+        raise ValueError(f"no stars from the ESA Gaia archive at ({ra}, {dec}), r={radius}'")
+    for k in ("ra", "dec", "mag", "pmra", "pmdec"):
+        if hasattr(catalog[k], "mask"):
+            catalog[k] = catalog[k].filled(np.nan)
+
+    log.info(f"ESA Gaia archive: {len(catalog)} stars")
+    catalog.meta = {"epoch": REF_CATALOG["epoch"]}
+    if len(catalog) >= max_stars:
+        log.warning(f"limit of {max_stars} stars reached: catalogue not complete.")
+    return catalog
+
+
+# mg ok - nie modyfikowac claudem
+def ra2deg(ra) -> float:
+    ra_init = ra
+    try:
+        ra = float(ra)
+    except (TypeError, ValueError):
+        ra = Angle(ra, unit=u.hourangle).degree
+    if not 0 <= ra <= 360:
+        raise ValueError(f"{ra_init} is not a valid ra")
+    return ra
+
+# mg ok - nie modyfikowac claudem
+def dec2deg(dec) -> float:
+    dec_init = dec
+    try:
+        dec = float(dec)
+    except (TypeError, ValueError):
+        dec = Angle(dec, unit=u.degree).degree
+    if not -90 <= dec <= 90:
+        raise ValueError(f"{dec_init} is not a valid dec")
+    return dec

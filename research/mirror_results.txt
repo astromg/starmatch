@@ -1,0 +1,47 @@
+20 cases per scenario: correct / wrong / no model, median ms
+
+known pixel scale                          normal              mirrored
+1 few stars                     20 / 0 /  0      4    20 / 0 /  0      4
+2 normal density                20 / 0 /  0      9    20 / 0 /  0      9
+3 many stars                    20 / 0 /  0      6    20 / 0 /  0      9
+4 few, ref 10x                  19 / 0 /  1     18    19 / 0 /  1     21
+5 normal, ref 10x               20 / 0 /  0     26    20 / 0 /  0     15
+6 many, ref 10x                 20 / 0 /  0     25    20 / 0 /  0     25
+7 cluster in field              20 / 0 /  0      8    20 / 0 /  0     10
+8 cluster outside field         20 / 0 /  0     18    20 / 0 /  0     15
+9 coverage 50%                  20 / 0 /  0     15    20 / 0 /  0     18
+10 coverage 25%                 20 / 0 /  0     43    20 / 0 /  0     54
+11 coverage 10%                  7 / 0 / 13     55     7 / 0 / 13     59
+12 shallow ref -3 mag           20 / 0 /  0      9    20 / 0 /  0      7
+13 deep ref +2 mag              20 / 0 /  0     18    20 / 0 /  0     19
+14 other band                   20 / 0 /  0     19    20 / 0 /  0     19
+15 saturated                    20 / 0 /  0     16    20 / 0 /  0     17
+16 false detections 10%         20 / 0 /  0     27    20 / 0 /  0     25
+17 pixscale 1% off              20 / 0 /  0     11    20 / 0 /  0      4
+18 pixscale 3% off              20 / 0 /  0      4    20 / 0 /  0      4
+19 pixscale 6% off               0 / 0 / 20     26     0 / 0 / 20     25
+20 distortion 0.5%              20 / 0 /  0      3    20 / 0 /  0      3
+21 holes 20%                    20 / 0 /  0      8    20 / 0 /  0      8
+22 elongated 1:4                20 / 0 /  0      9    20 / 0 /  0      8
+23a unrelated, few               0 / 0 / 20      6     0 / 0 / 20      6
+23b unrelated, normal            0 / 0 / 20     23     0 / 0 / 20     21
+23c unrelated, many              0 / 0 / 20     24     0 / 0 / 20     24
+related, normal     correct / wrong / no model 406 / 0 / 34   median 14, mean 19 ms
+related, mirrored   correct / wrong / no model 406 / 0 / 34   median 13, mean 20 ms
+unrelated, normal     correct / wrong / no model 0 / 0 / 60   median 22, mean 18 ms
+unrelated, mirrored   correct / wrong / no model 0 / 0 / 60   median 21, mean 17 ms
+
+unknown pixel scale                          normal              mirrored
+1 few stars                     16 / 0 /  4     55    16 / 0 /  4     55
+2 normal density                20 / 0 /  0     85    20 / 0 /  0     86
+7 cluster in field              20 / 0 /  0     80    20 / 0 /  0     93
+9 coverage 50%                  20 / 0 /  0     82    20 / 0 /  0     83
+12 shallow ref -3 mag           20 / 0 /  0     51    20 / 0 /  0     49
+15 saturated                    20 / 0 /  0     84    20 / 0 /  0     85
+21 holes 20%                    20 / 0 /  0     82    20 / 0 /  0     80
+23a unrelated, few               0 / 0 / 20     83     0 / 0 / 20     83
+23b unrelated, normal            0 / 0 / 20    489     0 / 0 / 20    480
+related, normal     correct / wrong / no model 136 / 0 / 4   median 75, mean 96 ms
+related, mirrored   correct / wrong / no model 136 / 0 / 4   median 75, mean 96 ms
+unrelated, normal     correct / wrong / no model 0 / 0 / 40   median 141, mean 273 ms
+unrelated, mirrored   correct / wrong / no model 0 / 0 / 40   median 144, mean 274 ms

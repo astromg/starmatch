@@ -137,3 +137,7 @@ dmypy.json
 
 # starmatch outputs (sample data in examples/ is tracked explicitly)
 *.xytr
+
+# IDE, local lock file
+.idea/
+uv.lock

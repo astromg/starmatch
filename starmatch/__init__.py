@@ -1,61 +1,42 @@
-"""StarMatch - 2nd-order coordinate transformation between two star lists.
+"""StarMatch - coordinate transformation between two star lists, as an astropy WCS with SIP distortion.
 
 >>> from starmatch import match
->>> r = match("reference.ap", "field.out", pixscale=0.368)
->>> r.transform.field_to_ref(x, y)
+>>> r = match(load_reference_file("reference.ap"), load_field_file("field.out"), pixscale=0.368)
+>>> x_ref, y_ref = r.wcs.all_pix2world(x, y, 1)
 """
 
-from .core import MatchError, MatchResult, StarMatch, match
+from .core import MatchError, MatchResult, at_epoch, match, match_sky
 from .io import (
-    Catalog,
-    load_catalog,
-    load_file,
-    load_xytr,
-    loadap,
-    loadout,
-    loadxytr,
-    read_fits_header,
-    save_xytr,
-    saveP2file,
+    REF_CATALOG,
+    dec2deg,
+    get_reference,
+    load_daophot_file,
+    load_field_file,
+    load_reference_file,
+    load_wcs,
+    query_gaia,
+    query_vizier,
+    ra2deg,
+    save_wcs,
 )
-from .sky import (
-    SkyCatalog,
-    SkyMatchResult,
-    SkyTransform,
-    load_sky_catalog,
-    load_sky_transform,
-    match_sky,
-    save_sky_catalog,
-)
-from .transform import XYTransform, coo_trans, fit_poly, fit_poly2
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "match_sky",
-    "SkyMatchResult",
-    "SkyTransform",
-    "SkyCatalog",
-    "load_sky_catalog",
-    "save_sky_catalog",
-    "load_sky_transform",
+    "get_reference",
+    "query_gaia",
+    "query_vizier",
+    "REF_CATALOG",
     "match",
     "MatchResult",
     "MatchError",
-    "Catalog",
-    "load_catalog",
-    "read_fits_header",
-    "XYTransform",
-    "coo_trans",
-    "fit_poly",
-    "fit_poly2",
-    "load_xytr",
-    "save_xytr",
-    "StarMatch",
-    # legacy
-    "loadap",
-    "loadout",
-    "load_file",
-    "loadxytr",
-    "saveP2file",
+    "load_daophot_file",
+    "load_field_file",
+    "load_reference_file",
+    "load_wcs",
+    "save_wcs",
+    "ra2deg",
+    "dec2deg",
+    "at_epoch",
 ]

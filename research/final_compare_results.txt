@@ -1,0 +1,48 @@
+20 cases per scenario: correct (wrong; unrelated: false) median ms
+scenario                            new, known       back 1-4, known          new, unknown         back, unknown
+1 few stars                      20 (0)      6         15 (0)      2         16 (0)     79          9 (0)     14
+2 normal density                 20 (0)      8         20 (0)      2         20 (0)    155         20 (0)     94
+3 many stars                     20 (0)     17         20 (0)      5         20 (0)    251         20 (0)    128
+4 few, ref 10x                   18 (0)     14         11 (0)      2         14 (0)     97          3 (0)     17
+5 normal, ref 10x                20 (0)     17         20 (0)      2         20 (0)    222         20 (0)     96
+6 many, ref 10x                  20 (0)     18         20 (0)      3         20 (0)    228         20 (0)     70
+7 cluster in field               20 (0)      2         20 (0)      1         20 (0)     94         20 (0)    135
+8 cluster outside field          20 (0)      7         15 (0)     14         20 (0)     82          2 (0)    170
+9 coverage 50%                   20 (0)      7         20 (0)      3         20 (0)     92         20 (0)     35
+10 coverage 25%                  20 (0)     27         20 (0)     12         17 (0)    113          8 (0)     63
+11 coverage 10%                  11 (0)     28          8 (0)     22         10 (0)    287          1 (0)     96
+12 shallow ref -3 mag            20 (0)      8         20 (0)      1         19 (0)     62         19 (0)     19
+13 deep ref +2 mag               20 (0)      7         20 (0)      2         20 (0)     86         20 (0)     43
+14 other band                    20 (0)      7         20 (0)      3         20 (0)     91         20 (0)     45
+15 saturated                     20 (0)      7         20 (0)      3         20 (0)     86         20 (0)     42
+16 false detections 10%          20 (0)     15         20 (0)      3         19 (0)    109         20 (0)     45
+17 pixscale 1% off               20 (0)      7         20 (0)      1         20 (0)     87         20 (0)     48
+18 pixscale 3% off               20 (0)      7         20 (0)      2         20 (0)     83         20 (0)     41
+19 pixscale 6% off                1 (0)     31          1 (0)     25         20 (0)     82         20 (0)     45
+20 distortion 0.5%               20 (0)      6         20 (0)      1         20 (0)     81         20 (0)     43
+21 holes 20%                     20 (0)      7         20 (0)      3         20 (0)     98         20 (0)     43
+22 elongated 1:4                 20 (0)      8         20 (0)      3         20 (0)     37         20 (0)     39
+23a unrelated, few                0 (0)      7          0 (0)      1          0 (0)    100          0 (0)     14
+23b unrelated, normal             0 (0)     28          0 (0)     23          0 (0)    767          0 (0)     96
+23c unrelated, many               0 (0)     33          0 (1)     52          0 (0)   2714          0 (0)    594
+correct                                  410.0                 390.0                 415.0                 362.0
+wrong                                      0.0                   0.0                   0.0                   0.0
+false (unrelated)                          0.0                   1.0                   0.0                   0.0
+median ms                                  7.7                   2.9                  97.2                  49.0
+mean ms                                   13.2                   7.9                 443.9                  88.5
+total s, related                           5.2                   2.4                  94.8                  29.2
+total s, unrelated                         1.4                   1.5                 127.2                  15.1
+
+time by outcome: cases, median / mean ms of the new engine and of engine_back
+  new, known / back 1-4, known
+    both correct                389   new    7.3 /   10.2   back    2.8 /    4.0
+    only new correct             21   new   13.2 /   17.0   back    2.1 /    9.9
+    only engine_back correct      1   new   36.6 /   36.6   back   33.6 /   33.6
+    neither (related)            29   new   29.0 /   28.6   back   24.0 /   22.5
+    unrelated fields             60   new   28.0 /   23.0   back   23.1 /   25.5
+  new, unknown / back, unknown
+    both correct                360   new   89.0 /  211.3   back   45.5 /   59.5
+    only new correct             55   new   94.4 /  121.1   back   91.6 /  115.7
+    only engine_back correct      2   new 1081.1 / 1081.1   back   29.4 /   29.4
+    neither (related)            23   new  199.7 /  429.9   back   62.0 /   58.0
+    unrelated fields             60   new  422.7 / 2120.0   back   96.1 /  251.2

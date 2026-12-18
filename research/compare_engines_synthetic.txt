@@ -1,0 +1,30 @@
+Synthetic, 20 cases per scenario (known pixel scale): correct/wrong/no model (* incl. crashes), median err [ref px], median ms
+scenario                                           lib                        back                      engine
+1 few stars                                0/0/20* - 0               17/0/3 0.41 9               19/0/1 0.44 6
+2 normal density                       17/3/0 0.69 103              20/0/0 0.51 15              20/0/0 0.51 16
+3 many stars                           18/1/1 0.75 127              20/0/0 0.69 58              20/0/0 0.69 63
+4 few, ref 10x                             0/0/20* - 0              12/0/8 0.48 41              17/0/3 0.47 10
+5 normal, ref 10x                        4/8/8 0.96 49              20/0/0 0.47 14              20/0/0 0.47 15
+6 many, ref 10x                          2/9/9 1.00 97              20/0/0 0.58 68              20/0/0 0.58 81
+7 cluster in field                     20/0/0 0.67 109              20/0/0 0.48 16              20/0/0 0.48 14
+8 cluster outside field                   0/0/20 - 172              15/0/5 0.50 28              20/0/0 0.52 17
+9 coverage 50%                         5/4/11 1.43 104              20/0/0 0.57 15              20/0/0 0.55 16
+10 coverage 25%                           0/1/19 - 102              20/0/0 0.54 21              20/0/0 0.51 28
+11 coverage 10%                           0/0/20 - 100             8/0/12 0.56 351              7/0/13 0.45 23
+12 shallow ref -3 mag                      0/0/20* - 1               20/0/0 0.53 9               20/0/0 0.51 8
+13 deep ref +2 mag                     19/1/0 0.41 108              20/0/0 0.34 16              20/0/0 0.34 16
+14 other band                          15/3/2 0.64 107              20/0/0 0.51 14              20/0/0 0.51 16
+15 saturated                           18/2/0 1.07 107              20/0/0 0.54 15              20/0/0 0.54 16
+16 false detections 10%                3/1/16 0.78 106              20/0/0 0.59 16              20/0/0 0.59 21
+17 pixscale 1% off                     19/1/0 0.67 101              20/0/0 0.49 13              20/0/0 0.49 13
+18 pixscale 3% off                     18/0/2 0.65 112              20/0/0 0.51 15              20/0/0 0.51 14
+19 pixscale 6% off                      17/3/0 0.64 96             1/0/19 0.44 398                 0/0/20 - 23
+20 distortion 0.5%                     17/3/0 1.00 101              20/0/0 0.52 15              20/0/0 0.52 14
+21 holes 20%                           12/4/4 1.24 109              20/0/0 0.53 15              20/0/0 0.54 17
+22 elongated 1:4                       17/1/2 0.71 106              20/0/0 0.55 17              20/0/0 0.56 17
+23a unrelated, few            0 false (20 crash), 1 ms              0 false, 95 ms               0 false, 7 ms
+23b unrelated, normal                  0 false, 123 ms             0 false, 536 ms              0 false, 29 ms
+23c unrelated, many                    0 false, 127 ms             0 false, 629 ms              0 false, 25 ms
+24 mirror                                 0/0/20 - 104             20/0/0 0.53 123              20/0/0 0.53 12
+all related                       221/45/194* 0.74 102            413/0/47 0.52 16            423/0/37 0.51 16
+lib: total 42.3 s, mean 92 ms; back: total 28.7 s, mean 62 ms; engine: total 9.9 s, mean 22 ms;

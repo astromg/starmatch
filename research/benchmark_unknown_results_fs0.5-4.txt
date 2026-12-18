@@ -1,0 +1,52 @@
+unknown pixel scale, 20 cases per scenario: correct (wrong; unrelated: false), total s, median ms
+scenario                                         new                    previous                        back
+1 few stars                   16 (0)    1.52    60.4      16 (0)    2.08    83.3       9 (0)    0.37    15.2
+2 normal density              20 (0)    2.70    80.6      20 (0)    3.75   103.8      20 (0)    1.04    55.2
+3 many stars                  20 (0)   23.75   285.3      20 (0)   14.53   236.5      20 (0)    5.12   124.5
+4 few, ref 10x                15 (0)    0.94    42.6      14 (0)    2.10    99.2       3 (0)    0.34    18.3
+5 normal, ref 10x             20 (0)    4.60   216.9      20 (0)    4.66   235.6      20 (0)    1.78    98.6
+6 many, ref 10x               20 (0)  131.21   247.9      20 (0)   20.52   241.1      20 (0)    1.78    73.5
+7 cluster in field            20 (0)    2.24    83.8      20 (0)    2.69   101.5      20 (0)    2.52   137.7
+8 cluster outside field       20 (0)    1.81    77.1      20 (0)    1.93    86.9       2 (0)    4.06   171.2
+9 coverage 50%                20 (0)    1.77    83.7      20 (0)    2.53   104.5      20 (0)    0.71    38.2
+10 coverage 25%               17 (0)    3.23    96.8      17 (0)    4.89   122.6       8 (0)    1.60    67.5
+11 coverage 10%               10 (0)    5.42   218.9      10 (0)    9.18   289.7       1 (0)    2.03   100.0
+12 shallow ref -3 mag         20 (0)    0.77    37.8      19 (0)    1.51    68.2      19 (0)    0.48    21.1
+13 deep ref +2 mag            20 (0)    1.42    72.7      20 (0)    1.68    92.5      20 (0)    0.88    49.4
+14 other band                 20 (0)    1.57    72.0      20 (0)    2.27    95.9      20 (0)    0.84    47.7
+15 saturated                  20 (0)    2.35    77.7      20 (0)    3.33    95.6      20 (0)    0.85    47.3
+16 false detections 10%       19 (0)    3.29    90.4      19 (0)    5.12   124.2      20 (0)    0.82    48.4
+17 pixscale 1% off            20 (0)    2.20    74.3      20 (0)    3.60   100.1      20 (0)    0.89    50.8
+18 pixscale 3% off            20 (0)    1.32    66.4      20 (0)    1.75    87.2      20 (0)    0.85    43.2
+19 pixscale 6% off            20 (0)    1.51    69.1      20 (0)    2.13    93.8      20 (0)    0.84    49.0
+20 distortion 0.5%            19 (0)    1.49    63.7      20 (0)    1.98    88.4      20 (0)    0.79    45.2
+21 holes 20%                  20 (0)    2.55    80.9      20 (0)    3.95    96.5      20 (0)    0.83    42.3
+22 elongated 1:4              20 (0)    0.68    32.0      20 (0)    1.05    41.3      20 (0)    0.71    38.5
+23a unrelated, few             0 (0)    1.57    73.3       0 (0)    2.28   109.4       0 (0)    0.32    16.1
+23b unrelated, normal          0 (0)    9.58   499.0       0 (0)   17.42   826.9       0 (0)    2.09   103.5
+23c unrelated, many            0 (0)  239.18  5179.4       0 (0)  104.91  2723.3       0 (0)   11.86   542.1
+
+related fields                416 (0) 198.33    77.1      415 (0)  97.23    98.9      362 (0)  30.12    50.0
+unrelated fields                0 (0) 250.33   329.9        0 (0) 124.61   448.6        0 (0)  14.27   103.5
+all                           416 (0) 448.66    80.4      415 (0) 221.84   103.8      362 (0)  44.38    51.1
+
+correct cases by the finest feature scale with candidates (fs_max): cases, median ms
+  new       fs 0.5: 10 (39.4 ms),  fs 1: 99 (80.1 ms),  fs 2: 246 (74.9 ms),  fs 4: 61 (78.0 ms)
+  previous  fs 0.5: 10 (58.8 ms),  fs 1: 55 (98.2 ms),  fs 2: 265 (98.6 ms),  fs 4: 85 (95.8 ms)
+
+correct cases: scale hypotheses tried, median (max)
+  new       7 (18)
+  previous  7 (18)
+  back      7 (18)
+
+time by outcome (related fields): cases, total s / median ms
+  new / previous
+    both correct               414   new 191.29 /   75.5   previous  84.19 /   96.9
+    only new correct             2   new   0.04 /   20.7   previous   0.50 /  249.8
+    only previous correct        1   new   0.10 /   97.7   previous   0.12 /  122.7
+    neither                     23   new   6.90 /  159.4   previous  12.42 /  251.3
+  new / back
+    both correct               360   new 186.00 /   75.5   back  22.14 /   47.6
+    only new correct            56   new   5.33 /   71.1   back   6.44 /   86.3
+    only back correct            2   new   1.11 /  555.2   back   0.10 /   51.7
+    neither                     22   new   5.89 /  158.2   back   1.43 /   68.7

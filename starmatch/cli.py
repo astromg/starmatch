@@ -1,47 +1,49 @@
 """Command line interface.
 
-    starmatch sky  FIELD CATALOG --pixscale 0.288 [--epoch 2012-10-12]   # pixels -> RA/Dec
-    starmatch pix  REFERENCE FIELD [--pixscale 0.368]                     # pixels -> pixels
-    starmatch gaia RA DEC [--radius 5] [--mag 20] -o gaia.txt             # download Gaia DR3
+    starmatch sky  FIELD CATALOG [--pixscale 0.288] [--epoch 2012-10-12] # pixels -> RA/Dec, <field>.wcs
+    starmatch pix  REFERENCE FIELD [--pixscale 0.368 | auto | 0.2:0.5]    # pixels -> pixels, <field>.wcs
+    starmatch catalog RA DEC --radius 15 [--mag 18] [-o field.ecsv]             # cache, else VizieR
+    starmatch catalog --fields fields.txt --radius 15                       # fill the cache (offline)
 
-``starmatch REFERENCE FIELD`` (no sub-command) = ``starmatch pix`` (old syntax).
+--pixscale: a value (to ~5%), "auto" (search) or a range "lo:hi" to search in. sky: auto by default.
+The result is a WCS (text FITS header, SIP distortion): astropy.wcs.WCS(fits.Header.fromtextfile(path)).
+--radius [arcmin] is required; a download covers 1.5x the radius, rounded up to 5-120', and is cached.
 """
 
 from __future__ import annotations
 
 import argparse
 import logging
+import re
 import sys
+from pathlib import Path
 
-import numpy as np
-
-from .core import MatchError, match
-from .io import default_xytr_path, read_fits_header
-
-COMMANDS = ("sky", "pix", "gaia")
-
-
-def _legacy_args(argv):
-    """Accept old ``pixscale=0.368 starratio=0.58`` style arguments."""
-    out = []
-    for a in argv:
-        key, sep, value = a.partition("=")
-        if sep and not a.startswith("-") and key in {"pixscale", "starratio"}:
-            out += [f"--{key}", value]
-        else:
-            out.append(a)
-    return out
+from .core import MatchError, match, match_sky
+from .io import dec2deg, load_field_file, load_reference_file, ra2deg, save_wcs
 
 
 def _common(p):
-    p.add_argument("--nb-use", type=int, default=400, help="brightest stars for the initial solution (%(default)s)")
-    p.add_argument("--axis-stars", type=int, default=None, help="neighbours tried as feature axis (sky: 2, pix: 1)")
-    p.add_argument("--order", type=int, choices=(1, 2), default=None, help="polynomial order (default: auto)")
-    p.add_argument(
-        "--method", choices=("auto", "features", "triangles"), default="auto", help="initial solution (%(default)s)"
-    )
     p.add_argument("--pairs", default=None, help="also write the list of matched stars to this file")
     p.add_argument("-q", "--quiet", action="store_true", help="print only errors")
+
+
+def _pixscale(text: str):
+    """``0.368`` -> float, ``auto`` -> None (search), ``0.2:0.5`` -> (0.2, 0.5) (search in range)."""
+    if text.lower() == "auto":
+        return None
+    lo, sep, hi = text.partition(":")
+    try:
+        if sep:
+            rng = (float(lo), float(hi))
+            if not 0 < rng[0] <= rng[1]:
+                raise ValueError
+            return rng
+        value = float(text)
+        if value <= 0:
+            raise ValueError
+        return value
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"expected a positive number, 'auto' or 'lo:hi', got {text!r}") from None
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -51,127 +53,120 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="command", required=True)
 
     s = sub.add_parser("sky", help="astrometry: match a pixel star list to a sky catalogue (e.g. Gaia)")
-    s.add_argument("field", help="field star list (daophot .ap/.out/.coo/.lst or text ID X Y MAG)")
-    s.add_argument("catalog", help="sky catalogue: ra dec mag [pmra pmdec] (text/CSV, Gaia/VizieR columns)")
-    s.add_argument("--pixscale", type=float, required=True, help="pixel scale [arcsec/px], to ~3%%")
+    s.add_argument("field", help="field star list (daophot, ECSV or text with a header)")
+    s.add_argument("catalog", help="sky catalogue with ra, dec, mag [pmra, pmdec] (ECSV, CSV/text with a header)")
+    s.add_argument(
+        "--pixscale", type=_pixscale, default=None, help="pixel scale [arcsec/px] to ~5%%, or lo:hi (default: auto)"
+    )
     s.add_argument("--epoch", default=None, help="epoch of observation (year or ISO date) for proper motions")
-    s.add_argument("--fits", default=None, help="FITS image: epoch from DATE-OBS (unless --epoch)")
-    s.add_argument("--flip", choices=("auto", "no", "yes"), default="auto", help="mirrored image (%(default)s)")
-    s.add_argument("--tol", type=float, default=3.0, help="initial matching tolerance [px] (%(default)s)")
-    s.add_argument("-o", "--output", default=None, help="output .radec file (default: <field>.radec)")
-    s.add_argument("--wcs", default=None, help="also write FITS WCS header cards to this file")
+    s.add_argument("-o", "--output", default=None, help="output WCS file (default: <field>.wcs)")
     _common(s)
 
     x = sub.add_parser("pix", help="match two pixel star lists")
     x.add_argument("reference", help="reference star list")
     x.add_argument("field", help="field star list")
-    x.add_argument("--pixscale", type=float, default=1.0, help="field/reference pixel scale ratio (HAWKI/SOFI 0.368)")
     x.add_argument(
-        "--starratio", type=float, default=None, help="field/reference ratio of star numbers (default: auto)"
+        "--pixscale",
+        type=_pixscale,
+        default=1.0,
+        help="reference px per field px (HAWKI/SOFI 0.368), 'auto' or lo:hi (default: 1)",
     )
-    x.add_argument("--flip", choices=("auto", "no", "yes"), default="no", help="mirrored field (%(default)s)")
-    x.add_argument("--tol", type=float, default=3.0, help="initial matching tolerance [reference px] (%(default)s)")
-    x.add_argument("-o", "--output", default=None, help="output .xytr file (default: <field>.xytr)")
-    x.add_argument("--seed", type=int, default=None, help=argparse.SUPPRESS)  # deprecated, ignored
+    x.add_argument("-o", "--output", default=None, help="output WCS file (default: <field>.wcs)")
     _common(x)
 
-    g = sub.add_parser("gaia", help="download Gaia DR3 stars around a position (VizieR)")
-    g.add_argument("ra", type=float, nargs="?", help="RA [deg] (or --fits)")
-    g.add_argument("dec", type=float, nargs="?", help="Dec [deg] (or --fits)")
-    g.add_argument("--fits", default=None, help="FITS image: position from RA/DEC header keywords")
-    g.add_argument("--radius", type=float, default=5.0, help="radius [arcmin] (%(default)s)")
-    g.add_argument("--mag", type=float, default=None, help="G magnitude limit")
-    g.add_argument("-o", "--output", required=True, help="output catalogue file")
-    g.add_argument("-q", "--quiet", action="store_true")
+    for name in ("catalog", "gaia"):
+        g = sub.add_parser(name, help="Gaia DR3 around a position: local cache, otherwise VizieR")
+        g.add_argument("ra", nargs="?", help="RA: deg or 08:29:54.5 (hours), 8h29m54.5s (or --fields)")
+        g.add_argument("dec", nargs="?", help="Dec: deg or -12:07:58, -12d07m58s")
+        g.add_argument("--radius", type=float, help="search radius [arcmin], required")
+        g.add_argument("--mag", type=float, help="magnitude limit")
+        g.add_argument("--max-stars", type=int, default=50_000, help="brightest stars kept; warning if reached")
+        g.add_argument("--fields", help="file with 'ra dec' lines (any format): fill the cache (offline work)")
+        g.add_argument("-o", "--output", help="also write the catalogue (ECSV) here")
+        g.add_argument("--cache", default="~/.cache/starmatch", help="cache directory (%(default)s)")
+        g.add_argument("--no-cache", action="store_true", help="always download, store nothing")
+        g.add_argument("--offline", action="store_true", help="cache only, no network")
+        g.add_argument("-q", "--quiet", action="store_true")
     return p
 
 
-_FLIP = {"auto": None, "no": False, "yes": True}
+def _log_result(log, r, unit):
+    if r.engine.loo:
+        rms = ", ".join(f"{o}: {v:.3f}" for o, v in r.engine.loo.items())
+        log.info("polynomial order %d (leave-one-out rms [%s] %s)", r.order, unit, rms)
+    else:
+        log.info("polynomial order %d", r.order)
 
 
 def _run_sky(args, log):
-    from .sky import match_sky
-
-    epoch = args.epoch
-    if epoch is None and args.fits:
-        epoch = read_fits_header(args.fits).get("DATE-OBS")
-        log.info("epoch from %s: %s", args.fits, epoch)
-    r = match_sky(
-        args.field,
-        args.catalog,
-        pixscale=args.pixscale,
-        epoch=epoch,
-        flip=_FLIP[args.flip],
-        tol=args.tol,
-        nb_use=args.nb_use,
-        axis_stars=args.axis_stars or 2,
-        order=args.order,
-        method=args.method,
-    )
-    t = r.transform
-    log.info("tangent point: RA=%.6f Dec=%.6f", t.ra0, t.dec0)
-    log.info("residuals rms: %.3f arcsec (%d stars)", r.rms, r.n)
+    field, catalog = load_field_file(args.field), load_reference_file(args.catalog)
+    r = match_sky(field, catalog, pixscale=args.pixscale, epoch=args.epoch)
+    log.info("%s", r)
+    log.info("CRVAL (field centre): RA=%.6f Dec=%.6f", *r.wcs.wcs.crval)
+    _log_result(log, r, "field px")
     if args.pairs:
-        log.info("pairs saved: %s", r.save_pairs(args.pairs))
-    if args.wcs:
-        log.info("WCS saved: %s", r.save_wcs(args.wcs))
-    from pathlib import Path
-
-    log.info("saved: %s", r.save(args.output or Path(args.field).with_suffix(".radec")))
+        r.pairs.write(args.pairs, format="ascii.commented_header", overwrite=True)
+        log.info("pairs saved: %s", args.pairs)
+    log.info("saved: %s", save_wcs(args.output or Path(args.field).with_suffix(".wcs"), r.wcs))
 
 
 def _run_pix(args, log):
-    r = match(
-        args.reference,
-        args.field,
-        pixscale=args.pixscale,
-        flip=_FLIP[args.flip],
-        starratio=args.starratio,
-        nb_use=args.nb_use,
-        tol=args.tol,
-        axis_stars=args.axis_stars or 1,
-        order=args.order,
-        method=args.method,
-    )
+    ref, field = load_reference_file(args.reference), load_field_file(args.field)
+    r = match(ref, field, pixscale=args.pixscale)
     log.info("%s", r)
-    t = r.transform
-    with np.printoptions(precision=6, suppress=False):
-        log.info("X field to reference: %s", t.fr_x)
-        log.info("Y field to reference: %s", t.fr_y)
-        log.info("X reference to field: %s", t.rf_x)
-        log.info("Y reference to field: %s", t.rf_y)
+    _log_result(log, r, "reference px")
     if args.pairs:
-        log.info("pairs saved: %s", r.save_pairs(args.pairs))
-    log.info("saved: %s", r.save(args.output or default_xytr_path(args.field)))
+        r.pairs.write(args.pairs, format="ascii.commented_header", overwrite=True)
+        log.info("pairs saved: %s", args.pairs)
+    log.info("saved: %s", save_wcs(args.output or Path(args.field).with_suffix(".wcs"), r.wcs))
 
 
-def _run_gaia(args, log):
-    from .gaia import query_gaia
-    from .sky import save_sky_catalog
+def _run_catalog(args, log):
+    from .io import VIZIER_SERVERS, get_reference
 
-    ra, dec = args.ra, args.dec
-    if args.fits:
-        h = read_fits_header(args.fits)
-        ra, dec = h["RA"], h["DEC"]
-        log.info("position from %s: RA=%.5f Dec=%.5f", args.fits, ra, dec)
-    if ra is None or dec is None:
-        raise SystemExit("starmatch gaia: give RA DEC or --fits")
-    cat = query_gaia(ra, dec, args.radius, args.mag)
-    log.info("Gaia DR3: %d stars, saved: %s", len(cat.ra), save_sky_catalog(args.output, cat))
+    if not args.radius or args.radius <= 0:
+        raise SystemExit(f"starmatch {args.command}: --radius [arcmin] is required")
+    if args.fields:
+        positions = [ln.split()[:2] for ln in open(args.fields) if ln.split() and not ln.startswith("#")]
+    elif args.ra is not None and args.dec is not None:
+        positions = [(args.ra, args.dec)]
+    else:
+        raise SystemExit(f"starmatch {args.command}: give RA DEC or --fields")
+    if args.output and len(positions) > 1:
+        raise SystemExit("-o works with one position, not with --fields")
+    failed = 0
+    for ra, dec in positions:
+        try:
+            ra, dec = ra2deg(ra), dec2deg(dec)
+        except ValueError as e:
+            raise SystemExit(f"starmatch {args.command}: {e}") from None
+        try:
+            cat = get_reference(ra, dec, args.radius, max_stars=args.max_stars, max_mag=args.mag,
+                                servers=[] if args.offline else VIZIER_SERVERS,
+                                cache=None if args.no_cache else args.cache)  # fmt: skip
+        except (ConnectionError, ValueError) as e:  # offline and not cached: "no VizieR server answered"
+            log.error("RA=%.5f Dec=%.5f: %s", ra, dec, e)
+            failed += 1
+            continue
+        log.info("Gaia DR3: %d stars, RA=%.5f Dec=%.5f r=%g'", len(cat), ra, dec, args.radius)
+        if args.output:
+            cat.write(args.output, format="ascii.ecsv", overwrite=True)
+            log.info("saved: %s", args.output)
+    if failed:
+        raise SystemExit(1)
 
 
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
-    argv = _legacy_args(argv)
-    if argv and argv[0] not in COMMANDS and argv[0] not in ("-h", "--help"):
-        argv = ["pix", *argv]  # old syntax: starmatch reference field
+    # "-12:07:58" would be taken for an option: a leading space keeps it a value
+    argv = [" " + a if re.match(r"-\d", a) else a for a in argv]
     args = build_parser().parse_args(argv)
     level = logging.WARNING if args.quiet else logging.INFO
     logging.basicConfig(level=level, format="%(message)s")
     logging.getLogger("starmatch").setLevel(level)
     log = logging.getLogger("starmatch.cli")
     try:
-        {"sky": _run_sky, "pix": _run_pix, "gaia": _run_gaia}[args.command](args, log)
+        {"sky": _run_sky, "pix": _run_pix, "catalog": _run_catalog, "gaia": _run_catalog}[args.command](args, log)
     except MatchError as e:
         log.error("starmatch failed: %s", e)
         return 1

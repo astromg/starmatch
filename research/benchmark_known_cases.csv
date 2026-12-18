@@ -1,0 +1,1501 @@
+scenario,case,engine,n_field,n_ref,result,ms,fs_min,fs_max,candidates,pairs,nb,tried,scale,true_scale
+1 few stars,0,new,10,72,correct,4.83,1,2,8,3,,1,0.2078,0.2078
+1 few stars,0,previous,10,72,correct,6.47,1,2,8,3,,1,0.2078,0.2078
+1 few stars,0,back,10,72,none,1.32,,,,,,,,0.2078
+1 few stars,1,new,14,51,correct,2.01,1,1,12,12,,1,1.8094,1.8094
+1 few stars,1,previous,14,51,correct,2.17,1,1,11,11,,1,1.8094,1.8094
+1 few stars,1,back,14,51,correct,1.35,,,,6,44,1,,1.8094
+1 few stars,2,new,21,46,correct,1.44,1,1,11,7,,1,0.2793,0.2793
+1 few stars,2,previous,21,46,correct,1.73,1,1,11,7,,1,0.2793,0.2793
+1 few stars,2,back,21,46,correct,1.16,,,,5,39,1,,0.2793
+1 few stars,3,new,12,45,correct,1.7,1,1,11,10,,1,0.4149,0.4149
+1 few stars,3,previous,12,45,correct,1.85,1,1,11,10,,1,0.4149,0.4149
+1 few stars,3,back,12,45,correct,1.19,,,,6,45,1,,0.4149
+1 few stars,4,new,12,39,correct,1.56,1,1,11,11,,1,0.5594,0.5594
+1 few stars,4,previous,12,39,correct,1.91,1,1,11,11,,1,0.5594,0.5594
+1 few stars,4,back,12,39,correct,1.14,,,,3,39,1,,0.5594
+1 few stars,5,new,22,54,correct,1.43,1,1,11,10,,1,0.4677,0.4677
+1 few stars,5,previous,22,54,correct,2.8,1,1,11,10,,1,0.4677,0.4677
+1 few stars,5,back,22,54,correct,1.67,,,,8,43,1,,0.4677
+1 few stars,6,new,13,50,correct,4.2,1,2,8,8,,1,0.703,0.703
+1 few stars,6,previous,13,50,correct,5.37,1,2,8,8,,1,0.703,0.703
+1 few stars,6,back,13,50,correct,1.38,,,,3,41,1,,0.703
+1 few stars,7,new,15,66,correct,2.04,1,1,11,11,,1,0.5992,0.5992
+1 few stars,7,previous,15,66,correct,3.07,1,1,11,11,,1,0.5992,0.5992
+1 few stars,7,back,15,66,correct,1.62,,,,9,66,1,,0.5992
+1 few stars,8,new,14,59,correct,1.96,1,1,12,8,,1,0.2391,0.2391
+1 few stars,8,previous,14,59,correct,2.83,1,1,12,8,,1,0.2391,0.2391
+1 few stars,8,back,14,59,correct,1.34,,,,5,47,1,,0.2391
+1 few stars,9,new,8,56,correct,3.45,1,1,4,4,,1,0.9341,0.9341
+1 few stars,9,previous,8,56,correct,4.8,1,1,4,4,,1,0.9341,0.9341
+1 few stars,9,back,8,56,none,1.01,,,,,,,,0.9341
+1 few stars,10,new,13,53,correct,4.23,1,2,9,8,,1,0.4202,0.4202
+1 few stars,10,previous,13,53,correct,5.26,1,2,9,8,,1,0.4202,0.4202
+1 few stars,10,back,13,53,none,1.05,,,,,,,,0.4202
+1 few stars,11,new,17,74,correct,5.75,1,2,10,8,,1,0.2756,0.2756
+1 few stars,11,previous,17,74,correct,8.45,1,1,10,8,,1,0.2756,0.2756
+1 few stars,11,back,17,74,correct,2.47,,,,3,70,2,,0.2756
+1 few stars,12,new,15,40,correct,2.01,1,1,11,7,,1,0.3247,0.3247
+1 few stars,12,previous,15,40,correct,2.1,1,1,11,7,,1,0.3247,0.3247
+1 few stars,12,back,15,40,correct,1.22,,,,7,40,1,,0.3247
+1 few stars,13,new,16,52,correct,1.48,1,1,12,10,,1,0.5034,0.5034
+1 few stars,13,previous,16,52,correct,2.13,1,1,12,10,,1,0.5034,0.5034
+1 few stars,13,back,16,52,correct,1.23,,,,6,39,1,,0.5034
+1 few stars,14,new,16,60,correct,2.42,1,1,11,11,,1,0.405,0.405
+1 few stars,14,previous,16,60,correct,2.56,1,1,11,11,,1,0.405,0.405
+1 few stars,14,back,16,60,correct,1.41,,,,6,43,1,,0.405
+1 few stars,15,new,14,68,correct,2.96,1,2,12,8,,1,0.306,0.306
+1 few stars,15,previous,14,68,correct,4.37,1,2,12,8,,1,0.306,0.306
+1 few stars,15,back,14,68,correct,2.79,,,,4,68,2,,0.306
+1 few stars,16,new,15,55,correct,2.07,1,1,11,11,,1,1.7093,1.7093
+1 few stars,16,previous,15,55,correct,1.97,1,1,11,11,,1,1.7093,1.7093
+1 few stars,16,back,15,55,correct,1.86,,,,9,47,1,,1.7093
+1 few stars,17,new,13,59,correct,5.51,1,1,9,6,,1,0.2922,0.2922
+1 few stars,17,previous,13,59,correct,6.25,1,1,8,6,,1,0.2922,0.2922
+1 few stars,17,back,13,59,correct,1.32,,,,3,36,1,,0.2922
+1 few stars,18,new,10,43,correct,3.61,1,1,6,4,,1,0.378,0.378
+1 few stars,18,previous,10,43,correct,4.25,1,1,5,4,,1,0.378,0.378
+1 few stars,18,back,10,43,none,1.25,,,,,,,,0.378
+1 few stars,19,new,8,36,correct,3.26,1,1,6,5,,1,0.388,0.388
+1 few stars,19,previous,8,36,correct,3.27,1,1,5,4,,1,0.388,0.388
+1 few stars,19,back,8,36,none,1.16,,,,,,,,0.388
+2 normal density,0,new,214,813,correct,6.59,1,2,15,15,,1,1.777,1.777
+2 normal density,0,previous,214,813,correct,7.87,2,2,14,14,,1,1.777,1.777
+2 normal density,0,back,214,813,correct,4.41,,,,10,158,2,,1.777
+2 normal density,1,new,210,973,correct,5.5,2,2,16,16,,1,0.2866,0.2866
+2 normal density,1,previous,210,973,correct,6.7,2,2,16,16,,1,0.2866,0.2866
+2 normal density,1,back,210,973,correct,3.73,,,,17,169,2,,0.2866
+2 normal density,2,new,197,902,correct,6.92,2,2,19,19,,1,0.3785,0.3785
+2 normal density,2,previous,197,902,correct,6.87,2,2,19,19,,1,0.3785,0.3785
+2 normal density,2,back,197,902,correct,3.72,,,,16,163,2,,0.3785
+2 normal density,3,new,214,964,correct,7.69,1,2,12,12,,1,1.6332,1.6332
+2 normal density,3,previous,214,964,correct,6.98,1,2,12,12,,1,1.6332,1.6332
+2 normal density,3,back,214,964,correct,1.54,,,,4,41,1,,1.6332
+2 normal density,4,new,228,969,correct,5.34,1,2,13,13,,1,0.663,0.663
+2 normal density,4,previous,228,969,correct,6.72,2,2,13,13,,1,0.663,0.663
+2 normal density,4,back,228,969,correct,4.59,,,,20,155,2,,0.663
+2 normal density,5,new,209,845,correct,7.93,1,2,12,12,,1,0.4866,0.4866
+2 normal density,5,previous,209,845,correct,7.53,2,2,19,19,,1,0.4866,0.4866
+2 normal density,5,back,209,845,correct,4.34,,,,21,164,2,,0.4866
+2 normal density,6,new,206,1014,correct,6.92,1,2,14,14,,1,1.5557,1.5557
+2 normal density,6,previous,206,1014,correct,7.26,2,2,20,20,,1,1.5557,1.5557
+2 normal density,6,back,206,1014,correct,3.46,,,,16,164,2,,1.5557
+2 normal density,7,new,218,1000,correct,1.73,1,1,11,11,,1,0.4411,0.4411
+2 normal density,7,previous,218,1000,correct,7.03,2,2,16,16,,1,0.4411,0.4411
+2 normal density,7,back,218,1000,correct,1.81,,,,3,39,1,,0.4411
+2 normal density,8,new,210,928,correct,7.21,2,2,14,14,,1,0.4709,0.4709
+2 normal density,8,previous,210,928,correct,6.8,2,2,14,14,,1,0.4709,0.4709
+2 normal density,8,back,210,928,correct,3.58,,,,7,163,2,,0.4709
+2 normal density,9,new,198,747,correct,6.41,1,2,13,13,,1,0.5379,0.5379
+2 normal density,9,previous,198,747,correct,7.12,2,2,13,13,,1,0.5379,0.5379
+2 normal density,9,back,198,747,correct,1.42,,,,5,39,1,,0.5379
+2 normal density,10,new,226,884,correct,6.25,1,2,18,18,,1,0.4601,0.4601
+2 normal density,10,previous,226,884,correct,6.22,1,2,18,18,,1,0.4601,0.4601
+2 normal density,10,back,226,884,correct,3.39,,,,15,159,2,,0.4601
+2 normal density,11,new,208,884,correct,5.16,1,2,18,18,,1,0.8813,0.8813
+2 normal density,11,previous,208,884,correct,6.32,1,2,16,16,,1,0.8813,0.8813
+2 normal density,11,back,208,884,correct,1.53,,,,3,39,1,,0.8813
+2 normal density,12,new,209,883,correct,2.09,1,1,13,13,,1,0.3278,0.3278
+2 normal density,12,previous,209,883,correct,6.85,2,2,11,11,,1,0.3278,0.3278
+2 normal density,12,back,209,883,correct,3.86,,,,17,162,2,,0.3278
+2 normal density,13,new,216,817,correct,6.75,1,2,12,12,,1,0.2198,0.2198
+2 normal density,13,previous,216,817,correct,7.34,1,2,16,16,,1,0.2198,0.2198
+2 normal density,13,back,216,817,correct,1.92,,,,3,39,1,,0.2198
+2 normal density,14,new,231,902,correct,1.9,1,1,11,11,,1,1.301,1.301
+2 normal density,14,previous,231,902,correct,6.51,1,2,19,19,,1,1.301,1.301
+2 normal density,14,back,231,902,correct,1.31,,,,4,41,1,,1.301
+2 normal density,15,new,233,1024,correct,5.66,1,2,16,16,,1,1.8923,1.8923
+2 normal density,15,previous,233,1024,correct,6.02,2,2,18,18,,1,1.8923,1.8923
+2 normal density,15,back,233,1024,correct,1.3,,,,5,41,1,,1.8923
+2 normal density,16,new,199,781,correct,4.69,1,2,14,12,,1,0.2118,0.2118
+2 normal density,16,previous,199,781,correct,6.52,1,2,13,11,,1,0.2118,0.2118
+2 normal density,16,back,199,781,correct,1.39,,,,3,39,1,,0.2118
+2 normal density,17,new,220,684,correct,1.61,1,1,14,14,,1,0.2229,0.2229
+2 normal density,17,previous,220,684,correct,1.57,1,1,14,14,,1,0.2229,0.2229
+2 normal density,17,back,220,684,correct,1.37,,,,8,45,1,,0.2229
+2 normal density,18,new,240,965,correct,5.57,1,2,15,15,,1,0.9011,0.9011
+2 normal density,18,previous,240,965,correct,6.97,2,2,11,11,,1,0.9011,0.9011
+2 normal density,18,back,240,965,correct,4.03,,,,12,158,2,,0.9011
+2 normal density,19,new,205,850,correct,1.81,1,1,11,11,,1,0.2055,0.2055
+2 normal density,19,previous,205,850,correct,6.07,2,2,13,13,,1,0.2055,0.2055
+2 normal density,19,back,205,850,correct,1.24,,,,3,41,1,,0.2055
+3 many stars,0,new,3309,13573,correct,5.51,1,2,18,18,,1,0.2471,0.2471
+3 many stars,0,previous,3309,13573,correct,6.38,1,2,13,13,,1,0.2471,0.2471
+3 many stars,0,back,3309,13573,correct,4.85,,,,20,159,2,,0.2471
+3 many stars,1,new,3155,10660,correct,2.19,1,1,11,11,,1,1.8485,1.8485
+3 many stars,1,previous,3155,10660,correct,1.95,1,1,11,11,,1,1.8485,1.8485
+3 many stars,1,back,3155,10660,correct,1.98,,,,4,40,1,,1.8485
+3 many stars,2,new,3326,14001,correct,6.12,1,2,12,12,,1,0.8382,0.8382
+3 many stars,2,previous,3326,14001,correct,6.08,1,2,12,12,,1,0.8382,0.8382
+3 many stars,2,back,3326,14001,correct,1.8,,,,8,40,1,,0.8382
+3 many stars,3,new,3207,10724,correct,2.04,1,1,11,11,,1,0.2956,0.2956
+3 many stars,3,previous,3207,10724,correct,1.87,1,1,12,12,,1,0.2956,0.2956
+3 many stars,3,back,3207,10724,correct,1.9,,,,5,39,1,,0.2956
+3 many stars,4,new,3227,13497,correct,1.87,1,1,11,11,,1,1.7719,1.7719
+3 many stars,4,previous,3227,13497,correct,6.24,1,2,15,15,,1,1.7719,1.7719
+3 many stars,4,back,3227,13497,correct,1.83,,,,3,39,1,,1.7719
+3 many stars,5,new,3334,15642,correct,6.02,2,2,18,18,,1,1.3228,1.3228
+3 many stars,5,previous,3334,15642,correct,7.14,2,2,18,18,,1,1.3228,1.3228
+3 many stars,5,back,3334,15642,correct,2.08,,,,4,40,1,,1.3228
+3 many stars,6,new,3269,12624,correct,2.14,1,1,13,13,,1,1.6503,1.6503
+3 many stars,6,previous,3269,12624,correct,5.99,2,2,18,18,,1,1.6503,1.6503
+3 many stars,6,back,3269,12624,correct,2.12,,,,3,40,1,,1.6503
+3 many stars,7,new,3261,11598,correct,6.23,1,2,15,15,,1,0.4567,0.4567
+3 many stars,7,previous,3261,11598,correct,6.81,2,2,19,19,,1,0.4567,0.4567
+3 many stars,7,back,3261,11598,correct,4.32,,,,20,159,2,,0.4567
+3 many stars,8,new,3254,12426,correct,1.99,1,1,13,13,,1,1.6684,1.6684
+3 many stars,8,previous,3254,12426,correct,5.95,1,2,13,13,,1,1.6684,1.6684
+3 many stars,8,back,3254,12426,correct,1.69,,,,8,39,1,,1.6684
+3 many stars,9,new,3175,11419,correct,6.93,1,2,17,17,,1,1.231,1.231
+3 many stars,9,previous,3175,11419,correct,6.77,1,2,17,17,,1,1.231,1.231
+3 many stars,9,back,3175,11419,correct,1.84,,,,3,39,1,,1.231
+3 many stars,10,new,3233,11772,correct,5.3,1,2,17,17,,1,1.5984,1.5984
+3 many stars,10,previous,3233,11772,correct,6.43,1,2,17,17,,1,1.5984,1.5984
+3 many stars,10,back,3233,11772,correct,3.82,,,,13,157,2,,1.5984
+3 many stars,11,new,3241,12548,correct,2.34,1,1,11,11,,1,0.2278,0.2278
+3 many stars,11,previous,3241,12548,correct,5.96,1,2,12,12,,1,0.2278,0.2278
+3 many stars,11,back,3241,12548,correct,2.4,,,,5,40,1,,0.2278
+3 many stars,12,new,3256,13760,correct,1.91,1,1,11,11,,1,1.3239,1.3239
+3 many stars,12,previous,3256,13760,correct,1.88,1,1,11,11,,1,1.3239,1.3239
+3 many stars,12,back,3256,13760,correct,1.98,,,,5,39,1,,1.3239
+3 many stars,13,new,3181,12255,correct,1.83,1,1,14,14,,1,0.905,0.905
+3 many stars,13,previous,3181,12255,correct,1.82,1,1,14,14,,1,0.905,0.905
+3 many stars,13,back,3181,12255,correct,1.96,,,,8,40,1,,0.905
+3 many stars,14,new,3389,15411,correct,2.05,1,1,13,13,,1,1.6965,1.6965
+3 many stars,14,previous,3389,15411,correct,7.42,1,2,15,15,,1,1.6965,1.6965
+3 many stars,14,back,3389,15411,correct,1.86,,,,6,40,1,,1.6965
+3 many stars,15,new,3226,13663,correct,2.29,1,1,11,11,,1,0.4156,0.4156
+3 many stars,15,previous,3226,13663,correct,6.6,2,2,14,14,,1,0.4156,0.4156
+3 many stars,15,back,3226,13663,correct,4.2,,,,13,160,2,,0.4156
+3 many stars,16,new,3303,11056,correct,2.28,1,1,11,11,,1,0.5344,0.5344
+3 many stars,16,previous,3303,11056,correct,6.58,1,2,14,14,,1,0.5344,0.5344
+3 many stars,16,back,3303,11056,correct,1.93,,,,5,39,1,,0.5344
+3 many stars,17,new,3190,11596,correct,6.37,1,2,11,11,,1,1.5796,1.5796
+3 many stars,17,previous,3190,11596,correct,6.37,1,2,11,11,,1,1.5796,1.5796
+3 many stars,17,back,3190,11596,correct,2.13,,,,5,40,1,,1.5796
+3 many stars,18,new,3255,10762,correct,2.63,1,1,11,11,,1,0.5476,0.5476
+3 many stars,18,previous,3255,10762,correct,6.67,1,2,14,14,,1,0.5476,0.5476
+3 many stars,18,back,3255,10762,correct,1.91,,,,4,39,1,,0.5476
+3 many stars,19,new,3169,12500,correct,6.09,1,2,14,14,,1,1.2902,1.2902
+3 many stars,19,previous,3169,12500,correct,6.82,1,2,14,14,,1,1.2902,1.2902
+3 many stars,19,back,3169,12500,correct,4.78,,,,17,160,2,,1.2902
+"4 few, ref 10x",0,new,12,100,correct,4.68,1,2,5,5,,1,0.7642,0.7642
+"4 few, ref 10x",0,previous,12,100,correct,9.29,2,2,4,4,,1,0.7642,0.7642
+"4 few, ref 10x",0,back,12,100,none,1.42,,,,,,,,0.7642
+"4 few, ref 10x",1,new,14,132,correct,6.47,1,1,10,10,,1,0.5351,0.5351
+"4 few, ref 10x",1,previous,14,132,correct,14.13,1,1,10,10,,1,0.5351,0.5351
+"4 few, ref 10x",1,back,14,132,correct,2.14,,,,4,99,1,,0.5351
+"4 few, ref 10x",2,new,6,82,correct,3.81,1,1,4,3,,1,0.2675,0.2675
+"4 few, ref 10x",2,previous,6,82,correct,5.91,1,1,4,3,,1,0.2675,0.2675
+"4 few, ref 10x",2,back,6,82,correct,1.37,,,,4,82,1,,0.2675
+"4 few, ref 10x",3,new,10,148,correct,6.88,1,2,7,5,,1,0.3118,0.3118
+"4 few, ref 10x",3,previous,10,148,correct,12.45,1,2,7,5,,1,0.3118,0.3118
+"4 few, ref 10x",3,back,10,148,correct,1.64,,,,4,111,1,,0.3118
+"4 few, ref 10x",4,new,10,140,correct,5.4,1,1,9,6,,1,0.2535,0.2535
+"4 few, ref 10x",4,previous,10,140,correct,11.76,1,1,8,6,,1,0.2535,0.2535
+"4 few, ref 10x",4,back,10,140,correct,1.87,,,,5,140,1,,0.2535
+"4 few, ref 10x",5,new,11,128,correct,6.3,1,1,8,8,,1,0.7563,0.7563
+"4 few, ref 10x",5,previous,11,128,correct,10.75,1,1,8,8,,1,0.7563,0.7563
+"4 few, ref 10x",5,back,11,128,none,1.38,,,,,,,,0.7563
+"4 few, ref 10x",6,new,9,133,correct,5.82,1,1,4,3,,1,0.2335,0.2335
+"4 few, ref 10x",6,previous,9,133,none,9.75,,,0,0,,1,,0.2335
+"4 few, ref 10x",6,back,9,133,none,1.45,,,,,,,,0.2335
+"4 few, ref 10x",7,new,15,137,correct,1.88,1,1,11,10,,1,0.3994,0.3994
+"4 few, ref 10x",7,previous,15,137,correct,4.47,1,1,11,10,,1,0.3994,0.3994
+"4 few, ref 10x",7,back,15,137,correct,1.62,,,,7,135,1,,0.3994
+"4 few, ref 10x",8,new,10,108,correct,4.96,1,1,7,5,,1,0.4326,0.4326
+"4 few, ref 10x",8,previous,10,108,correct,8.45,1,1,7,5,,1,0.4326,0.4326
+"4 few, ref 10x",8,back,10,108,none,1.19,,,,,,,,0.4326
+"4 few, ref 10x",9,new,11,125,correct,5.56,1,1,4,4,,1,1.8409,1.8409
+"4 few, ref 10x",9,previous,11,125,correct,9.68,1,1,4,4,,1,1.8409,1.8409
+"4 few, ref 10x",9,back,11,125,none,2.05,,,,,,,,1.8409
+"4 few, ref 10x",10,new,7,105,none,3.81,,,0,0,,1,,0.36
+"4 few, ref 10x",10,previous,7,105,none,6.6,,,0,0,,1,,0.36
+"4 few, ref 10x",10,back,7,105,none,1.11,,,,,,,,0.36
+"4 few, ref 10x",11,new,12,114,correct,8.11,1,1,10,10,,1,1.0687,1.0687
+"4 few, ref 10x",11,previous,12,114,correct,13.78,1,1,9,9,,1,1.0687,1.0687
+"4 few, ref 10x",11,back,12,114,correct,1.77,,,,5,114,1,,1.0687
+"4 few, ref 10x",12,new,12,155,correct,6.86,1,1,10,8,,1,0.3415,0.3415
+"4 few, ref 10x",12,previous,12,155,correct,14.58,1,1,10,8,,1,0.3415,0.3415
+"4 few, ref 10x",12,back,12,155,none,2.77,,,,,,,,0.3415
+"4 few, ref 10x",13,new,15,113,correct,6.55,1,2,8,8,,1,0.9069,0.9069
+"4 few, ref 10x",13,previous,15,113,correct,10.72,1,2,8,8,,1,0.9069,0.9069
+"4 few, ref 10x",13,back,15,113,correct,1.88,,,,6,111,1,,0.9069
+"4 few, ref 10x",14,new,12,100,correct,2.08,1,1,11,11,,1,0.4951,0.4951
+"4 few, ref 10x",14,previous,12,100,correct,3.31,1,1,11,11,,1,0.4951,0.4951
+"4 few, ref 10x",14,back,12,100,correct,1.59,,,,4,100,1,,0.4951
+"4 few, ref 10x",15,new,13,133,correct,5.83,1,1,8,6,,1,0.5651,0.5651
+"4 few, ref 10x",15,previous,13,133,correct,10.95,1,1,5,5,,1,0.5651,0.5651
+"4 few, ref 10x",15,back,13,133,none,1.03,,,,,,,,0.5651
+"4 few, ref 10x",16,new,9,145,correct,5.38,1,2,8,8,,1,0.6509,0.6509
+"4 few, ref 10x",16,previous,9,145,correct,10.95,1,2,8,8,,1,0.6509,0.6509
+"4 few, ref 10x",16,back,9,145,correct,1.76,,,,6,145,1,,0.6509
+"4 few, ref 10x",17,new,13,109,correct,2.09,1,1,11,11,,1,1.4471,1.4471
+"4 few, ref 10x",17,previous,13,109,correct,4.0,1,1,11,11,,1,1.4471,1.4471
+"4 few, ref 10x",17,back,13,109,correct,1.78,,,,5,105,1,,1.4471
+"4 few, ref 10x",18,new,15,111,correct,2.56,1,1,11,11,,1,1.4024,1.4024
+"4 few, ref 10x",18,previous,15,111,correct,3.73,1,1,11,11,,1,1.4024,1.4024
+"4 few, ref 10x",18,back,15,111,correct,1.98,,,,7,111,1,,1.4024
+"4 few, ref 10x",19,new,10,104,correct,5.55,1,2,9,8,,1,0.6859,0.6859
+"4 few, ref 10x",19,previous,10,104,correct,8.37,1,2,9,8,,1,0.6859,0.6859
+"4 few, ref 10x",19,back,10,104,none,1.21,,,,,,,,0.6859
+"5 normal, ref 10x",0,new,226,2304,correct,3.34,1,1,12,12,,1,0.2409,0.2409
+"5 normal, ref 10x",0,previous,226,2304,correct,16.49,1,2,12,12,,1,0.2409,0.2409
+"5 normal, ref 10x",0,back,226,2304,correct,1.76,,,,6,102,1,,0.2409
+"5 normal, ref 10x",1,new,225,2402,correct,3.04,1,1,12,12,,1,0.2304,0.2304
+"5 normal, ref 10x",1,previous,225,2402,correct,3.04,1,1,12,12,,1,0.2304,0.2304
+"5 normal, ref 10x",1,back,225,2402,correct,1.88,,,,5,102,1,,0.2304
+"5 normal, ref 10x",2,new,189,2576,correct,18.77,2,2,20,20,,1,1.024,1.024
+"5 normal, ref 10x",2,previous,189,2576,correct,17.73,2,2,20,20,,1,1.024,1.024
+"5 normal, ref 10x",2,back,189,2576,correct,35.91,,,,22,1496,3,,1.024
+"5 normal, ref 10x",3,new,212,2255,correct,3.2,1,1,11,11,,1,0.4931,0.4931
+"5 normal, ref 10x",3,previous,212,2255,correct,3.27,1,1,11,11,,1,0.4931,0.4931
+"5 normal, ref 10x",3,back,212,2255,correct,1.98,,,,7,101,1,,0.4931
+"5 normal, ref 10x",4,new,199,2371,correct,18.1,1,2,14,14,,1,0.7452,0.7452
+"5 normal, ref 10x",4,previous,199,2371,correct,15.59,1,2,15,15,,1,0.7452,0.7452
+"5 normal, ref 10x",4,back,199,2371,correct,1.84,,,,3,100,1,,0.7452
+"5 normal, ref 10x",5,new,191,1915,correct,2.99,1,1,12,12,,1,0.2575,0.2575
+"5 normal, ref 10x",5,previous,191,1915,correct,3.75,1,1,12,12,,1,0.2575,0.2575
+"5 normal, ref 10x",5,back,191,1915,correct,2.09,,,,3,97,1,,0.2575
+"5 normal, ref 10x",6,new,214,2444,correct,20.01,2,2,15,15,,1,0.391,0.391
+"5 normal, ref 10x",6,previous,214,2444,correct,18.41,2,2,15,15,,1,0.391,0.391
+"5 normal, ref 10x",6,back,214,2444,correct,4.46,,,,3,399,2,,0.391
+"5 normal, ref 10x",7,new,203,1746,correct,3.23,1,1,12,12,,1,0.2511,0.2511
+"5 normal, ref 10x",7,previous,203,1746,correct,3.27,1,1,12,12,,1,0.2511,0.2511
+"5 normal, ref 10x",7,back,203,1746,correct,2.0,,,,5,110,1,,0.2511
+"5 normal, ref 10x",8,new,224,2298,correct,17.74,1,2,11,11,,1,0.3275,0.3275
+"5 normal, ref 10x",8,previous,224,2298,correct,15.89,1,2,11,11,,1,0.3275,0.3275
+"5 normal, ref 10x",8,back,224,2298,correct,4.1,,,,7,382,2,,0.3275
+"5 normal, ref 10x",9,new,231,1913,correct,3.58,1,1,11,11,,1,0.2401,0.2401
+"5 normal, ref 10x",9,previous,231,1913,correct,16.22,1,2,12,12,,1,0.2401,0.2401
+"5 normal, ref 10x",9,back,231,1913,correct,1.81,,,,9,103,1,,0.2401
+"5 normal, ref 10x",10,new,240,1783,correct,2.81,1,1,14,14,,1,0.5239,0.5239
+"5 normal, ref 10x",10,previous,240,1783,correct,16.8,1,2,16,16,,1,0.5239,0.5239
+"5 normal, ref 10x",10,back,240,1783,correct,1.83,,,,5,108,1,,0.5239
+"5 normal, ref 10x",11,new,213,2393,correct,18.55,2,2,17,17,,1,1.1354,1.1354
+"5 normal, ref 10x",11,previous,213,2393,correct,15.86,2,2,17,17,,1,1.1354,1.1354
+"5 normal, ref 10x",11,back,213,2393,correct,4.33,,,,4,392,2,,1.1354
+"5 normal, ref 10x",12,new,208,2437,correct,3.91,1,1,12,12,,1,0.9081,0.9081
+"5 normal, ref 10x",12,previous,208,2437,correct,17.01,1,2,14,14,,1,0.9081,0.9081
+"5 normal, ref 10x",12,back,208,2437,correct,1.92,,,,6,104,1,,0.9081
+"5 normal, ref 10x",13,new,221,2040,correct,19.32,1,2,17,17,,1,1.1881,1.1881
+"5 normal, ref 10x",13,previous,221,2040,correct,16.85,2,2,16,16,,1,1.1881,1.1881
+"5 normal, ref 10x",13,back,221,2040,correct,4.76,,,,6,397,2,,1.1881
+"5 normal, ref 10x",14,new,229,2441,correct,3.6,1,1,11,11,,1,0.3452,0.3452
+"5 normal, ref 10x",14,previous,229,2441,correct,18.14,1,2,16,16,,1,0.3452,0.3452
+"5 normal, ref 10x",14,back,229,2441,correct,1.85,,,,5,101,1,,0.3452
+"5 normal, ref 10x",15,new,185,2548,correct,3.01,1,1,11,11,,1,0.8402,0.8402
+"5 normal, ref 10x",15,previous,185,2548,correct,17.62,1,2,15,15,,1,0.8402,0.8402
+"5 normal, ref 10x",15,back,185,2548,correct,2.16,,,,6,102,1,,0.8402
+"5 normal, ref 10x",16,new,225,2589,correct,18.94,1,2,17,17,,1,0.3733,0.3733
+"5 normal, ref 10x",16,previous,225,2589,correct,17.78,2,2,19,19,,1,0.3733,0.3733
+"5 normal, ref 10x",16,back,225,2589,correct,5.12,,,,5,385,2,,0.3733
+"5 normal, ref 10x",17,new,208,2559,correct,3.25,1,1,12,12,,1,0.23,0.23
+"5 normal, ref 10x",17,previous,208,2559,correct,3.35,1,1,12,12,,1,0.23,0.23
+"5 normal, ref 10x",17,back,208,2559,correct,1.92,,,,6,97,1,,0.23
+"5 normal, ref 10x",18,new,200,1925,correct,19.35,2,2,11,11,,1,1.5921,1.5921
+"5 normal, ref 10x",18,previous,200,1925,correct,16.71,2,2,11,11,,1,1.5921,1.5921
+"5 normal, ref 10x",18,back,200,1925,correct,44.7,,,,24,1600,3,,1.5921
+"5 normal, ref 10x",19,new,218,1991,correct,3.22,1,1,14,14,,1,0.632,0.632
+"5 normal, ref 10x",19,previous,218,1991,correct,16.84,2,2,20,20,,1,0.632,0.632
+"5 normal, ref 10x",19,back,218,1991,correct,1.99,,,,3,107,1,,0.632
+"6 many, ref 10x",0,new,3191,26936,correct,19.5,1,2,12,12,,1,0.3862,0.3862
+"6 many, ref 10x",0,previous,3191,26936,correct,17.31,2,2,14,14,,1,0.3862,0.3862
+"6 many, ref 10x",0,back,3191,26936,correct,5.95,,,,4,400,2,,0.3862
+"6 many, ref 10x",1,new,3159,32767,correct,3.43,1,1,11,11,,1,1.3109,1.3109
+"6 many, ref 10x",1,previous,3159,32767,correct,15.79,1,2,13,13,,1,1.3109,1.3109
+"6 many, ref 10x",1,back,3159,32767,correct,6.15,,,,5,398,2,,1.3109
+"6 many, ref 10x",2,new,3229,26996,correct,24.04,1,2,17,17,,1,1.0057,1.0057
+"6 many, ref 10x",2,previous,3229,26996,correct,24.75,2,2,20,20,,1,1.0057,1.0057
+"6 many, ref 10x",2,back,3229,26996,correct,3.66,,,,3,99,1,,1.0057
+"6 many, ref 10x",3,new,3197,26708,correct,4.36,1,1,11,11,,1,0.4917,0.4917
+"6 many, ref 10x",3,previous,3197,26708,correct,17.49,1,2,16,16,,1,0.4917,0.4917
+"6 many, ref 10x",3,back,3197,26708,correct,3.07,,,,5,100,1,,0.4917
+"6 many, ref 10x",4,new,3289,38931,correct,18.95,2,2,16,16,,1,0.9124,0.9124
+"6 many, ref 10x",4,previous,3289,38931,correct,17.24,2,2,19,19,,1,0.9124,0.9124
+"6 many, ref 10x",4,back,3289,38931,correct,44.58,,,,17,1586,3,,0.9124
+"6 many, ref 10x",5,new,3273,30456,correct,18.76,1,2,16,16,,1,1.2043,1.2043
+"6 many, ref 10x",5,previous,3273,30456,correct,15.86,1,2,16,16,,1,1.2043,1.2043
+"6 many, ref 10x",5,back,3273,30456,correct,2.96,,,,5,99,1,,1.2043
+"6 many, ref 10x",6,new,3255,38043,correct,3.61,1,1,12,12,,1,0.8404,0.8404
+"6 many, ref 10x",6,previous,3255,38043,correct,15.79,1,2,14,14,,1,0.8404,0.8404
+"6 many, ref 10x",6,back,3255,38043,correct,2.86,,,,3,99,1,,0.8404
+"6 many, ref 10x",7,new,3255,28380,correct,18.24,2,2,11,11,,1,1.3131,1.3131
+"6 many, ref 10x",7,previous,3255,28380,correct,17.05,2,2,11,11,,1,1.3131,1.3131
+"6 many, ref 10x",7,back,3255,28380,correct,5.89,,,,4,402,2,,1.3131
+"6 many, ref 10x",8,new,3240,34713,correct,16.96,1,2,16,16,,1,0.7228,0.7228
+"6 many, ref 10x",8,previous,3240,34713,correct,16.04,2,2,12,12,,1,0.7228,0.7228
+"6 many, ref 10x",8,back,3240,34713,correct,5.89,,,,10,407,2,,0.7228
+"6 many, ref 10x",9,new,3218,33876,correct,3.37,1,1,11,11,,1,0.8344,0.8344
+"6 many, ref 10x",9,previous,3218,33876,correct,15.92,1,2,14,14,,1,0.8344,0.8344
+"6 many, ref 10x",9,back,3218,33876,correct,3.54,,,,5,100,1,,0.8344
+"6 many, ref 10x",10,new,3150,27049,correct,4.32,1,1,14,14,,1,0.3457,0.3457
+"6 many, ref 10x",10,previous,3150,27049,correct,17.06,2,2,18,18,,1,0.3457,0.3457
+"6 many, ref 10x",10,back,3150,27049,correct,5.74,,,,5,399,2,,0.3457
+"6 many, ref 10x",11,new,3149,31102,correct,17.6,1,2,17,17,,1,1.008,1.008
+"6 many, ref 10x",11,previous,3149,31102,correct,16.13,1,2,17,17,,1,1.008,1.008
+"6 many, ref 10x",11,back,3149,31102,correct,3.23,,,,4,99,1,,1.008
+"6 many, ref 10x",12,new,3273,36091,correct,3.28,1,1,12,11,,1,0.5419,0.5419
+"6 many, ref 10x",12,previous,3273,36091,correct,3.52,1,1,12,11,,1,0.5419,0.5419
+"6 many, ref 10x",12,back,3273,36091,correct,3.09,,,,4,100,1,,0.5419
+"6 many, ref 10x",13,new,3294,33889,correct,18.38,1,2,16,16,,1,0.8399,0.8399
+"6 many, ref 10x",13,previous,3294,33889,correct,16.09,1,2,16,16,,1,0.8399,0.8399
+"6 many, ref 10x",13,back,3294,33889,correct,6.36,,,,4,401,2,,0.8399
+"6 many, ref 10x",14,new,3212,39392,correct,3.51,1,1,11,11,,1,0.5922,0.5922
+"6 many, ref 10x",14,previous,3212,39392,correct,16.79,1,2,19,19,,1,0.5922,0.5922
+"6 many, ref 10x",14,back,3212,39392,correct,3.2,,,,6,99,1,,0.5922
+"6 many, ref 10x",15,new,3217,39083,correct,3.08,1,1,12,12,,1,1.2247,1.2247
+"6 many, ref 10x",15,previous,3217,39083,correct,3.53,1,1,12,12,,1,1.2247,1.2247
+"6 many, ref 10x",15,back,3217,39083,correct,3.91,,,,7,99,1,,1.2247
+"6 many, ref 10x",16,new,3311,39645,correct,19.66,1,2,13,13,,1,0.5731,0.5731
+"6 many, ref 10x",16,previous,3311,39645,correct,15.61,1,2,13,13,,1,0.5731,0.5731
+"6 many, ref 10x",16,back,3311,39645,correct,3.53,,,,3,100,1,,0.5731
+"6 many, ref 10x",17,new,3302,34061,correct,17.96,1,2,12,12,,1,1.4373,1.4373
+"6 many, ref 10x",17,previous,3302,34061,correct,16.17,2,2,18,18,,1,1.4373,1.4373
+"6 many, ref 10x",17,back,3302,34061,correct,6.22,,,,7,403,2,,1.4373
+"6 many, ref 10x",18,new,3194,30431,correct,3.07,1,1,11,11,,1,0.8762,0.8762
+"6 many, ref 10x",18,previous,3194,30431,correct,15.73,2,2,20,20,,1,0.8762,0.8762
+"6 many, ref 10x",18,back,3194,30431,correct,2.8,,,,5,99,1,,0.8762
+"6 many, ref 10x",19,new,3262,33375,correct,2.83,1,1,12,12,,1,1.9992,1.9992
+"6 many, ref 10x",19,previous,3262,33375,correct,3.28,1,1,12,12,,1,1.9992,1.9992
+"6 many, ref 10x",19,back,3262,33375,correct,2.86,,,,7,99,1,,1.9992
+7 cluster in field,0,new,519,1458,correct,1.65,1,1,12,12,,1,0.4737,0.4737
+7 cluster in field,0,previous,519,1458,correct,2.09,1,1,11,11,,1,0.4737,0.4737
+7 cluster in field,0,back,519,1458,correct,1.41,,,,8,49,1,,0.4737
+7 cluster in field,1,new,546,1209,correct,1.98,1,1,13,12,,1,0.7993,0.7993
+7 cluster in field,1,previous,546,1209,correct,5.75,1,2,15,14,,1,0.7993,0.7993
+7 cluster in field,1,back,546,1209,correct,1.48,,,,6,52,1,,0.7993
+7 cluster in field,2,new,543,1018,correct,1.49,1,1,11,11,,1,1.2685,1.2685
+7 cluster in field,2,previous,543,1018,correct,5.98,1,2,11,11,,1,1.2685,1.2685
+7 cluster in field,2,back,543,1018,correct,1.32,,,,9,49,1,,1.2685
+7 cluster in field,3,new,535,1012,correct,1.63,1,1,11,11,,1,0.2244,0.2244
+7 cluster in field,3,previous,535,1012,correct,1.39,1,1,11,11,,1,0.2244,0.2244
+7 cluster in field,3,back,535,1012,correct,1.32,,,,10,49,1,,0.2244
+7 cluster in field,4,new,531,1445,correct,1.44,1,1,11,11,,1,1.9936,1.9936
+7 cluster in field,4,previous,531,1445,correct,1.46,1,1,11,11,,1,1.9936,1.9936
+7 cluster in field,4,back,531,1445,correct,1.32,,,,8,51,1,,1.9936
+7 cluster in field,5,new,531,1190,correct,1.45,1,1,13,13,,1,0.4402,0.4402
+7 cluster in field,5,previous,531,1190,correct,1.43,1,1,13,13,,1,0.4402,0.4402
+7 cluster in field,5,back,531,1190,correct,1.32,,,,8,46,1,,0.4402
+7 cluster in field,6,new,507,1194,correct,1.53,1,1,13,13,,1,0.3773,0.3773
+7 cluster in field,6,previous,507,1194,correct,5.69,1,2,19,19,,1,0.3773,0.3773
+7 cluster in field,6,back,507,1194,correct,1.3,,,,4,49,1,,0.3773
+7 cluster in field,7,new,550,1368,correct,1.63,1,1,12,12,,1,0.3271,0.3271
+7 cluster in field,7,previous,550,1368,correct,5.53,1,2,13,13,,1,0.3271,0.3271
+7 cluster in field,7,back,550,1368,correct,1.33,,,,9,45,1,,0.3271
+7 cluster in field,8,new,549,1227,correct,1.53,1,1,11,11,,1,0.425,0.425
+7 cluster in field,8,previous,549,1227,correct,6.02,2,2,14,14,,1,0.425,0.425
+7 cluster in field,8,back,549,1227,correct,1.76,,,,7,49,1,,0.425
+7 cluster in field,9,new,531,988,correct,1.54,1,1,12,12,,1,0.4657,0.4657
+7 cluster in field,9,previous,531,988,correct,1.54,1,1,12,12,,1,0.4657,0.4657
+7 cluster in field,9,back,531,988,correct,1.3,,,,6,53,1,,0.4657
+7 cluster in field,10,new,484,1312,correct,1.38,1,1,11,11,,1,0.2445,0.2445
+7 cluster in field,10,previous,484,1312,correct,1.51,1,1,11,11,,1,0.2445,0.2445
+7 cluster in field,10,back,484,1312,correct,1.36,,,,10,54,1,,0.2445
+7 cluster in field,11,new,526,1377,correct,1.49,1,1,12,12,,1,0.2431,0.2431
+7 cluster in field,11,previous,526,1377,correct,2.01,1,1,11,10,,1,0.2431,0.2431
+7 cluster in field,11,back,526,1377,correct,1.32,,,,6,54,1,,0.2431
+7 cluster in field,12,new,531,1020,correct,2.25,1,1,15,15,,1,0.3274,0.3274
+7 cluster in field,12,previous,531,1020,correct,6.07,1,2,17,17,,1,0.3274,0.3274
+7 cluster in field,12,back,531,1020,correct,1.32,,,,10,49,1,,0.3274
+7 cluster in field,13,new,504,1295,correct,1.79,1,1,11,11,,1,0.6976,0.6976
+7 cluster in field,13,previous,504,1295,correct,6.48,1,2,17,17,,1,0.6976,0.6976
+7 cluster in field,13,back,504,1295,correct,1.32,,,,8,44,1,,0.6976
+7 cluster in field,14,new,524,1422,correct,1.57,1,1,11,11,,1,1.3239,1.3239
+7 cluster in field,14,previous,524,1422,correct,1.48,1,1,11,11,,1,1.3239,1.3239
+7 cluster in field,14,back,524,1422,correct,1.33,,,,10,50,1,,1.3239
+7 cluster in field,15,new,558,1422,correct,1.56,1,1,11,11,,1,0.9959,0.9959
+7 cluster in field,15,previous,558,1422,correct,1.56,1,1,11,11,,1,0.9959,0.9959
+7 cluster in field,15,back,558,1422,correct,1.38,,,,9,50,1,,0.9959
+7 cluster in field,16,new,507,1415,correct,1.89,1,1,11,11,,1,1.1318,1.1318
+7 cluster in field,16,previous,507,1415,correct,8.74,1,2,12,12,,1,1.1318,1.1318
+7 cluster in field,16,back,507,1415,correct,2.68,,,,8,47,1,,1.1318
+7 cluster in field,17,new,531,1106,correct,2.87,1,1,13,13,,1,0.6478,0.6478
+7 cluster in field,17,previous,531,1106,correct,2.74,1,1,13,13,,1,0.6478,0.6478
+7 cluster in field,17,back,531,1106,correct,1.9,,,,7,46,1,,0.6478
+7 cluster in field,18,new,578,1363,correct,2.03,1,1,11,11,,1,0.3288,0.3288
+7 cluster in field,18,previous,578,1363,correct,1.66,1,1,11,11,,1,0.3288,0.3288
+7 cluster in field,18,back,578,1363,correct,2.82,,,,9,51,1,,0.3288
+7 cluster in field,19,new,539,1174,correct,2.26,1,1,11,11,,1,0.3408,0.3408
+7 cluster in field,19,previous,539,1174,correct,7.26,1,2,12,12,,1,0.3408,0.3408
+7 cluster in field,19,back,539,1174,correct,1.91,,,,9,47,1,,0.3408
+8 cluster outside field,0,new,217,3546,correct,6.22,1,2,13,13,,1,0.3359,0.3359
+8 cluster outside field,0,previous,217,3546,correct,6.46,1,2,13,13,,1,0.3359,0.3359
+8 cluster outside field,0,back,217,3546,correct,9.57,,,,3,381,3,,0.3359
+8 cluster outside field,1,new,209,3834,correct,6.92,1,2,13,13,,1,0.2891,0.2891
+8 cluster outside field,1,previous,209,3834,correct,7.02,1,2,13,13,,1,0.2891,0.2891
+8 cluster outside field,1,back,209,3834,correct,10.36,,,,4,358,3,,0.2891
+8 cluster outside field,2,new,232,3573,correct,7.25,2,2,15,15,,1,0.9635,0.9635
+8 cluster outside field,2,previous,232,3573,correct,7.17,2,2,15,15,,1,0.9635,0.9635
+8 cluster outside field,2,back,232,3573,correct,11.52,,,,3,359,3,,0.9635
+8 cluster outside field,3,new,231,3805,correct,6.38,2,2,11,11,,1,1.0772,1.0772
+8 cluster outside field,3,previous,231,3805,correct,6.82,2,2,11,11,,1,1.0772,1.0772
+8 cluster outside field,3,back,231,3805,none,22.11,,,,,,,,1.0772
+8 cluster outside field,4,new,232,3586,correct,6.65,1,2,14,14,,1,0.6589,0.6589
+8 cluster outside field,4,previous,232,3586,correct,7.14,1,2,14,14,,1,0.6589,0.6589
+8 cluster outside field,4,back,232,3586,correct,20.73,,,,3,611,4,,0.6589
+8 cluster outside field,5,new,228,3746,correct,6.77,2,2,14,14,,1,0.5769,0.5769
+8 cluster outside field,5,previous,228,3746,correct,8.29,2,2,14,14,,1,0.5769,0.5769
+8 cluster outside field,5,back,228,3746,correct,9.55,,,,3,429,3,,0.5769
+8 cluster outside field,6,new,217,3650,correct,6.41,1,2,11,11,,1,0.3612,0.3612
+8 cluster outside field,6,previous,217,3650,correct,7.13,1,2,17,17,,1,0.3612,0.3612
+8 cluster outside field,6,back,217,3650,correct,19.9,,,,5,598,4,,0.3612
+8 cluster outside field,7,new,249,3822,correct,5.81,1,2,14,14,,1,0.7511,0.7511
+8 cluster outside field,7,previous,249,3822,correct,6.06,2,2,14,14,,1,0.7511,0.7511
+8 cluster outside field,7,back,249,3822,correct,10.2,,,,4,440,3,,0.7511
+8 cluster outside field,8,new,238,3350,correct,5.81,1,2,13,13,,1,0.8304,0.8304
+8 cluster outside field,8,previous,238,3350,correct,6.19,2,2,16,16,,1,0.8304,0.8304
+8 cluster outside field,8,back,238,3350,correct,17.0,,,,4,525,4,,0.8304
+8 cluster outside field,9,new,226,3581,correct,5.41,2,2,12,12,,1,0.2004,0.2004
+8 cluster outside field,9,previous,226,3581,correct,6.01,2,2,12,12,,1,0.2004,0.2004
+8 cluster outside field,9,back,226,3581,none,18.27,,,,,,,,0.2004
+8 cluster outside field,10,new,249,3828,correct,1.64,1,1,11,11,,1,0.2223,0.2223
+8 cluster outside field,10,previous,249,3828,correct,1.64,1,1,11,11,,1,0.2223,0.2223
+8 cluster outside field,10,back,249,3828,correct,9.38,,,,4,397,3,,0.2223
+8 cluster outside field,11,new,254,3932,correct,1.75,1,1,11,11,,1,0.4137,0.4137
+8 cluster outside field,11,previous,254,3932,correct,1.5,1,1,11,11,,1,0.4137,0.4137
+8 cluster outside field,11,back,254,3932,correct,3.53,,,,7,117,2,,0.4137
+8 cluster outside field,12,new,217,4285,correct,6.23,2,2,14,14,,1,1.4591,1.4591
+8 cluster outside field,12,previous,217,4285,correct,15.9,2,3,18,18,,1,1.4591,1.4591
+8 cluster outside field,12,back,217,4285,none,19.05,,,,,,,,1.4591
+8 cluster outside field,13,new,211,3974,correct,1.61,1,1,11,11,,1,0.251,0.251
+8 cluster outside field,13,previous,211,3974,correct,2.28,1,1,13,13,,1,0.251,0.251
+8 cluster outside field,13,back,211,3974,correct,4.16,,,,5,96,2,,0.251
+8 cluster outside field,14,new,200,3268,correct,1.92,1,1,11,11,,1,1.1568,1.1568
+8 cluster outside field,14,previous,200,3268,correct,6.47,1,2,11,11,,1,1.1568,1.1568
+8 cluster outside field,14,back,200,3268,correct,20.34,,,,3,524,4,,1.1568
+8 cluster outside field,15,new,227,4508,correct,6.09,1,2,12,12,,1,0.442,0.442
+8 cluster outside field,15,previous,227,4508,correct,6.5,1,2,11,11,,1,0.442,0.442
+8 cluster outside field,15,back,227,4508,none,19.75,,,,,,,,0.442
+8 cluster outside field,16,new,211,4062,correct,5.23,2,2,12,12,,1,1.2507,1.2507
+8 cluster outside field,16,previous,211,4062,correct,6.33,2,2,12,12,,1,1.2507,1.2507
+8 cluster outside field,16,back,211,4062,none,20.88,,,,,,,,1.2507
+8 cluster outside field,17,new,208,4289,correct,5.66,1,2,15,15,,1,0.695,0.695
+8 cluster outside field,17,previous,208,4289,correct,6.43,1,2,15,15,,1,0.695,0.695
+8 cluster outside field,17,back,208,4289,correct,3.47,,,,7,108,2,,0.695
+8 cluster outside field,18,new,231,4245,correct,6.43,1,2,12,12,,1,0.3556,0.3556
+8 cluster outside field,18,previous,231,4245,correct,6.68,1,2,17,17,,1,0.3556,0.3556
+8 cluster outside field,18,back,231,4245,correct,19.35,,,,4,598,4,,0.3556
+8 cluster outside field,19,new,225,4134,correct,5.61,2,2,11,11,,1,0.8323,0.8323
+8 cluster outside field,19,previous,225,4134,correct,6.31,2,2,11,11,,1,0.8323,0.8323
+8 cluster outside field,19,back,225,4134,correct,8.85,,,,3,391,3,,0.8323
+9 coverage 50%,0,new,232,983,correct,5.28,1,2,14,14,,1,0.4166,0.4166
+9 coverage 50%,0,previous,232,983,correct,5.75,2,2,12,12,,1,0.4166,0.4166
+9 coverage 50%,0,back,232,983,correct,3.27,,,,10,152,2,,0.4166
+9 coverage 50%,1,new,215,1012,correct,5.7,2,2,13,13,,1,0.3378,0.3378
+9 coverage 50%,1,previous,215,1012,correct,6.97,2,2,13,13,,1,0.3378,0.3378
+9 coverage 50%,1,back,215,1012,correct,11.63,,,,13,639,3,,0.3378
+9 coverage 50%,2,new,199,905,correct,7.92,2,2,11,11,,1,0.4937,0.4937
+9 coverage 50%,2,previous,199,905,correct,7.29,2,2,11,11,,1,0.4937,0.4937
+9 coverage 50%,2,back,199,905,correct,3.16,,,,8,163,2,,0.4937
+9 coverage 50%,3,new,231,825,correct,5.68,1,2,11,11,,1,0.7802,0.7802
+9 coverage 50%,3,previous,231,825,correct,7.02,1,2,11,11,,1,0.7802,0.7802
+9 coverage 50%,3,back,231,825,correct,1.91,,,,5,38,1,,0.7802
+9 coverage 50%,4,new,207,948,correct,5.39,2,2,14,14,,1,0.5145,0.5145
+9 coverage 50%,4,previous,207,948,correct,17.47,3,3,15,15,,1,0.5145,0.5145
+9 coverage 50%,4,back,207,948,correct,3.58,,,,6,170,2,,0.5145
+9 coverage 50%,5,new,233,741,correct,5.5,2,2,16,16,,1,1.0146,1.0146
+9 coverage 50%,5,previous,233,741,correct,6.34,2,2,14,14,,1,1.0146,1.0146
+9 coverage 50%,5,back,233,741,correct,3.02,,,,5,161,2,,1.0146
+9 coverage 50%,6,new,204,899,correct,5.92,2,2,18,18,,1,1.3056,1.3056
+9 coverage 50%,6,previous,204,899,correct,5.57,1,2,11,11,,1,1.3056,1.3056
+9 coverage 50%,6,back,204,899,correct,1.29,,,,6,40,1,,1.3056
+9 coverage 50%,7,new,234,789,correct,6.49,1,2,11,11,,1,0.2921,0.2921
+9 coverage 50%,7,previous,234,789,correct,6.11,1,2,11,11,,1,0.2921,0.2921
+9 coverage 50%,7,back,234,789,correct,1.27,,,,4,40,1,,0.2921
+9 coverage 50%,8,new,197,758,correct,1.53,1,1,11,11,,1,0.2207,0.2207
+9 coverage 50%,8,previous,197,758,correct,6.45,2,2,15,14,,1,0.2207,0.2207
+9 coverage 50%,8,back,197,758,correct,3.27,,,,9,148,2,,0.2207
+9 coverage 50%,9,new,213,1002,correct,6.7,2,2,11,11,,1,0.9944,0.9944
+9 coverage 50%,9,previous,213,1002,correct,7.6,2,2,11,11,,1,0.9944,0.9944
+9 coverage 50%,9,back,213,1002,correct,3.37,,,,5,162,2,,0.9944
+9 coverage 50%,10,new,201,882,correct,5.82,2,2,15,15,,1,1.0716,1.0716
+9 coverage 50%,10,previous,201,882,correct,6.2,2,2,15,15,,1,1.0716,1.0716
+9 coverage 50%,10,back,201,882,correct,3.15,,,,7,157,2,,1.0716
+9 coverage 50%,11,new,202,994,correct,5.97,2,2,15,15,,1,1.1067,1.1067
+9 coverage 50%,11,previous,202,994,correct,6.88,2,2,15,15,,1,1.1067,1.1067
+9 coverage 50%,11,back,202,994,correct,4.9,,,,5,164,2,,1.1067
+9 coverage 50%,12,new,204,846,correct,8.03,2,2,15,15,,1,0.3594,0.3594
+9 coverage 50%,12,previous,204,846,correct,20.65,2,3,16,15,,1,0.3594,0.3594
+9 coverage 50%,12,back,204,846,correct,13.79,,,,11,629,3,,0.3594
+9 coverage 50%,13,new,198,733,correct,5.53,1,2,11,11,,1,1.8324,1.8324
+9 coverage 50%,13,previous,198,733,correct,6.77,1,2,11,11,,1,1.8324,1.8324
+9 coverage 50%,13,back,198,733,correct,2.95,,,,6,151,2,,1.8324
+9 coverage 50%,14,new,245,974,correct,6.41,1,2,16,16,,1,0.7157,0.7157
+9 coverage 50%,14,previous,245,974,correct,6.34,1,2,15,15,,1,0.7157,0.7157
+9 coverage 50%,14,back,245,974,correct,1.27,,,,3,38,1,,0.7157
+9 coverage 50%,15,new,211,946,correct,6.36,1,2,11,11,,1,1.4964,1.4964
+9 coverage 50%,15,previous,211,946,correct,6.43,1,2,11,11,,1,1.4964,1.4964
+9 coverage 50%,15,back,211,946,correct,3.38,,,,8,156,2,,1.4964
+9 coverage 50%,16,new,234,794,correct,5.57,1,2,14,14,,1,0.4809,0.4809
+9 coverage 50%,16,previous,234,794,correct,6.77,2,2,11,11,,1,0.4809,0.4809
+9 coverage 50%,16,back,234,794,correct,3.33,,,,8,163,2,,0.4809
+9 coverage 50%,17,new,209,1039,correct,17.71,2,3,13,13,,1,0.7976,0.7976
+9 coverage 50%,17,previous,209,1039,correct,16.77,2,3,13,13,,1,0.7976,0.7976
+9 coverage 50%,17,back,209,1039,correct,3.18,,,,4,161,2,,0.7976
+9 coverage 50%,18,new,222,936,correct,5.71,2,2,11,11,,1,0.2733,0.2733
+9 coverage 50%,18,previous,222,936,correct,5.87,2,2,11,11,,1,0.2733,0.2733
+9 coverage 50%,18,back,222,936,correct,3.37,,,,7,165,2,,0.2733
+9 coverage 50%,19,new,245,781,correct,7.17,2,2,14,14,,1,1.2026,1.2026
+9 coverage 50%,19,previous,245,781,correct,6.8,2,2,11,11,,1,1.2026,1.2026
+9 coverage 50%,19,back,245,781,correct,3.62,,,,8,158,2,,1.2026
+10 coverage 25%,0,new,239,1015,correct,17.76,2,3,12,12,,1,0.802,0.802
+10 coverage 25%,0,previous,239,1015,correct,16.93,2,3,12,12,,1,0.802,0.802
+10 coverage 25%,0,back,239,1015,correct,12.19,,,,6,658,3,,0.802
+10 coverage 25%,1,new,221,825,correct,15.32,3,3,12,12,,1,1.7179,1.7179
+10 coverage 25%,1,previous,221,825,correct,16.32,3,3,12,12,,1,1.7179,1.7179
+10 coverage 25%,1,back,221,825,correct,12.2,,,,3,648,3,,1.7179
+10 coverage 25%,2,new,209,948,correct,17.31,2,3,12,12,,1,1.5109,1.5109
+10 coverage 25%,2,previous,209,948,correct,18.87,3,3,11,11,,1,1.5109,1.5109
+10 coverage 25%,2,back,209,948,correct,5.47,,,,3,174,2,,1.5109
+10 coverage 25%,3,new,216,924,correct,6.19,1,2,12,12,,1,0.7125,0.7125
+10 coverage 25%,3,previous,216,924,correct,7.9,2,2,14,14,,1,0.7125,0.7125
+10 coverage 25%,3,back,216,924,correct,3.44,,,,5,162,2,,0.7125
+10 coverage 25%,4,new,220,1005,correct,19.68,2,3,10,10,,1,1.3594,1.3594
+10 coverage 25%,4,previous,220,1005,correct,20.84,2,3,9,9,,1,1.3594,1.3594
+10 coverage 25%,4,back,220,1005,correct,3.65,,,,4,156,2,,1.3594
+10 coverage 25%,5,new,208,913,correct,17.66,2,3,15,12,,1,0.2527,0.2527
+10 coverage 25%,5,previous,208,913,correct,18.69,3,3,11,6,,1,0.2527,0.2527
+10 coverage 25%,5,back,208,913,correct,12.14,,,,6,675,3,,0.2527
+10 coverage 25%,6,new,218,987,correct,6.08,2,2,12,12,,1,0.4055,0.4055
+10 coverage 25%,6,previous,218,987,correct,18.93,2,3,12,12,,1,0.4055,0.4055
+10 coverage 25%,6,back,218,987,correct,4.36,,,,10,159,2,,0.4055
+10 coverage 25%,7,new,248,864,correct,18.24,3,3,16,16,,1,0.8498,0.8498
+10 coverage 25%,7,previous,248,864,correct,20.01,3,3,16,16,,1,0.8498,0.8498
+10 coverage 25%,7,back,248,864,correct,13.13,,,,8,643,3,,0.8498
+10 coverage 25%,8,new,216,875,correct,18.01,3,3,5,5,,1,0.4415,0.4415
+10 coverage 25%,8,previous,216,875,none,19.73,,,0,0,,1,,0.4415
+10 coverage 25%,8,back,216,875,correct,24.78,,,,3,875,4,,0.4415
+10 coverage 25%,9,new,193,825,correct,7.37,2,2,11,11,,1,1.4544,1.4544
+10 coverage 25%,9,previous,193,825,correct,7.11,2,2,11,11,,1,1.4544,1.4544
+10 coverage 25%,9,back,193,825,correct,3.66,,,,6,173,2,,1.4544
+10 coverage 25%,10,new,238,947,correct,18.16,3,3,10,10,,1,1.1072,1.1072
+10 coverage 25%,10,previous,238,947,correct,20.3,3,3,10,10,,1,1.1072,1.1072
+10 coverage 25%,10,back,238,947,correct,12.33,,,,12,631,3,,1.1072
+10 coverage 25%,11,new,222,838,correct,17.35,3,3,9,9,,1,1.5445,1.5445
+10 coverage 25%,11,previous,222,838,correct,18.67,3,3,9,9,,1,1.5445,1.5445
+10 coverage 25%,11,back,222,838,correct,11.8,,,,3,617,3,,1.5445
+10 coverage 25%,12,new,212,899,correct,17.79,3,3,9,7,,1,0.2024,0.2024
+10 coverage 25%,12,previous,212,899,correct,18.38,3,3,9,7,,1,0.2024,0.2024
+10 coverage 25%,12,back,212,899,correct,12.21,,,,3,622,3,,0.2024
+10 coverage 25%,13,new,215,936,correct,18.57,3,3,9,9,,1,1.0921,1.0921
+10 coverage 25%,13,previous,215,936,correct,20.02,3,3,9,9,,1,1.0921,1.0921
+10 coverage 25%,13,back,215,936,correct,24.62,,,,6,892,4,,1.0921
+10 coverage 25%,14,new,202,773,correct,16.62,2,3,11,11,,1,0.5429,0.5429
+10 coverage 25%,14,previous,202,773,correct,17.83,2,3,11,11,,1,0.5429,0.5429
+10 coverage 25%,14,back,202,773,correct,21.6,,,,4,769,4,,0.5429
+10 coverage 25%,15,new,205,851,correct,17.76,2,3,9,9,,1,0.7313,0.7313
+10 coverage 25%,15,previous,205,851,correct,22.8,3,3,6,6,,1,0.7313,0.7313
+10 coverage 25%,15,back,205,851,correct,14.87,,,,6,657,3,,0.7313
+10 coverage 25%,16,new,209,1071,correct,19.01,3,3,13,12,,1,0.3464,0.3464
+10 coverage 25%,16,previous,209,1071,correct,19.93,3,3,13,12,,1,0.3464,0.3464
+10 coverage 25%,16,back,209,1071,correct,13.37,,,,6,634,3,,0.3464
+10 coverage 25%,17,new,214,771,correct,15.0,2,3,14,14,,1,0.2974,0.2974
+10 coverage 25%,17,previous,214,771,correct,15.85,3,3,13,13,,1,0.2974,0.2974
+10 coverage 25%,17,back,214,771,correct,3.53,,,,5,151,2,,0.2974
+10 coverage 25%,18,new,214,1036,correct,19.3,2,3,12,12,,1,0.2114,0.2114
+10 coverage 25%,18,previous,214,1036,correct,17.18,2,3,12,12,,1,0.2114,0.2114
+10 coverage 25%,18,back,214,1036,correct,14.94,,,,6,632,3,,0.2114
+10 coverage 25%,19,new,210,762,correct,18.49,2,3,13,13,,1,0.7288,0.7288
+10 coverage 25%,19,previous,210,762,correct,19.56,2,3,13,13,,1,0.7288,0.7288
+10 coverage 25%,19,back,210,762,correct,4.29,,,,3,165,2,,0.7288
+11 coverage 10%,0,new,214,738,correct,19.09,3,3,9,9,,1,1.3473,1.3473
+11 coverage 10%,0,previous,214,738,correct,19.89,3,3,9,9,,1,1.3473,1.3473
+11 coverage 10%,0,back,214,738,correct,12.94,,,,3,639,3,,1.3473
+11 coverage 10%,1,new,202,994,correct,18.6,3,3,7,7,,1,1.4988,1.4988
+11 coverage 10%,1,previous,202,994,correct,19.24,3,3,7,7,,1,1.4988,1.4988
+11 coverage 10%,1,back,202,994,correct,22.22,,,,5,795,4,,1.4988
+11 coverage 10%,2,new,197,746,none,15.72,,,0,0,,1,,1.8816
+11 coverage 10%,2,previous,197,746,none,20.69,,,0,0,,1,,1.8816
+11 coverage 10%,2,back,197,746,correct,21.74,,,,3,746,4,,1.8816
+11 coverage 10%,3,new,231,957,none,15.97,,,0,0,,1,,0.236
+11 coverage 10%,3,previous,231,957,none,17.86,,,0,0,,1,,0.236
+11 coverage 10%,3,back,231,957,none,27.36,,,,,,,,0.236
+11 coverage 10%,4,new,224,841,none,18.21,,,0,0,,1,,1.2277
+11 coverage 10%,4,previous,224,841,none,21.24,,,0,0,,1,,1.2277
+11 coverage 10%,4,back,224,841,none,25.8,,,,,,,,1.2277
+11 coverage 10%,5,new,212,766,none,18.16,,,0,0,,1,,0.4023
+11 coverage 10%,5,previous,212,766,none,23.79,,,0,0,,1,,0.4023
+11 coverage 10%,5,back,212,766,none,27.96,,,,,,,,0.4023
+11 coverage 10%,6,new,198,974,none,26.68,,,0,0,,1,,0.3983
+11 coverage 10%,6,previous,198,974,none,28.82,,,0,0,,1,,0.3983
+11 coverage 10%,6,back,198,974,none,23.79,,,,,,,,0.3983
+11 coverage 10%,7,new,219,1032,correct,19.31,3,3,8,7,,1,0.3005,0.3005
+11 coverage 10%,7,previous,219,1032,correct,21.4,3,3,8,7,,1,0.3005,0.3005
+11 coverage 10%,7,back,219,1032,correct,3.56,,,,4,153,2,,0.3005
+11 coverage 10%,8,new,240,754,none,19.11,,,0,0,,1,,0.503
+11 coverage 10%,8,previous,240,754,none,21.07,,,0,0,,1,,0.503
+11 coverage 10%,8,back,240,754,none,25.29,,,,,,,,0.503
+11 coverage 10%,9,new,202,757,correct,17.98,2,3,12,9,,1,0.2382,0.2382
+11 coverage 10%,9,previous,202,757,correct,18.63,2,3,12,9,,1,0.2382,0.2382
+11 coverage 10%,9,back,202,757,correct,13.56,,,,4,667,3,,0.2382
+11 coverage 10%,10,new,221,1030,none,18.69,,,0,0,,1,,0.2198
+11 coverage 10%,10,previous,221,1030,none,20.82,,,0,0,,1,,0.2198
+11 coverage 10%,10,back,221,1030,none,24.87,,,,,,,,0.2198
+11 coverage 10%,11,new,188,803,none,17.13,,,0,0,,1,,0.2845
+11 coverage 10%,11,previous,188,803,none,19.69,,,0,0,,1,,0.2845
+11 coverage 10%,11,back,188,803,none,22.09,,,,,,,,0.2845
+11 coverage 10%,12,new,206,958,none,20.6,,,0,0,,1,,0.409
+11 coverage 10%,12,previous,206,958,none,22.47,,,0,0,,1,,0.409
+11 coverage 10%,12,back,206,958,none,24.41,,,,,,,,0.409
+11 coverage 10%,13,new,216,1020,correct,16.5,2,3,11,11,,1,0.5275,0.5275
+11 coverage 10%,13,previous,216,1020,correct,19.38,2,3,9,9,,1,0.5275,0.5275
+11 coverage 10%,13,back,216,1020,correct,11.31,,,,4,641,3,,0.5275
+11 coverage 10%,14,new,233,834,none,15.44,,,0,0,,1,,1.4428
+11 coverage 10%,14,previous,233,834,none,18.21,,,0,0,,1,,1.4428
+11 coverage 10%,14,back,233,834,none,21.85,,,,,,,,1.4428
+11 coverage 10%,15,new,203,744,none,17.78,,,0,0,,1,,0.7802
+11 coverage 10%,15,previous,203,744,none,18.64,,,0,0,,1,,0.7802
+11 coverage 10%,15,back,203,744,none,21.68,,,,,,,,0.7802
+11 coverage 10%,16,new,238,847,correct,18.13,2,3,11,11,,1,1.2417,1.2417
+11 coverage 10%,16,previous,238,847,correct,20.22,2,3,7,7,,1,1.2417,1.2417
+11 coverage 10%,16,back,238,847,correct,3.57,,,,5,158,2,,1.2417
+11 coverage 10%,17,new,225,954,none,18.22,,,0,0,,1,,1.27
+11 coverage 10%,17,previous,225,954,none,19.4,,,0,0,,1,,1.27
+11 coverage 10%,17,back,225,954,none,22.23,,,,,,,,1.27
+11 coverage 10%,18,new,221,998,none,18.78,,,0,0,,1,,0.3035
+11 coverage 10%,18,previous,221,998,none,20.85,,,0,0,,1,,0.3035
+11 coverage 10%,18,back,221,998,none,24.79,,,,,,,,0.3035
+11 coverage 10%,19,new,185,922,correct,18.31,3,3,10,10,,1,0.2604,0.2604
+11 coverage 10%,19,previous,185,922,correct,18.71,2,3,7,7,,1,0.2604,0.2604
+11 coverage 10%,19,back,185,922,correct,4.2,,,,3,171,2,,0.2604
+12 shallow ref -3 mag,0,new,234,101,correct,2.6,1,1,12,7,,1,0.2137,0.2137
+12 shallow ref -3 mag,0,previous,234,101,correct,4.2,1,1,12,7,,1,0.2137,0.2137
+12 shallow ref -3 mag,0,back,234,101,correct,3.01,,,,14,101,2,,0.2137
+12 shallow ref -3 mag,1,new,208,131,correct,5.09,2,2,12,12,,1,0.8325,0.8325
+12 shallow ref -3 mag,1,previous,208,131,correct,13.0,2,2,8,8,,1,0.8325,0.8325
+12 shallow ref -3 mag,1,back,208,131,correct,3.24,,,,11,131,2,,0.8325
+12 shallow ref -3 mag,2,new,209,125,correct,4.49,1,2,12,11,,1,0.3823,0.3823
+12 shallow ref -3 mag,2,previous,209,125,correct,5.46,1,2,11,10,,1,0.3823,0.3823
+12 shallow ref -3 mag,2,back,209,125,correct,1.37,,,,4,42,1,,0.3823
+12 shallow ref -3 mag,3,new,228,71,correct,2.07,1,1,12,12,,1,0.5996,0.5996
+12 shallow ref -3 mag,3,previous,228,71,correct,2.82,1,1,12,12,,1,0.5996,0.5996
+12 shallow ref -3 mag,3,back,228,71,correct,1.38,,,,8,40,1,,0.5996
+12 shallow ref -3 mag,4,new,223,93,correct,2.52,1,1,13,13,,1,0.6158,0.6158
+12 shallow ref -3 mag,4,previous,223,93,correct,3.61,1,1,13,13,,1,0.6158,0.6158
+12 shallow ref -3 mag,4,back,223,93,correct,1.63,,,,4,37,1,,0.6158
+12 shallow ref -3 mag,5,new,231,118,correct,2.87,1,1,12,12,,1,0.3228,0.3228
+12 shallow ref -3 mag,5,previous,231,118,correct,4.72,1,1,12,12,,1,0.3228,0.3228
+12 shallow ref -3 mag,5,back,231,118,correct,1.35,,,,5,37,1,,0.3228
+12 shallow ref -3 mag,6,new,223,83,correct,2.19,1,1,12,12,,1,0.9595,0.9595
+12 shallow ref -3 mag,6,previous,223,83,correct,3.4,1,1,12,12,,1,0.9595,0.9595
+12 shallow ref -3 mag,6,back,223,83,correct,1.33,,,,3,38,1,,0.9595
+12 shallow ref -3 mag,7,new,237,113,correct,2.22,1,1,11,11,,1,0.2192,0.2192
+12 shallow ref -3 mag,7,previous,237,113,correct,4.67,1,1,11,11,,1,0.2192,0.2192
+12 shallow ref -3 mag,7,back,237,113,correct,1.44,,,,6,36,1,,0.2192
+12 shallow ref -3 mag,8,new,197,96,correct,1.95,1,1,12,11,,1,0.5534,0.5534
+12 shallow ref -3 mag,8,previous,197,96,correct,3.05,1,1,12,11,,1,0.5534,0.5534
+12 shallow ref -3 mag,8,back,197,96,correct,1.25,,,,6,41,1,,0.5534
+12 shallow ref -3 mag,9,new,206,89,correct,1.75,1,1,17,17,,1,0.658,0.658
+12 shallow ref -3 mag,9,previous,206,89,correct,3.18,1,1,17,17,,1,0.658,0.658
+12 shallow ref -3 mag,9,back,206,89,correct,1.24,,,,5,39,1,,0.658
+12 shallow ref -3 mag,10,new,212,103,correct,2.04,1,1,11,11,,1,0.5597,0.5597
+12 shallow ref -3 mag,10,previous,212,103,correct,3.64,1,1,11,11,,1,0.5597,0.5597
+12 shallow ref -3 mag,10,back,212,103,correct,1.22,,,,4,40,1,,0.5597
+12 shallow ref -3 mag,11,new,223,132,correct,1.56,1,1,11,11,,1,1.2333,1.2333
+12 shallow ref -3 mag,11,previous,223,132,correct,1.67,1,1,11,11,,1,1.2333,1.2333
+12 shallow ref -3 mag,11,back,223,132,correct,1.22,,,,3,39,1,,1.2333
+12 shallow ref -3 mag,12,new,251,104,correct,2.45,1,1,11,10,,1,0.3362,0.3362
+12 shallow ref -3 mag,12,previous,251,104,correct,4.44,1,1,11,10,,1,0.3362,0.3362
+12 shallow ref -3 mag,12,back,251,104,correct,2.69,,,,7,104,2,,0.3362
+12 shallow ref -3 mag,13,new,225,111,correct,2.54,1,1,13,12,,1,0.2981,0.2981
+12 shallow ref -3 mag,13,previous,225,111,correct,5.13,1,1,13,12,,1,0.2981,0.2981
+12 shallow ref -3 mag,13,back,225,111,correct,2.8,,,,4,111,2,,0.2981
+12 shallow ref -3 mag,14,new,222,87,correct,2.55,1,1,11,6,,1,0.3245,0.3245
+12 shallow ref -3 mag,14,previous,222,87,correct,4.37,1,1,11,6,,1,0.3245,0.3245
+12 shallow ref -3 mag,14,back,222,87,correct,2.27,,,,8,87,2,,0.3245
+12 shallow ref -3 mag,15,new,231,100,correct,1.88,1,1,11,10,,1,0.6111,0.6111
+12 shallow ref -3 mag,15,previous,231,100,correct,3.45,1,1,11,10,,1,0.6111,0.6111
+12 shallow ref -3 mag,15,back,231,100,correct,1.21,,,,5,42,1,,0.6111
+12 shallow ref -3 mag,16,new,215,116,correct,1.97,1,1,13,13,,1,1.2989,1.2989
+12 shallow ref -3 mag,16,previous,215,116,correct,3.93,1,1,13,13,,1,1.2989,1.2989
+12 shallow ref -3 mag,16,back,215,116,correct,1.17,,,,5,38,1,,1.2989
+12 shallow ref -3 mag,17,new,220,123,correct,4.05,1,2,11,11,,1,0.8923,0.8923
+12 shallow ref -3 mag,17,previous,220,123,correct,5.08,1,2,14,14,,1,0.8923,0.8923
+12 shallow ref -3 mag,17,back,220,123,correct,1.19,,,,5,37,1,,0.8923
+12 shallow ref -3 mag,18,new,192,111,correct,4.18,1,2,11,11,,1,0.882,0.882
+12 shallow ref -3 mag,18,previous,192,111,correct,8.57,1,2,11,11,,1,0.882,0.882
+12 shallow ref -3 mag,18,back,192,111,correct,1.24,,,,5,41,1,,0.882
+12 shallow ref -3 mag,19,new,241,112,correct,2.66,1,1,11,11,,1,1.8057,1.8057
+12 shallow ref -3 mag,19,previous,241,112,correct,5.86,1,1,11,11,,1,1.8057,1.8057
+12 shallow ref -3 mag,19,back,241,112,correct,3.08,,,,12,112,2,,1.8057
+13 deep ref +2 mag,0,new,233,3130,correct,1.55,1,1,15,15,,1,0.3022,0.3022
+13 deep ref +2 mag,0,previous,233,3130,correct,5.64,1,2,15,15,,1,0.3022,0.3022
+13 deep ref +2 mag,0,back,233,3130,correct,1.36,,,,5,40,1,,0.3022
+13 deep ref +2 mag,1,new,246,3186,correct,1.6,1,1,14,14,,1,1.3666,1.3666
+13 deep ref +2 mag,1,previous,246,3186,correct,1.76,1,1,11,11,,1,1.3666,1.3666
+13 deep ref +2 mag,1,back,246,3186,correct,1.39,,,,9,39,1,,1.3666
+13 deep ref +2 mag,2,new,178,3354,correct,5.95,1,2,13,13,,1,0.9855,0.9855
+13 deep ref +2 mag,2,previous,178,3354,correct,6.1,2,2,15,15,,1,0.9855,0.9855
+13 deep ref +2 mag,2,back,178,3354,correct,3.86,,,,15,164,2,,0.9855
+13 deep ref +2 mag,3,new,213,4040,correct,6.42,1,2,14,14,,1,0.5397,0.5397
+13 deep ref +2 mag,3,previous,213,4040,correct,6.58,1,2,14,14,,1,0.5397,0.5397
+13 deep ref +2 mag,3,back,213,4040,correct,3.92,,,,16,159,2,,0.5397
+13 deep ref +2 mag,4,new,229,3724,correct,1.58,1,1,13,13,,1,0.3879,0.3879
+13 deep ref +2 mag,4,previous,229,3724,correct,1.52,1,1,13,13,,1,0.3879,0.3879
+13 deep ref +2 mag,4,back,229,3724,correct,1.44,,,,4,39,1,,0.3879
+13 deep ref +2 mag,5,new,212,3275,correct,5.7,1,2,16,16,,1,0.4256,0.4256
+13 deep ref +2 mag,5,previous,212,3275,correct,6.12,1,2,18,18,,1,0.4256,0.4256
+13 deep ref +2 mag,5,back,212,3275,correct,3.61,,,,12,159,2,,0.4256
+13 deep ref +2 mag,6,new,236,2946,correct,1.73,1,1,11,11,,1,0.3557,0.3557
+13 deep ref +2 mag,6,previous,236,2946,correct,5.73,1,2,16,16,,1,0.3557,0.3557
+13 deep ref +2 mag,6,back,236,2946,correct,1.34,,,,5,40,1,,0.3557
+13 deep ref +2 mag,7,new,235,3901,correct,1.68,1,1,11,11,,1,0.21,0.21
+13 deep ref +2 mag,7,previous,235,3901,correct,5.76,1,2,16,16,,1,0.21,0.21
+13 deep ref +2 mag,7,back,235,3901,correct,1.47,,,,5,41,1,,0.21
+13 deep ref +2 mag,8,new,209,3960,correct,1.6,1,1,11,11,,1,0.585,0.585
+13 deep ref +2 mag,8,previous,209,3960,correct,6.09,1,2,15,15,,1,0.585,0.585
+13 deep ref +2 mag,8,back,209,3960,correct,3.77,,,,13,181,2,,0.585
+13 deep ref +2 mag,9,new,223,2863,correct,1.71,1,1,12,12,,1,0.3204,0.3204
+13 deep ref +2 mag,9,previous,223,2863,correct,5.97,1,2,15,15,,1,0.3204,0.3204
+13 deep ref +2 mag,9,back,223,2863,correct,1.31,,,,5,40,1,,0.3204
+13 deep ref +2 mag,10,new,204,2825,correct,6.46,1,2,11,11,,1,0.9673,0.9673
+13 deep ref +2 mag,10,previous,204,2825,correct,6.17,1,2,11,11,,1,0.9673,0.9673
+13 deep ref +2 mag,10,back,204,2825,correct,3.71,,,,12,160,2,,0.9673
+13 deep ref +2 mag,11,new,231,2745,correct,5.36,1,2,13,13,,1,0.2116,0.2116
+13 deep ref +2 mag,11,previous,231,2745,correct,5.99,2,2,18,18,,1,0.2116,0.2116
+13 deep ref +2 mag,11,back,231,2745,correct,1.37,,,,6,41,1,,0.2116
+13 deep ref +2 mag,12,new,235,3224,correct,6.28,1,2,14,14,,1,1.161,1.161
+13 deep ref +2 mag,12,previous,235,3224,correct,6.79,2,2,17,17,,1,1.161,1.161
+13 deep ref +2 mag,12,back,235,3224,correct,3.69,,,,12,157,2,,1.161
+13 deep ref +2 mag,13,new,220,3883,correct,1.97,1,1,14,14,,1,0.2006,0.2006
+13 deep ref +2 mag,13,previous,220,3883,correct,6.12,1,2,14,14,,1,0.2006,0.2006
+13 deep ref +2 mag,13,back,220,3883,correct,1.36,,,,4,41,1,,0.2006
+13 deep ref +2 mag,14,new,212,3243,correct,6.85,1,2,14,14,,1,0.8832,0.8832
+13 deep ref +2 mag,14,previous,212,3243,correct,6.48,1,2,14,14,,1,0.8832,0.8832
+13 deep ref +2 mag,14,back,212,3243,correct,2.06,,,,5,39,1,,0.8832
+13 deep ref +2 mag,15,new,194,3410,correct,7.54,1,2,12,12,,1,0.4285,0.4285
+13 deep ref +2 mag,15,previous,194,3410,correct,8.13,2,2,11,11,,1,0.4285,0.4285
+13 deep ref +2 mag,15,back,194,3410,correct,4.03,,,,14,164,2,,0.4285
+13 deep ref +2 mag,16,new,211,3075,correct,7.09,1,2,14,14,,1,0.6721,0.6721
+13 deep ref +2 mag,16,previous,211,3075,correct,7.29,1,2,14,14,,1,0.6721,0.6721
+13 deep ref +2 mag,16,back,211,3075,correct,3.62,,,,15,157,2,,0.6721
+13 deep ref +2 mag,17,new,214,3605,correct,6.12,1,2,15,15,,1,0.6173,0.6173
+13 deep ref +2 mag,17,previous,214,3605,correct,6.7,1,2,14,14,,1,0.6173,0.6173
+13 deep ref +2 mag,17,back,214,3605,correct,1.51,,,,3,40,1,,0.6173
+13 deep ref +2 mag,18,new,219,2904,correct,1.93,1,1,14,14,,1,0.5657,0.5657
+13 deep ref +2 mag,18,previous,219,2904,correct,6.28,1,2,17,17,,1,0.5657,0.5657
+13 deep ref +2 mag,18,back,219,2904,correct,1.38,,,,5,39,1,,0.5657
+13 deep ref +2 mag,19,new,215,3124,correct,1.91,1,1,12,12,,1,0.5838,0.5838
+13 deep ref +2 mag,19,previous,215,3124,correct,6.27,2,2,18,18,,1,0.5838,0.5838
+13 deep ref +2 mag,19,back,215,3124,correct,1.32,,,,3,38,1,,0.5838
+14 other band,0,new,226,758,correct,6.2,1,2,19,19,,1,0.3652,0.3652
+14 other band,0,previous,226,758,correct,5.65,2,2,15,15,,1,0.3652,0.3652
+14 other band,0,back,226,758,correct,3.17,,,,14,161,2,,0.3652
+14 other band,1,new,233,994,correct,6.47,1,2,16,16,,1,0.3288,0.3288
+14 other band,1,previous,233,994,correct,6.1,2,2,18,18,,1,0.3288,0.3288
+14 other band,1,back,233,994,correct,1.3,,,,3,40,1,,0.3288
+14 other band,2,new,230,891,correct,1.83,1,1,13,13,,1,0.4852,0.4852
+14 other band,2,previous,230,891,correct,5.76,1,2,16,16,,1,0.4852,0.4852
+14 other band,2,back,230,891,correct,3.28,,,,19,162,2,,0.4852
+14 other band,3,new,227,816,correct,6.47,1,2,11,11,,1,0.461,0.461
+14 other band,3,previous,227,816,correct,6.07,1,2,11,11,,1,0.461,0.461
+14 other band,3,back,227,816,correct,1.27,,,,3,37,1,,0.461
+14 other band,4,new,217,1037,correct,1.51,1,1,11,11,,1,0.6479,0.6479
+14 other band,4,previous,217,1037,correct,6.16,1,2,13,13,,1,0.6479,0.6479
+14 other band,4,back,217,1037,correct,1.27,,,,5,40,1,,0.6479
+14 other band,5,new,200,748,correct,5.09,1,2,13,13,,1,1.1999,1.1999
+14 other band,5,previous,200,748,correct,6.52,2,2,14,14,,1,1.1999,1.1999
+14 other band,5,back,200,748,correct,3.88,,,,9,162,2,,1.1999
+14 other band,6,new,219,952,correct,1.69,1,1,12,12,,1,0.6034,0.6034
+14 other band,6,previous,219,952,correct,6.54,1,2,14,14,,1,0.6034,0.6034
+14 other band,6,back,219,952,correct,1.3,,,,7,39,1,,0.6034
+14 other band,7,new,208,947,correct,5.66,1,2,11,11,,1,0.3342,0.3342
+14 other band,7,previous,208,947,correct,5.89,1,2,11,11,,1,0.3342,0.3342
+14 other band,7,back,208,947,correct,3.31,,,,8,157,2,,0.3342
+14 other band,8,new,218,850,correct,4.51,1,2,13,13,,1,0.9115,0.9115
+14 other band,8,previous,218,850,correct,5.62,2,2,15,15,,1,0.9115,0.9115
+14 other band,8,back,218,850,correct,3.53,,,,17,163,2,,0.9115
+14 other band,9,new,234,1062,correct,5.63,2,2,12,12,,1,0.3584,0.3584
+14 other band,9,previous,234,1062,correct,6.08,2,2,12,12,,1,0.3584,0.3584
+14 other band,9,back,234,1062,correct,3.3,,,,16,156,2,,0.3584
+14 other band,10,new,217,856,correct,5.16,2,2,14,14,,1,0.362,0.362
+14 other band,10,previous,217,856,correct,5.9,2,2,13,13,,1,0.362,0.362
+14 other band,10,back,217,856,correct,3.11,,,,11,156,2,,0.362
+14 other band,11,new,211,866,correct,5.85,1,2,14,14,,1,1.0908,1.0908
+14 other band,11,previous,211,866,correct,6.73,2,2,12,12,,1,1.0908,1.0908
+14 other band,11,back,211,866,correct,1.28,,,,4,41,1,,1.0908
+14 other band,12,new,212,719,correct,5.56,1,2,13,13,,1,1.8197,1.8197
+14 other band,12,previous,212,719,correct,6.01,1,2,13,13,,1,1.8197,1.8197
+14 other band,12,back,212,719,correct,3.44,,,,8,152,2,,1.8197
+14 other band,13,new,228,765,correct,6.38,1,2,11,11,,1,1.2007,1.2007
+14 other band,13,previous,228,765,correct,6.46,2,2,14,14,,1,1.2007,1.2007
+14 other band,13,back,228,765,correct,3.39,,,,6,157,2,,1.2007
+14 other band,14,new,219,728,correct,2.04,1,1,11,11,,1,0.2198,0.2198
+14 other band,14,previous,219,728,correct,6.22,1,2,16,15,,1,0.2198,0.2198
+14 other band,14,back,219,728,correct,1.41,,,,5,41,1,,0.2198
+14 other band,15,new,208,903,correct,5.59,2,2,13,13,,1,0.6101,0.6101
+14 other band,15,previous,208,903,correct,6.06,2,2,13,13,,1,0.6101,0.6101
+14 other band,15,back,208,903,correct,3.67,,,,12,168,2,,0.6101
+14 other band,16,new,214,711,correct,4.79,1,2,14,14,,1,0.329,0.329
+14 other band,16,previous,214,711,correct,5.84,1,2,12,12,,1,0.329,0.329
+14 other band,16,back,214,711,correct,1.55,,,,3,41,1,,0.329
+14 other band,17,new,215,828,correct,1.47,1,1,11,11,,1,0.7536,0.7536
+14 other band,17,previous,215,828,correct,1.43,1,1,11,11,,1,0.7536,0.7536
+14 other band,17,back,215,828,correct,3.36,,,,16,168,2,,0.7536
+14 other band,18,new,227,884,correct,1.77,1,1,11,11,,1,0.22,0.22
+14 other band,18,previous,227,884,correct,1.52,1,1,11,11,,1,0.22,0.22
+14 other band,18,back,227,884,correct,1.38,,,,8,40,1,,0.22
+14 other band,19,new,223,799,correct,1.47,1,1,12,12,,1,0.2638,0.2638
+14 other band,19,previous,223,799,correct,6.3,1,2,15,15,,1,0.2638,0.2638
+14 other band,19,back,223,799,correct,1.26,,,,6,41,1,,0.2638
+15 saturated,0,new,229,911,correct,5.66,1,2,14,14,,1,1.4493,1.4493
+15 saturated,0,previous,229,911,correct,6.52,2,2,14,14,,1,1.4493,1.4493
+15 saturated,0,back,229,911,correct,3.41,,,,14,159,2,,1.4493
+15 saturated,1,new,212,789,correct,6.11,1,2,17,17,,1,0.3111,0.3111
+15 saturated,1,previous,212,789,correct,6.78,2,2,16,16,,1,0.3111,0.3111
+15 saturated,1,back,212,789,correct,3.17,,,,8,157,2,,0.3111
+15 saturated,2,new,219,886,correct,4.64,1,2,14,13,,1,0.3861,0.3861
+15 saturated,2,previous,219,886,correct,5.64,1,2,14,13,,1,0.3861,0.3861
+15 saturated,2,back,219,886,correct,3.03,,,,17,151,2,,0.3861
+15 saturated,3,new,217,700,correct,7.06,2,2,14,14,,1,1.029,1.029
+15 saturated,3,previous,217,700,correct,6.8,2,2,14,14,,1,1.029,1.029
+15 saturated,3,back,217,700,correct,4.41,,,,6,159,2,,1.029
+15 saturated,4,new,195,986,correct,6.57,2,2,15,15,,1,0.995,0.995
+15 saturated,4,previous,195,986,correct,6.29,2,2,15,15,,1,0.995,0.995
+15 saturated,4,back,195,986,correct,3.86,,,,18,161,2,,0.995
+15 saturated,5,new,225,841,correct,2.12,1,1,11,11,,1,0.5069,0.5069
+15 saturated,5,previous,225,841,correct,1.76,1,1,11,11,,1,0.5069,0.5069
+15 saturated,5,back,225,841,correct,1.39,,,,3,42,1,,0.5069
+15 saturated,6,new,263,1061,correct,6.9,1,2,14,14,,1,1.534,1.534
+15 saturated,6,previous,263,1061,correct,7.04,1,2,14,14,,1,1.534,1.534
+15 saturated,6,back,263,1061,correct,4.16,,,,18,162,2,,1.534
+15 saturated,7,new,196,770,correct,5.99,2,2,11,11,,1,0.4802,0.4802
+15 saturated,7,previous,196,770,correct,6.43,2,2,11,11,,1,0.4802,0.4802
+15 saturated,7,back,196,770,correct,3.46,,,,5,163,2,,0.4802
+15 saturated,8,new,217,750,correct,5.9,1,2,15,14,,1,0.2126,0.2126
+15 saturated,8,previous,217,750,correct,6.15,2,2,15,13,,1,0.2126,0.2126
+15 saturated,8,back,217,750,correct,3.82,,,,15,156,2,,0.2126
+15 saturated,9,new,218,825,correct,5.16,2,2,11,10,,1,0.279,0.279
+15 saturated,9,previous,218,825,correct,6.17,2,2,11,10,,1,0.279,0.279
+15 saturated,9,back,218,825,correct,3.44,,,,16,163,2,,0.279
+15 saturated,10,new,198,850,correct,1.64,1,1,11,11,,1,0.8601,0.8601
+15 saturated,10,previous,198,850,correct,6.29,1,2,15,15,,1,0.8601,0.8601
+15 saturated,10,back,198,850,correct,1.52,,,,4,39,1,,0.8601
+15 saturated,11,new,201,824,correct,6.52,1,2,17,17,,1,1.7265,1.7265
+15 saturated,11,previous,201,824,correct,6.57,1,2,17,17,,1,1.7265,1.7265
+15 saturated,11,back,201,824,correct,3.4,,,,18,155,2,,1.7265
+15 saturated,12,new,201,781,correct,5.51,1,2,16,16,,1,0.241,0.241
+15 saturated,12,previous,201,781,correct,6.53,2,2,15,15,,1,0.241,0.241
+15 saturated,12,back,201,781,correct,3.57,,,,17,166,2,,0.241
+15 saturated,13,new,215,684,correct,5.1,1,2,17,17,,1,0.5244,0.5244
+15 saturated,13,previous,215,684,correct,6.01,2,2,13,13,,1,0.5244,0.5244
+15 saturated,13,back,215,684,correct,1.28,,,,5,40,1,,0.5244
+15 saturated,14,new,225,920,correct,4.9,2,2,15,15,,1,1.2315,1.2315
+15 saturated,14,previous,225,920,correct,5.88,2,2,15,15,,1,1.2315,1.2315
+15 saturated,14,back,225,920,correct,3.33,,,,15,165,2,,1.2315
+15 saturated,15,new,239,877,correct,1.73,1,1,16,16,,1,0.4491,0.4491
+15 saturated,15,previous,239,877,correct,1.71,1,1,16,16,,1,0.4491,0.4491
+15 saturated,15,back,239,877,correct,1.4,,,,6,41,1,,0.4491
+15 saturated,16,new,217,721,correct,5.95,2,2,16,16,,1,0.5782,0.5782
+15 saturated,16,previous,217,721,correct,5.84,2,2,16,16,,1,0.5782,0.5782
+15 saturated,16,back,217,721,correct,3.49,,,,19,163,2,,0.5782
+15 saturated,17,new,227,938,correct,6.37,1,2,12,11,,1,1.7249,1.7249
+15 saturated,17,previous,227,938,correct,6.32,1,2,12,11,,1,1.7249,1.7249
+15 saturated,17,back,227,938,correct,1.3,,,,4,40,1,,1.7249
+15 saturated,18,new,239,1019,correct,5.23,1,2,12,12,,1,0.5235,0.5235
+15 saturated,18,previous,239,1019,correct,6.54,2,2,14,14,,1,0.5235,0.5235
+15 saturated,18,back,239,1019,correct,1.29,,,,4,40,1,,0.5235
+15 saturated,19,new,215,719,correct,1.55,1,1,13,11,,1,0.2107,0.2107
+15 saturated,19,previous,215,719,correct,5.77,1,2,14,13,,1,0.2107,0.2107
+15 saturated,19,back,215,719,correct,1.54,,,,3,40,1,,0.2107
+16 false detections 10%,0,new,234,891,correct,5.12,1,2,15,15,,1,0.2218,0.2218
+16 false detections 10%,0,previous,234,891,correct,6.54,1,2,15,15,,1,0.2218,0.2218
+16 false detections 10%,0,back,234,891,correct,3.77,,,,9,166,2,,0.2218
+16 false detections 10%,1,new,241,953,correct,7.6,1,2,12,12,,1,0.3027,0.3027
+16 false detections 10%,1,previous,241,953,correct,13.13,1,2,14,14,,1,0.3027,0.3027
+16 false detections 10%,1,back,241,953,correct,5.73,,,,9,169,2,,0.3027
+16 false detections 10%,2,new,235,922,correct,22.34,2,3,15,15,,1,1.8369,1.8369
+16 false detections 10%,2,previous,235,922,correct,24.29,2,3,15,15,,1,1.8369,1.8369
+16 false detections 10%,2,back,235,922,correct,3.88,,,,4,169,2,,1.8369
+16 false detections 10%,3,new,218,706,correct,10.01,2,2,13,13,,1,0.233,0.233
+16 false detections 10%,3,previous,218,706,correct,43.05,2,3,13,13,,1,0.233,0.233
+16 false detections 10%,3,back,218,706,correct,8.57,,,,5,161,2,,0.233
+16 false detections 10%,4,new,251,1028,correct,29.52,2,3,14,14,,1,1.4446,1.4446
+16 false detections 10%,4,previous,251,1028,correct,38.92,2,3,14,14,,1,1.4446,1.4446
+16 false detections 10%,4,back,251,1028,correct,23.59,,,,15,627,3,,1.4446
+16 false detections 10%,5,new,256,732,correct,35.35,2,3,13,13,,1,0.3524,0.3524
+16 false detections 10%,5,previous,256,732,correct,48.64,3,3,11,11,,1,0.3524,0.3524
+16 false detections 10%,5,back,256,732,correct,6.12,,,,9,173,2,,0.3524
+16 false detections 10%,6,new,232,1016,correct,11.92,1,2,13,13,,1,1.2809,1.2809
+16 false detections 10%,6,previous,232,1016,correct,12.41,2,2,13,13,,1,1.2809,1.2809
+16 false detections 10%,6,back,232,1016,correct,6.01,,,,13,160,2,,1.2809
+16 false detections 10%,7,new,219,1038,correct,31.83,1,3,13,13,,1,1.6559,1.6559
+16 false detections 10%,7,previous,219,1038,correct,43.3,1,3,13,13,,1,1.6559,1.6559
+16 false detections 10%,7,back,219,1038,correct,6.68,,,,3,164,2,,1.6559
+16 false detections 10%,8,new,272,703,correct,13.7,2,2,17,17,,1,1.1653,1.1653
+16 false detections 10%,8,previous,272,703,correct,15.9,2,2,17,17,,1,1.1653,1.1653
+16 false detections 10%,8,back,272,703,correct,2.85,,,,4,40,1,,1.1653
+16 false detections 10%,9,new,281,983,correct,13.16,2,2,15,15,,1,0.3796,0.3796
+16 false detections 10%,9,previous,281,983,correct,16.47,2,2,15,15,,1,0.3796,0.3796
+16 false detections 10%,9,back,281,983,correct,6.94,,,,4,160,2,,0.3796
+16 false detections 10%,10,new,250,832,correct,3.79,1,1,13,13,,1,0.469,0.469
+16 false detections 10%,10,previous,250,832,correct,26.47,2,2,16,16,,1,0.469,0.469
+16 false detections 10%,10,back,250,832,correct,7.21,,,,25,166,2,,0.469
+16 false detections 10%,11,new,241,976,correct,46.44,2,3,13,13,,1,0.2354,0.2354
+16 false detections 10%,11,previous,241,976,correct,57.72,3,3,15,14,,1,0.2354,0.2354
+16 false detections 10%,11,back,241,976,correct,10.74,,,,4,165,2,,0.2354
+16 false detections 10%,12,new,253,893,correct,15.39,1,2,17,17,,1,0.6524,0.6524
+16 false detections 10%,12,previous,253,893,correct,19.39,1,2,17,17,,1,0.6524,0.6524
+16 false detections 10%,12,back,253,893,correct,6.72,,,,3,162,2,,0.6524
+16 false detections 10%,13,new,224,790,correct,51.54,2,3,16,16,,1,0.4061,0.4061
+16 false detections 10%,13,previous,224,790,correct,41.41,2,3,16,16,,1,0.4061,0.4061
+16 false detections 10%,13,back,224,790,correct,10.76,,,,7,161,2,,0.4061
+16 false detections 10%,14,new,252,1043,correct,41.29,2,3,13,13,,1,1.233,1.233
+16 false detections 10%,14,previous,252,1043,correct,53.95,2,3,13,13,,1,1.233,1.233
+16 false detections 10%,14,back,252,1043,correct,8.4,,,,8,158,2,,1.233
+16 false detections 10%,15,new,231,799,correct,15.12,1,2,13,13,,1,1.0818,1.0818
+16 false detections 10%,15,previous,231,799,correct,17.92,2,2,13,13,,1,1.0818,1.0818
+16 false detections 10%,15,back,231,799,correct,6.81,,,,14,159,2,,1.0818
+16 false detections 10%,16,new,252,908,correct,12.21,1,2,11,11,,1,1.0876,1.0876
+16 false detections 10%,16,previous,252,908,correct,17.34,2,2,15,15,,1,1.0876,1.0876
+16 false detections 10%,16,back,252,908,correct,6.26,,,,7,159,2,,1.0876
+16 false detections 10%,17,new,254,866,correct,36.57,1,3,13,13,,1,1.482,1.482
+16 false detections 10%,17,previous,254,866,correct,80.96,3,3,8,8,,1,1.482,1.482
+16 false detections 10%,17,back,254,866,correct,24.25,,,,14,647,3,,1.482
+16 false detections 10%,18,new,239,783,correct,35.13,2,3,17,17,,1,0.732,0.732
+16 false detections 10%,18,previous,239,783,correct,56.6,2,3,17,17,,1,0.732,0.732
+16 false detections 10%,18,back,239,783,correct,27.29,,,,13,634,3,,0.732
+16 false detections 10%,19,new,217,691,correct,15.16,1,2,12,12,,1,0.8512,0.8512
+16 false detections 10%,19,previous,217,691,correct,14.64,2,2,11,11,,1,0.8512,0.8512
+16 false detections 10%,19,back,217,691,correct,9.04,,,,9,166,2,,0.8512
+17 pixscale 1% off,0,new,216,882,correct,21.35,1,2,15,15,,1,0.4502,0.4458
+17 pixscale 1% off,0,previous,216,882,correct,13.35,1,2,11,11,,1,0.4502,0.4458
+17 pixscale 1% off,0,back,216,882,correct,2.75,,,,5,39,1,,0.4458
+17 pixscale 1% off,1,new,228,896,correct,10.04,1,2,14,14,,1,0.2952,0.2923
+17 pixscale 1% off,1,previous,228,896,correct,14.85,2,2,18,18,,1,0.2952,0.2923
+17 pixscale 1% off,1,back,228,896,correct,7.78,,,,11,156,2,,0.2923
+17 pixscale 1% off,2,new,202,950,correct,17.47,1,2,13,13,,1,1.0647,1.0542
+17 pixscale 1% off,2,previous,202,950,correct,13.97,1,2,11,11,,1,1.0647,1.0542
+17 pixscale 1% off,2,back,202,950,correct,2.72,,,,5,41,1,,1.0542
+17 pixscale 1% off,3,new,229,889,correct,22.3,1,2,14,14,,1,0.2492,0.2468
+17 pixscale 1% off,3,previous,229,889,correct,14.47,1,2,13,13,,1,0.2492,0.2468
+17 pixscale 1% off,3,back,229,889,correct,6.34,,,,12,151,2,,0.2468
+17 pixscale 1% off,4,new,233,800,correct,18.81,2,2,15,15,,1,0.3916,0.3955
+17 pixscale 1% off,4,previous,233,800,correct,25.98,2,2,15,15,,1,0.3916,0.3955
+17 pixscale 1% off,4,back,233,800,correct,7.51,,,,11,174,2,,0.3955
+17 pixscale 1% off,5,new,212,709,correct,3.56,1,1,13,13,,1,0.3516,0.3481
+17 pixscale 1% off,5,previous,212,709,correct,5.6,1,1,13,13,,1,0.3516,0.3481
+17 pixscale 1% off,5,back,212,709,correct,2.94,,,,6,38,1,,0.3481
+17 pixscale 1% off,6,new,213,990,correct,3.81,1,1,14,14,,1,1.3557,1.3694
+17 pixscale 1% off,6,previous,213,990,correct,3.99,1,1,14,14,,1,1.3557,1.3694
+17 pixscale 1% off,6,back,213,990,correct,2.66,,,,5,40,1,,1.3694
+17 pixscale 1% off,7,new,212,804,correct,4.93,1,1,12,12,,1,0.4851,0.49
+17 pixscale 1% off,7,previous,212,804,correct,15.4,1,2,15,15,,1,0.4851,0.49
+17 pixscale 1% off,7,back,212,804,correct,2.89,,,,5,41,1,,0.49
+17 pixscale 1% off,8,new,204,777,correct,4.2,1,1,11,11,,1,1.8786,1.86
+17 pixscale 1% off,8,previous,204,777,correct,17.82,1,2,11,11,,1,1.8786,1.86
+17 pixscale 1% off,8,back,204,777,correct,2.64,,,,3,40,1,,1.86
+17 pixscale 1% off,9,new,199,799,correct,3.44,1,1,11,11,,1,1.0825,1.0717
+17 pixscale 1% off,9,previous,199,799,correct,13.44,1,2,16,16,,1,1.0825,1.0717
+17 pixscale 1% off,9,back,199,799,correct,6.99,,,,9,159,2,,1.0717
+17 pixscale 1% off,10,new,225,939,correct,3.66,1,1,12,12,,1,2.0182,1.9982
+17 pixscale 1% off,10,previous,225,939,correct,15.32,1,2,15,15,,1,2.0182,1.9982
+17 pixscale 1% off,10,back,225,939,correct,2.85,,,,6,40,1,,1.9982
+17 pixscale 1% off,11,new,219,876,correct,11.83,1,2,17,17,,1,0.4585,0.454
+17 pixscale 1% off,11,previous,219,876,correct,13.87,2,2,17,17,,1,0.4585,0.454
+17 pixscale 1% off,11,back,219,876,correct,6.44,,,,11,161,2,,0.454
+17 pixscale 1% off,12,new,213,927,correct,4.16,1,1,14,14,,1,1.1797,1.168
+17 pixscale 1% off,12,previous,213,927,correct,21.23,1,2,13,13,,1,1.1797,1.168
+17 pixscale 1% off,12,back,213,927,correct,3.04,,,,4,37,1,,1.168
+17 pixscale 1% off,13,new,230,1052,correct,4.58,1,1,13,13,,1,0.28,0.2828
+17 pixscale 1% off,13,previous,230,1052,correct,15.47,1,2,14,13,,1,0.28,0.2828
+17 pixscale 1% off,13,back,230,1052,correct,18.0,,,,3,40,1,,0.2828
+17 pixscale 1% off,14,new,197,682,correct,3.79,1,1,12,12,,1,0.4633,0.468
+17 pixscale 1% off,14,previous,197,682,correct,3.89,1,1,12,12,,1,0.4633,0.468
+17 pixscale 1% off,14,back,197,682,correct,2.84,,,,5,42,1,,0.468
+17 pixscale 1% off,15,new,219,860,correct,5.05,1,1,14,14,,1,0.6812,0.6745
+17 pixscale 1% off,15,previous,219,860,correct,15.39,1,2,15,15,,1,0.6812,0.6745
+17 pixscale 1% off,15,back,219,860,correct,3.07,,,,4,42,1,,0.6745
+17 pixscale 1% off,16,new,195,921,correct,17.3,1,2,12,12,,1,0.5837,0.5779
+17 pixscale 1% off,16,previous,195,921,correct,16.01,1,2,17,17,,1,0.5837,0.5779
+17 pixscale 1% off,16,back,195,921,correct,6.74,,,,11,154,2,,0.5779
+17 pixscale 1% off,17,new,236,1042,correct,11.61,1,2,14,13,,1,0.2445,0.2421
+17 pixscale 1% off,17,previous,236,1042,correct,13.98,2,2,18,17,,1,0.2445,0.2421
+17 pixscale 1% off,17,back,236,1042,correct,7.37,,,,14,164,2,,0.2421
+17 pixscale 1% off,18,new,232,982,correct,22.31,1,2,13,13,,1,0.2981,0.3011
+17 pixscale 1% off,18,previous,232,982,correct,28.01,1,2,13,13,,1,0.2981,0.3011
+17 pixscale 1% off,18,back,232,982,correct,6.6,,,,15,171,2,,0.3011
+17 pixscale 1% off,19,new,227,727,correct,6.5,1,1,11,11,,1,1.7326,1.7501
+17 pixscale 1% off,19,previous,227,727,correct,14.69,2,2,16,16,,1,1.7326,1.7501
+17 pixscale 1% off,19,back,227,727,correct,2.98,,,,5,45,1,,1.7501
+18 pixscale 3% off,0,new,225,813,correct,11.31,2,2,12,12,,1,0.4808,0.4668
+18 pixscale 3% off,0,previous,225,813,correct,18.59,2,2,12,12,,1,0.4808,0.4668
+18 pixscale 3% off,0,back,225,813,correct,10.0,,,,7,166,2,,0.4668
+18 pixscale 3% off,1,new,200,887,correct,4.17,1,1,11,11,,1,1.6412,1.5934
+18 pixscale 3% off,1,previous,200,887,correct,16.12,1,2,12,12,,1,1.6412,1.5934
+18 pixscale 3% off,1,back,200,887,correct,2.86,,,,3,38,1,,1.5934
+18 pixscale 3% off,2,new,228,775,correct,3.67,1,1,11,11,,1,0.2968,0.306
+18 pixscale 3% off,2,previous,228,775,correct,3.92,1,1,12,12,,1,0.2968,0.306
+18 pixscale 3% off,2,back,228,775,correct,2.66,,,,6,42,1,,0.306
+18 pixscale 3% off,3,new,211,807,correct,10.97,2,2,14,14,,1,0.2223,0.2158
+18 pixscale 3% off,3,previous,211,807,correct,19.33,2,2,14,14,,1,0.2223,0.2158
+18 pixscale 3% off,3,back,211,807,correct,6.84,,,,16,154,2,,0.2158
+18 pixscale 3% off,4,new,200,772,correct,11.57,1,2,15,15,,1,0.2615,0.2539
+18 pixscale 3% off,4,previous,200,772,correct,22.51,2,2,16,16,,1,0.2615,0.2539
+18 pixscale 3% off,4,back,200,772,correct,7.21,,,,15,153,2,,0.2539
+18 pixscale 3% off,5,new,223,722,correct,14.83,1,2,15,14,,1,0.3487,0.3595
+18 pixscale 3% off,5,previous,223,722,correct,17.33,1,2,15,14,,1,0.3487,0.3595
+18 pixscale 3% off,5,back,223,722,correct,2.9,,,,4,44,1,,0.3595
+18 pixscale 3% off,6,new,185,1058,correct,13.43,2,2,14,14,,1,0.4174,0.4303
+18 pixscale 3% off,6,previous,185,1058,correct,21.91,2,2,14,14,,1,0.4174,0.4303
+18 pixscale 3% off,6,back,185,1058,correct,7.27,,,,11,178,2,,0.4303
+18 pixscale 3% off,7,new,219,930,correct,4.41,1,1,11,11,,1,0.6217,0.6036
+18 pixscale 3% off,7,previous,219,930,correct,12.91,2,2,11,11,,1,0.6217,0.6036
+18 pixscale 3% off,7,back,219,930,correct,7.04,,,,15,146,2,,0.6036
+18 pixscale 3% off,8,new,228,1027,correct,13.66,2,2,16,16,,1,0.5748,0.5926
+18 pixscale 3% off,8,previous,228,1027,correct,17.28,2,2,16,16,,1,0.5748,0.5926
+18 pixscale 3% off,8,back,228,1027,correct,11.94,,,,14,172,2,,0.5926
+18 pixscale 3% off,9,new,220,1004,correct,8.93,1,1,13,13,,1,1.1035,1.1376
+18 pixscale 3% off,9,previous,220,1004,correct,23.03,2,2,19,19,,1,1.1035,1.1376
+18 pixscale 3% off,9,back,220,1004,correct,6.53,,,,10,179,2,,1.1376
+18 pixscale 3% off,10,new,230,1018,correct,3.76,1,1,11,11,,1,0.2761,0.2681
+18 pixscale 3% off,10,previous,230,1018,correct,14.8,1,2,16,16,,1,0.2761,0.2681
+18 pixscale 3% off,10,back,230,1018,correct,2.72,,,,3,37,1,,0.2681
+18 pixscale 3% off,11,new,230,959,correct,10.86,2,2,13,13,,1,0.891,0.8651
+18 pixscale 3% off,11,previous,230,959,correct,12.92,2,2,13,13,,1,0.891,0.8651
+18 pixscale 3% off,11,back,230,959,correct,12.3,,,,12,153,2,,0.8651
+18 pixscale 3% off,12,new,219,732,correct,4.5,1,1,12,12,,1,0.2928,0.3019
+18 pixscale 3% off,12,previous,219,732,correct,8.85,1,1,12,12,,1,0.2928,0.3019
+18 pixscale 3% off,12,back,219,732,correct,12.76,,,,9,43,1,,0.3019
+18 pixscale 3% off,13,new,218,828,correct,11.54,1,2,16,16,,1,0.2095,0.2034
+18 pixscale 3% off,13,previous,218,828,correct,12.8,1,2,16,16,,1,0.2095,0.2034
+18 pixscale 3% off,13,back,218,828,correct,7.0,,,,16,152,2,,0.2034
+18 pixscale 3% off,14,new,216,819,correct,11.74,1,2,13,13,,1,0.6764,0.6567
+18 pixscale 3% off,14,previous,216,819,correct,16.21,2,2,17,17,,1,0.6764,0.6567
+18 pixscale 3% off,14,back,216,819,correct,6.95,,,,13,160,2,,0.6567
+18 pixscale 3% off,15,new,257,788,correct,3.59,1,1,11,11,,1,0.7894,0.7664
+18 pixscale 3% off,15,previous,257,788,correct,3.81,1,1,11,11,,1,0.7894,0.7664
+18 pixscale 3% off,15,back,257,788,correct,2.94,,,,4,36,1,,0.7664
+18 pixscale 3% off,16,new,242,1023,correct,3.53,1,1,11,11,,1,0.8579,0.8329
+18 pixscale 3% off,16,previous,242,1023,correct,6.41,1,1,11,11,,1,0.8579,0.8329
+18 pixscale 3% off,16,back,242,1023,correct,3.82,,,,8,37,1,,0.8329
+18 pixscale 3% off,17,new,219,907,correct,4.2,1,1,11,11,,1,0.4201,0.4331
+18 pixscale 3% off,17,previous,219,907,correct,8.62,1,1,11,11,,1,0.4201,0.4331
+18 pixscale 3% off,17,back,219,907,correct,3.05,,,,7,42,1,,0.4331
+18 pixscale 3% off,18,new,230,992,correct,4.14,1,1,12,12,,1,0.6024,0.6211
+18 pixscale 3% off,18,previous,230,992,correct,15.49,1,2,16,16,,1,0.6024,0.6211
+18 pixscale 3% off,18,back,230,992,correct,3.08,,,,9,43,1,,0.6211
+18 pixscale 3% off,19,new,197,706,correct,4.19,1,1,11,11,,1,1.0464,1.0787
+18 pixscale 3% off,19,previous,197,706,correct,1.87,1,1,11,11,,1,1.0464,1.0787
+18 pixscale 3% off,19,back,197,706,correct,2.18,,,,5,42,1,,1.0787
+19 pixscale 6% off,0,new,206,1021,none,62.48,,,0,0,,1,,0.242
+19 pixscale 6% off,0,previous,206,1021,none,64.78,,,0,0,,1,,0.242
+19 pixscale 6% off,0,back,206,1021,none,70.88,,,,,,,,0.242
+19 pixscale 6% off,1,new,214,1045,none,53.65,,,0,0,,1,,0.4371
+19 pixscale 6% off,1,previous,214,1045,none,56.99,,,0,0,,1,,0.4371
+19 pixscale 6% off,1,back,214,1045,none,64.54,,,,,,,,0.4371
+19 pixscale 6% off,2,new,225,975,none,37.92,,,0,0,,1,,0.3557
+19 pixscale 6% off,2,previous,225,975,none,43.99,,,0,0,,1,,0.3557
+19 pixscale 6% off,2,back,225,975,none,50.9,,,,,,,,0.3557
+19 pixscale 6% off,3,new,212,773,none,36.08,,,0,0,,1,,1.7955
+19 pixscale 6% off,3,previous,212,773,none,70.85,,,0,0,,1,,1.7955
+19 pixscale 6% off,3,back,212,773,none,41.14,,,,,,,,1.7955
+19 pixscale 6% off,4,new,221,915,none,32.06,,,0,0,,1,,0.6827
+19 pixscale 6% off,4,previous,221,915,none,53.95,,,0,0,,1,,0.6827
+19 pixscale 6% off,4,back,221,915,none,42.7,,,,,,,,0.6827
+19 pixscale 6% off,5,new,217,1039,none,49.0,,,0,0,,1,,0.5436
+19 pixscale 6% off,5,previous,217,1039,none,55.9,,,0,0,,1,,0.5436
+19 pixscale 6% off,5,back,217,1039,none,70.97,,,,,,,,0.5436
+19 pixscale 6% off,6,new,190,781,none,32.38,,,0,0,,1,,0.2886
+19 pixscale 6% off,6,previous,190,781,none,43.95,,,0,0,,1,,0.2886
+19 pixscale 6% off,6,back,190,781,none,42.57,,,,,,,,0.2886
+19 pixscale 6% off,7,new,220,760,none,35.32,,,0,0,,1,,0.9024
+19 pixscale 6% off,7,previous,220,760,none,64.81,,,0,0,,1,,0.9024
+19 pixscale 6% off,7,back,220,760,none,24.82,,,,,,,,0.9024
+19 pixscale 6% off,8,new,200,874,none,28.39,,,0,0,,1,,0.2402
+19 pixscale 6% off,8,previous,200,874,none,35.56,,,0,0,,1,,0.2402
+19 pixscale 6% off,8,back,200,874,none,35.68,,,,,,,,0.2402
+19 pixscale 6% off,9,new,230,887,none,29.49,,,0,0,,1,,0.9867
+19 pixscale 6% off,9,previous,230,887,none,34.05,,,0,0,,1,,0.9867
+19 pixscale 6% off,9,back,230,887,none,40.5,,,,,,,,0.9867
+19 pixscale 6% off,10,new,217,989,none,36.49,,,0,0,,1,,1.1405
+19 pixscale 6% off,10,previous,217,989,none,70.13,,,0,0,,1,,1.1405
+19 pixscale 6% off,10,back,217,989,none,70.42,,,,,,,,1.1405
+19 pixscale 6% off,11,new,195,1038,none,31.57,,,0,0,,1,,0.9233
+19 pixscale 6% off,11,previous,195,1038,none,44.35,,,0,0,,1,,0.9233
+19 pixscale 6% off,11,back,195,1038,none,55.08,,,,,,,,0.9233
+19 pixscale 6% off,12,new,218,806,none,49.25,,,0,0,,1,,0.6347
+19 pixscale 6% off,12,previous,218,806,none,59.61,,,0,0,,1,,0.6347
+19 pixscale 6% off,12,back,218,806,none,69.48,,,,,,,,0.6347
+19 pixscale 6% off,13,new,219,756,none,49.43,,,0,0,,1,,0.2203
+19 pixscale 6% off,13,previous,219,756,none,59.55,,,0,0,,1,,0.2203
+19 pixscale 6% off,13,back,219,756,none,30.99,,,,,,,,0.2203
+19 pixscale 6% off,14,new,209,775,none,43.36,,,0,0,,1,,0.4554
+19 pixscale 6% off,14,previous,209,775,none,46.09,,,0,0,,1,,0.4554
+19 pixscale 6% off,14,back,209,775,none,50.66,,,,,,,,0.4554
+19 pixscale 6% off,15,new,242,919,none,35.09,,,0,0,,1,,0.4676
+19 pixscale 6% off,15,previous,242,919,none,81.64,,,0,0,,1,,0.4676
+19 pixscale 6% off,15,back,242,919,none,55.34,,,,,,,,0.4676
+19 pixscale 6% off,16,new,248,1080,none,36.93,,,0,0,,1,,0.3211
+19 pixscale 6% off,16,previous,248,1080,none,45.42,,,0,0,,1,,0.3211
+19 pixscale 6% off,16,back,248,1080,none,47.72,,,,,,,,0.3211
+19 pixscale 6% off,17,new,191,762,none,46.17,,,0,0,,1,,0.5025
+19 pixscale 6% off,17,previous,191,762,none,59.42,,,0,0,,1,,0.5025
+19 pixscale 6% off,17,back,191,762,none,63.76,,,,,,,,0.5025
+19 pixscale 6% off,18,new,235,959,none,36.45,,,0,0,,1,,0.3039
+19 pixscale 6% off,18,previous,235,959,none,61.2,,,0,0,,1,,0.3039
+19 pixscale 6% off,18,back,235,959,none,63.71,,,,,,,,0.3039
+19 pixscale 6% off,19,new,215,1014,none,45.86,,,0,0,,1,,0.4135
+19 pixscale 6% off,19,previous,215,1014,none,56.77,,,0,0,,1,,0.4135
+19 pixscale 6% off,19,back,215,1014,correct,52.46,,,,3,977,4,,0.4135
+20 distortion 0.5%,0,new,223,797,correct,26.12,1,2,19,12,,1,0.2297,0.2297
+20 distortion 0.5%,0,previous,223,797,correct,23.43,1,2,18,11,,1,0.2297,0.2297
+20 distortion 0.5%,0,back,223,797,correct,7.06,,,,21,154,2,,0.2297
+20 distortion 0.5%,1,new,220,1027,correct,3.08,1,1,11,11,,1,0.9633,0.9633
+20 distortion 0.5%,1,previous,220,1027,correct,16.39,1,2,16,16,,1,0.9633,0.9633
+20 distortion 0.5%,1,back,220,1027,correct,13.41,,,,13,168,2,,0.9633
+20 distortion 0.5%,2,new,220,784,correct,5.74,1,1,13,10,,1,0.3377,0.3377
+20 distortion 0.5%,2,previous,220,784,correct,3.24,1,1,12,9,,1,0.3377,0.3377
+20 distortion 0.5%,2,back,220,784,correct,2.66,,,,9,37,1,,0.3377
+20 distortion 0.5%,3,new,219,880,correct,12.05,1,2,11,9,,1,0.4404,0.4404
+20 distortion 0.5%,3,previous,219,880,correct,20.83,2,2,15,15,,1,0.4404,0.4404
+20 distortion 0.5%,3,back,219,880,correct,3.29,,,,6,38,1,,0.4404
+20 distortion 0.5%,4,new,202,842,correct,3.84,1,1,13,12,,1,0.4425,0.4425
+20 distortion 0.5%,4,previous,202,842,correct,13.32,1,2,16,16,,1,0.4425,0.4425
+20 distortion 0.5%,4,back,202,842,correct,6.93,,,,15,154,2,,0.4425
+20 distortion 0.5%,5,new,196,697,correct,11.62,1,2,11,11,,1,1.2997,1.2997
+20 distortion 0.5%,5,previous,196,697,correct,13.82,1,2,11,11,,1,1.2997,1.2997
+20 distortion 0.5%,5,back,196,697,correct,6.58,,,,11,151,2,,1.2997
+20 distortion 0.5%,6,new,246,928,correct,4.33,1,1,11,10,,1,0.3748,0.3748
+20 distortion 0.5%,6,previous,246,928,correct,20.52,1,2,16,15,,1,0.3748,0.3748
+20 distortion 0.5%,6,back,246,928,correct,2.8,,,,8,38,1,,0.3748
+20 distortion 0.5%,7,new,230,711,correct,4.83,1,1,17,15,,1,0.745,0.745
+20 distortion 0.5%,7,previous,230,711,correct,5.25,1,1,17,15,,1,0.745,0.745
+20 distortion 0.5%,7,back,230,711,correct,2.88,,,,7,39,1,,0.745
+20 distortion 0.5%,8,new,188,819,correct,4.03,1,1,11,11,,1,1.6387,1.6387
+20 distortion 0.5%,8,previous,188,819,correct,16.42,1,2,14,14,,1,1.6387,1.6387
+20 distortion 0.5%,8,back,188,819,correct,2.67,,,,7,39,1,,1.6387
+20 distortion 0.5%,9,new,216,1028,correct,3.8,1,1,14,14,,1,0.4665,0.4665
+20 distortion 0.5%,9,previous,216,1028,correct,16.43,2,2,16,16,,1,0.4665,0.4665
+20 distortion 0.5%,9,back,216,1028,correct,3.08,,,,4,41,1,,0.4665
+20 distortion 0.5%,10,new,241,760,correct,13.84,1,2,13,5,,1,0.201,0.201
+20 distortion 0.5%,10,previous,241,760,correct,14.18,2,2,14,7,,1,0.201,0.201
+20 distortion 0.5%,10,back,241,760,correct,2.89,,,,5,44,1,,0.201
+20 distortion 0.5%,11,new,212,1052,correct,3.63,1,1,12,12,,1,0.6289,0.6289
+20 distortion 0.5%,11,previous,212,1052,correct,4.21,1,1,12,12,,1,0.6289,0.6289
+20 distortion 0.5%,11,back,212,1052,correct,3.35,,,,5,40,1,,0.6289
+20 distortion 0.5%,12,new,216,820,correct,3.55,1,1,12,10,,1,0.2921,0.2921
+20 distortion 0.5%,12,previous,216,820,correct,14.26,1,2,18,14,,1,0.2921,0.2921
+20 distortion 0.5%,12,back,216,820,correct,5.13,,,,3,38,1,,0.2921
+20 distortion 0.5%,13,new,236,770,correct,12.81,1,2,16,16,,1,1.5587,1.5587
+20 distortion 0.5%,13,previous,236,770,correct,23.41,1,2,15,15,,1,1.5587,1.5587
+20 distortion 0.5%,13,back,236,770,correct,2.54,,,,7,40,1,,1.5587
+20 distortion 0.5%,14,new,205,958,correct,3.66,1,1,12,12,,1,0.5181,0.5181
+20 distortion 0.5%,14,previous,205,958,correct,13.01,2,2,16,16,,1,0.5181,0.5181
+20 distortion 0.5%,14,back,205,958,correct,6.85,,,,15,160,2,,0.5181
+20 distortion 0.5%,15,new,216,985,correct,11.75,1,2,14,14,,1,1.009,1.009
+20 distortion 0.5%,15,previous,216,985,correct,23.1,2,2,17,17,,1,1.009,1.009
+20 distortion 0.5%,15,back,216,985,correct,2.6,,,,3,41,1,,1.009
+20 distortion 0.5%,16,new,235,855,correct,13.32,1,2,13,13,,1,0.9891,0.9891
+20 distortion 0.5%,16,previous,235,855,correct,13.26,1,2,13,13,,1,0.9891,0.9891
+20 distortion 0.5%,16,back,235,855,correct,2.61,,,,5,40,1,,0.9891
+20 distortion 0.5%,17,new,216,1035,correct,12.88,1,2,16,16,,1,0.3772,0.3772
+20 distortion 0.5%,17,previous,216,1035,correct,13.9,2,2,11,10,,1,0.3772,0.3772
+20 distortion 0.5%,17,back,216,1035,correct,2.9,,,,3,40,1,,0.3772
+20 distortion 0.5%,18,new,245,917,correct,9.29,1,2,13,11,,1,0.4287,0.4287
+20 distortion 0.5%,18,previous,245,917,correct,19.27,2,2,17,15,,1,0.4287,0.4287
+20 distortion 0.5%,18,back,245,917,correct,4.1,,,,3,37,1,,0.4287
+20 distortion 0.5%,19,new,216,1034,correct,3.66,1,1,15,15,,1,1.0275,1.0275
+20 distortion 0.5%,19,previous,216,1034,correct,41.31,1,2,15,15,,1,1.0275,1.0275
+20 distortion 0.5%,19,back,216,1034,correct,2.69,,,,4,41,1,,1.0275
+21 holes 20%,0,new,169,838,correct,10.45,1,2,12,12,,1,0.6663,0.6663
+21 holes 20%,0,previous,169,838,correct,16.47,2,2,14,14,,1,0.6663,0.6663
+21 holes 20%,0,back,169,838,correct,7.33,,,,7,164,2,,0.6663
+21 holes 20%,1,new,188,982,correct,15.31,1,2,12,11,,1,0.2054,0.2054
+21 holes 20%,1,previous,188,982,correct,14.16,1,2,12,11,,1,0.2054,0.2054
+21 holes 20%,1,back,188,982,correct,7.43,,,,6,169,2,,0.2054
+21 holes 20%,2,new,182,871,correct,15.14,2,2,15,15,,1,0.3267,0.3267
+21 holes 20%,2,previous,182,871,correct,17.74,2,2,15,15,,1,0.3267,0.3267
+21 holes 20%,2,back,182,871,correct,7.15,,,,14,165,2,,0.3267
+21 holes 20%,3,new,192,928,correct,3.84,1,1,14,14,,1,0.3965,0.3965
+21 holes 20%,3,previous,192,928,correct,14.04,2,2,16,16,,1,0.3965,0.3965
+21 holes 20%,3,back,192,928,correct,2.75,,,,6,40,1,,0.3965
+21 holes 20%,4,new,172,795,correct,17.33,2,2,14,14,,1,1.0711,1.0711
+21 holes 20%,4,previous,172,795,correct,50.22,2,3,14,14,,1,1.0711,1.0711
+21 holes 20%,4,back,172,795,correct,8.04,,,,8,153,2,,1.0711
+21 holes 20%,5,new,179,719,correct,10.99,2,2,16,16,,1,1.5674,1.5674
+21 holes 20%,5,previous,179,719,correct,71.44,2,3,15,15,,1,1.5674,1.5674
+21 holes 20%,5,back,179,719,correct,11.34,,,,6,158,2,,1.5674
+21 holes 20%,6,new,171,1044,correct,24.91,1,2,18,18,,1,0.6835,0.6835
+21 holes 20%,6,previous,171,1044,correct,16.38,2,2,20,20,,1,0.6835,0.6835
+21 holes 20%,6,back,171,1044,correct,2.75,,,,4,38,1,,0.6835
+21 holes 20%,7,new,187,884,correct,12.89,2,2,11,11,,1,0.3215,0.3215
+21 holes 20%,7,previous,187,884,correct,27.43,2,2,11,11,,1,0.3215,0.3215
+21 holes 20%,7,back,187,884,correct,7.9,,,,11,158,2,,0.3215
+21 holes 20%,8,new,151,686,correct,11.71,1,2,12,12,,1,0.5012,0.5012
+21 holes 20%,8,previous,151,686,correct,19.8,1,2,12,12,,1,0.5012,0.5012
+21 holes 20%,8,back,151,686,correct,2.77,,,,3,42,1,,0.5012
+21 holes 20%,9,new,173,1006,correct,13.95,1,2,11,11,,1,0.8929,0.8929
+21 holes 20%,9,previous,173,1006,correct,14.32,2,2,13,13,,1,0.8929,0.8929
+21 holes 20%,9,back,173,1006,correct,2.64,,,,3,37,1,,0.8929
+21 holes 20%,10,new,161,1026,correct,11.33,2,2,14,14,,1,0.2156,0.2156
+21 holes 20%,10,previous,161,1026,correct,48.28,2,3,14,12,,1,0.2156,0.2156
+21 holes 20%,10,back,161,1026,correct,6.42,,,,7,150,2,,0.2156
+21 holes 20%,11,new,165,969,correct,11.45,1,2,12,12,,1,0.5936,0.5936
+21 holes 20%,11,previous,165,969,correct,21.95,2,2,15,15,,1,0.5936,0.5936
+21 holes 20%,11,back,165,969,correct,7.71,,,,8,158,2,,0.5936
+21 holes 20%,12,new,173,680,correct,17.09,1,2,14,14,,1,1.9999,1.9999
+21 holes 20%,12,previous,173,680,correct,25.48,1,2,14,14,,1,1.9999,1.9999
+21 holes 20%,12,back,173,680,correct,8.86,,,,8,163,2,,1.9999
+21 holes 20%,13,new,184,1025,correct,16.56,1,2,12,12,,1,1.8702,1.8702
+21 holes 20%,13,previous,184,1025,correct,17.53,2,2,12,12,,1,1.8702,1.8702
+21 holes 20%,13,back,184,1025,correct,6.5,,,,14,184,2,,1.8702
+21 holes 20%,14,new,155,830,correct,12.29,2,2,13,13,,1,1.8058,1.8058
+21 holes 20%,14,previous,155,830,correct,40.85,2,3,16,16,,1,1.8058,1.8058
+21 holes 20%,14,back,155,830,correct,13.18,,,,5,149,2,,1.8058
+21 holes 20%,15,new,147,767,correct,21.82,2,2,11,11,,1,0.7043,0.7043
+21 holes 20%,15,previous,147,767,correct,25.34,2,2,11,11,,1,0.7043,0.7043
+21 holes 20%,15,back,147,767,correct,9.08,,,,9,153,2,,0.7043
+21 holes 20%,16,new,153,794,correct,26.62,2,2,11,11,,1,1.0031,1.0031
+21 holes 20%,16,previous,153,794,correct,15.29,2,2,11,11,,1,1.0031,1.0031
+21 holes 20%,16,back,153,794,correct,8.15,,,,5,167,2,,1.0031
+21 holes 20%,17,new,171,777,correct,3.3,1,1,12,12,,1,0.6876,0.6876
+21 holes 20%,17,previous,171,777,correct,3.75,1,1,12,12,,1,0.6876,0.6876
+21 holes 20%,17,back,171,777,correct,3.0,,,,6,38,1,,0.6876
+21 holes 20%,18,new,169,968,correct,16.04,2,2,12,12,,1,1.5913,1.5913
+21 holes 20%,18,previous,169,968,correct,14.57,2,2,12,12,,1,1.5913,1.5913
+21 holes 20%,18,back,169,968,correct,8.39,,,,5,162,2,,1.5913
+21 holes 20%,19,new,170,776,correct,11.14,1,1,11,11,,1,0.4978,0.4978
+21 holes 20%,19,previous,170,776,correct,15.84,1,2,15,15,,1,0.4978,0.4978
+21 holes 20%,19,back,170,776,correct,2.71,,,,6,40,1,,0.4978
+22 elongated 1:4,0,new,214,867,correct,27.37,2,2,12,12,,1,0.2455,0.2455
+22 elongated 1:4,0,previous,214,867,correct,10.71,2,3,13,13,,1,0.2455,0.2455
+22 elongated 1:4,0,back,214,867,correct,6.45,,,,19,160,2,,0.2455
+22 elongated 1:4,1,new,211,742,correct,16.31,3,3,8,8,,1,0.5173,0.5173
+22 elongated 1:4,1,previous,211,742,correct,15.06,3,3,7,7,,1,0.5173,0.5173
+22 elongated 1:4,1,back,211,742,correct,24.56,,,,16,665,3,,0.5173
+22 elongated 1:4,2,new,247,865,correct,12.64,2,3,15,15,,1,0.8046,0.8046
+22 elongated 1:4,2,previous,247,865,none,14.67,,,0,0,,1,,0.8046
+22 elongated 1:4,2,back,247,865,correct,6.82,,,,8,156,2,,0.8046
+22 elongated 1:4,3,new,203,748,correct,15.0,3,3,16,16,,1,0.607,0.607
+22 elongated 1:4,3,previous,203,748,correct,13.46,3,3,6,6,,1,0.607,0.607
+22 elongated 1:4,3,back,203,748,correct,6.37,,,,14,172,2,,0.607
+22 elongated 1:4,4,new,197,869,correct,12.61,3,3,12,12,,1,0.3882,0.3882
+22 elongated 1:4,4,previous,197,869,correct,14.11,3,3,10,10,,1,0.3882,0.3882
+22 elongated 1:4,4,back,197,869,correct,2.81,,,,5,37,1,,0.3882
+22 elongated 1:4,5,new,241,974,correct,12.27,2,3,12,12,,1,0.8922,0.8922
+22 elongated 1:4,5,previous,241,974,correct,12.75,2,3,11,11,,1,0.8922,0.8922
+22 elongated 1:4,5,back,241,974,correct,2.82,,,,5,40,1,,0.8922
+22 elongated 1:4,6,new,208,1087,correct,11.15,2,3,13,13,,1,0.2525,0.2525
+22 elongated 1:4,6,previous,208,1087,correct,12.13,3,3,15,15,,1,0.2525,0.2525
+22 elongated 1:4,6,back,208,1087,correct,7.28,,,,9,161,2,,0.2525
+22 elongated 1:4,7,new,206,795,correct,13.72,3,3,15,15,,1,1.7204,1.7204
+22 elongated 1:4,7,previous,206,795,correct,13.06,3,3,15,15,,1,1.7204,1.7204
+22 elongated 1:4,7,back,206,795,correct,5.94,,,,9,171,2,,1.7204
+22 elongated 1:4,8,new,182,902,correct,13.27,3,3,12,12,,1,0.5224,0.5224
+22 elongated 1:4,8,previous,182,902,correct,12.14,3,3,12,12,,1,0.5224,0.5224
+22 elongated 1:4,8,back,182,902,correct,5.87,,,,15,161,2,,0.5224
+22 elongated 1:4,9,new,224,745,correct,11.83,3,3,11,11,,1,0.5355,0.5355
+22 elongated 1:4,9,previous,224,745,correct,12.51,3,3,11,11,,1,0.5355,0.5355
+22 elongated 1:4,9,back,224,745,correct,3.09,,,,3,40,1,,0.5355
+22 elongated 1:4,10,new,191,745,correct,11.64,3,3,17,17,,1,0.8576,0.8576
+22 elongated 1:4,10,previous,191,745,correct,12.38,3,3,17,17,,1,0.8576,0.8576
+22 elongated 1:4,10,back,191,745,correct,6.84,,,,8,163,2,,0.8576
+22 elongated 1:4,11,new,236,657,correct,11.26,2,3,11,11,,1,1.0585,1.0585
+22 elongated 1:4,11,previous,236,657,correct,11.12,3,3,15,15,,1,1.0585,1.0585
+22 elongated 1:4,11,back,236,657,correct,6.36,,,,21,158,2,,1.0585
+22 elongated 1:4,12,new,209,698,correct,9.98,2,3,13,13,,1,0.2392,0.2392
+22 elongated 1:4,12,previous,209,698,correct,10.97,3,3,14,14,,1,0.2392,0.2392
+22 elongated 1:4,12,back,209,698,correct,2.81,,,,4,38,1,,0.2392
+22 elongated 1:4,13,new,226,735,correct,6.23,2,2,11,11,,1,1.1831,1.1831
+22 elongated 1:4,13,previous,226,735,correct,6.16,2,2,11,11,,1,1.1831,1.1831
+22 elongated 1:4,13,back,226,735,correct,3.1,,,,9,39,1,,1.1831
+22 elongated 1:4,14,new,220,924,correct,12.33,3,3,15,15,,1,0.3331,0.3331
+22 elongated 1:4,14,previous,220,924,correct,13.88,3,3,14,14,,1,0.3331,0.3331
+22 elongated 1:4,14,back,220,924,correct,5.26,,,,11,152,2,,0.3331
+22 elongated 1:4,15,new,234,713,correct,5.44,2,2,11,11,,1,1.1191,1.1191
+22 elongated 1:4,15,previous,234,713,correct,4.83,2,2,11,11,,1,1.1191,1.1191
+22 elongated 1:4,15,back,234,713,correct,2.61,,,,5,41,1,,1.1191
+22 elongated 1:4,16,new,232,713,correct,9.96,2,3,12,12,,1,0.6842,0.6842
+22 elongated 1:4,16,previous,232,713,correct,12.28,2,3,12,12,,1,0.6842,0.6842
+22 elongated 1:4,16,back,232,713,correct,7.03,,,,14,166,2,,0.6842
+22 elongated 1:4,17,new,232,869,correct,9.86,2,3,13,13,,1,0.3317,0.3317
+22 elongated 1:4,17,previous,232,869,correct,9.99,2,3,13,13,,1,0.3317,0.3317
+22 elongated 1:4,17,back,232,869,correct,5.72,,,,14,156,2,,0.3317
+22 elongated 1:4,18,new,201,701,correct,11.18,2,3,15,15,,1,0.3476,0.3476
+22 elongated 1:4,18,previous,201,701,correct,11.49,2,3,13,13,,1,0.3476,0.3476
+22 elongated 1:4,18,back,201,701,correct,2.73,,,,6,43,1,,0.3476
+22 elongated 1:4,19,new,230,827,correct,10.23,3,3,11,11,,1,0.7361,0.7361
+22 elongated 1:4,19,previous,230,827,correct,10.5,3,3,11,11,,1,0.7361,0.7361
+22 elongated 1:4,19,back,230,827,correct,2.54,,,,5,42,1,,0.7361
+"23a unrelated, few",0,new,7,55,none,5.86,,,0,0,,1,,0.9
+"23a unrelated, few",0,previous,7,55,none,9.34,,,0,0,,1,,0.9
+"23a unrelated, few",0,back,7,55,none,2.04,,,,,,,,0.9
+"23a unrelated, few",1,new,20,48,none,9.64,,,0,0,,1,,0.6287
+"23a unrelated, few",1,previous,20,48,none,12.6,,,0,0,,1,,0.6287
+"23a unrelated, few",1,back,20,48,none,3.73,,,,,,,,0.6287
+"23a unrelated, few",2,new,8,54,none,5.87,,,0,0,,1,,1.3385
+"23a unrelated, few",2,previous,8,54,none,8.94,,,0,0,,1,,1.3385
+"23a unrelated, few",2,back,8,54,none,1.95,,,,,,,,1.3385
+"23a unrelated, few",3,new,13,57,none,8.43,,,0,0,,1,,0.2498
+"23a unrelated, few",3,previous,13,57,none,10.97,,,0,0,,1,,0.2498
+"23a unrelated, few",3,back,13,57,none,3.93,,,,,,,,0.2498
+"23a unrelated, few",4,new,8,45,none,6.56,,,0,0,,1,,0.9462
+"23a unrelated, few",4,previous,8,45,none,7.98,,,0,0,,1,,0.9462
+"23a unrelated, few",4,back,8,45,none,3.07,,,,,,,,0.9462
+"23a unrelated, few",5,new,10,61,none,8.71,,,0,0,,1,,1.3119
+"23a unrelated, few",5,previous,10,61,none,11.9,,,0,0,,1,,1.3119
+"23a unrelated, few",5,back,10,61,none,2.2,,,,,,,,1.3119
+"23a unrelated, few",6,new,9,78,none,7.08,,,0,0,,1,,0.8923
+"23a unrelated, few",6,previous,9,78,none,13.34,,,0,0,,1,,0.8923
+"23a unrelated, few",6,back,9,78,none,2.2,,,,,,,,0.8923
+"23a unrelated, few",7,new,11,68,none,9.5,,,0,0,,1,,0.3385
+"23a unrelated, few",7,previous,11,68,none,12.79,,,0,0,,1,,0.3385
+"23a unrelated, few",7,back,11,68,none,3.82,,,,,,,,0.3385
+"23a unrelated, few",8,new,8,49,none,6.01,,,0,0,,1,,0.2369
+"23a unrelated, few",8,previous,8,49,none,7.53,,,0,0,,1,,0.2369
+"23a unrelated, few",8,back,8,49,none,1.98,,,,,,,,0.2369
+"23a unrelated, few",9,new,8,50,none,6.73,,,0,0,,1,,0.5978
+"23a unrelated, few",9,previous,8,50,none,9.12,,,0,0,,1,,0.5978
+"23a unrelated, few",9,back,8,50,none,2.43,,,,,,,,0.5978
+"23a unrelated, few",10,new,15,46,none,9.4,,,0,0,,1,,1.3328
+"23a unrelated, few",10,previous,15,46,none,11.76,,,0,0,,1,,1.3328
+"23a unrelated, few",10,back,15,46,none,3.82,,,,,,,,1.3328
+"23a unrelated, few",11,new,12,55,none,9.37,,,0,0,,1,,0.5748
+"23a unrelated, few",11,previous,12,55,none,11.72,,,0,0,,1,,0.5748
+"23a unrelated, few",11,back,12,55,none,6.76,,,,,,,,0.5748
+"23a unrelated, few",12,new,9,52,none,7.08,,,0,0,,1,,0.9346
+"23a unrelated, few",12,previous,9,52,none,16.36,,,0,0,,1,,0.9346
+"23a unrelated, few",12,back,9,52,none,2.52,,,,,,,,0.9346
+"23a unrelated, few",13,new,16,47,none,16.23,,,0,0,,1,,0.8738
+"23a unrelated, few",13,previous,16,47,none,13.23,,,0,0,,1,,0.8738
+"23a unrelated, few",13,back,16,47,none,2.35,,,,,,,,0.8738
+"23a unrelated, few",14,new,18,50,none,17.12,,,0,0,,1,,1.4771
+"23a unrelated, few",14,previous,18,50,none,12.47,,,0,0,,1,,1.4771
+"23a unrelated, few",14,back,18,50,none,9.76,,,,,,,,1.4771
+"23a unrelated, few",15,new,16,49,none,11.7,,,0,0,,1,,0.2803
+"23a unrelated, few",15,previous,16,49,none,15.88,,,0,0,,1,,0.2803
+"23a unrelated, few",15,back,16,49,none,10.73,,,,,,,,0.2803
+"23a unrelated, few",16,new,18,64,none,10.76,,,0,0,,1,,1.5317
+"23a unrelated, few",16,previous,18,64,none,15.53,,,0,0,,1,,1.5317
+"23a unrelated, few",16,back,18,64,none,3.95,,,,,,,,1.5317
+"23a unrelated, few",17,new,18,48,none,9.73,,,0,0,,1,,0.5875
+"23a unrelated, few",17,previous,18,48,none,12.56,,,0,0,,1,,0.5875
+"23a unrelated, few",17,back,18,48,none,3.97,,,,,,,,0.5875
+"23a unrelated, few",18,new,12,36,none,12.52,,,0,0,,1,,0.7146
+"23a unrelated, few",18,previous,12,36,none,7.47,,,0,0,,1,,0.7146
+"23a unrelated, few",18,back,12,36,none,15.95,,,,,,,,0.7146
+"23a unrelated, few",19,new,10,49,none,6.96,,,0,0,,1,,0.6875
+"23a unrelated, few",19,previous,10,49,none,9.86,,,0,0,,1,,0.6875
+"23a unrelated, few",19,back,10,49,none,2.03,,,,,,,,0.6875
+"23b unrelated, normal",0,new,224,926,none,38.59,,,0,0,,1,,0.2599
+"23b unrelated, normal",0,previous,224,926,none,53.25,,,0,0,,1,,0.2599
+"23b unrelated, normal",0,back,224,926,none,54.96,,,,,,,,0.2599
+"23b unrelated, normal",1,new,233,705,none,36.4,,,0,0,,1,,0.3061
+"23b unrelated, normal",1,previous,233,705,none,55.96,,,0,0,,1,,0.3061
+"23b unrelated, normal",1,back,233,705,none,38.85,,,,,,,,0.3061
+"23b unrelated, normal",2,new,199,930,none,38.74,,,0,0,,1,,0.7463
+"23b unrelated, normal",2,previous,199,930,none,68.97,,,0,0,,1,,0.7463
+"23b unrelated, normal",2,back,199,930,none,49.51,,,,,,,,0.7463
+"23b unrelated, normal",3,new,216,854,none,45.3,,,0,0,,1,,0.3032
+"23b unrelated, normal",3,previous,216,854,none,46.29,,,0,0,,1,,0.3032
+"23b unrelated, normal",3,back,216,854,none,51.89,,,,,,,,0.3032
+"23b unrelated, normal",4,new,218,872,none,35.92,,,0,0,,1,,0.6358
+"23b unrelated, normal",4,previous,218,872,none,44.27,,,0,0,,1,,0.6358
+"23b unrelated, normal",4,back,218,872,none,64.38,,,,,,,,0.6358
+"23b unrelated, normal",5,new,225,964,none,41.19,,,0,0,,1,,0.2425
+"23b unrelated, normal",5,previous,225,964,none,61.31,,,0,0,,1,,0.2425
+"23b unrelated, normal",5,back,225,964,none,54.08,,,,,,,,0.2425
+"23b unrelated, normal",6,new,204,756,none,41.14,,,0,0,,1,,1.8971
+"23b unrelated, normal",6,previous,204,756,none,42.9,,,0,0,,1,,1.8971
+"23b unrelated, normal",6,back,204,756,none,44.65,,,,,,,,1.8971
+"23b unrelated, normal",7,new,216,1028,none,62.81,,,0,0,,1,,0.9017
+"23b unrelated, normal",7,previous,216,1028,none,50.53,,,0,0,,1,,0.9017
+"23b unrelated, normal",7,back,216,1028,none,53.69,,,,,,,,0.9017
+"23b unrelated, normal",8,new,221,1005,none,33.62,,,0,0,,1,,0.2556
+"23b unrelated, normal",8,previous,221,1005,none,43.65,,,0,0,,1,,0.2556
+"23b unrelated, normal",8,back,221,1005,none,62.48,,,,,,,,0.2556
+"23b unrelated, normal",9,new,211,840,none,41.4,,,0,0,,1,,0.3801
+"23b unrelated, normal",9,previous,211,840,none,48.48,,,0,0,,1,,0.3801
+"23b unrelated, normal",9,back,211,840,none,39.79,,,,,,,,0.3801
+"23b unrelated, normal",10,new,221,972,none,35.79,,,0,0,,1,,1.4646
+"23b unrelated, normal",10,previous,221,972,none,57.92,,,0,0,,1,,1.4646
+"23b unrelated, normal",10,back,221,972,none,40.27,,,,,,,,1.4646
+"23b unrelated, normal",11,new,203,787,none,42.07,,,0,0,,1,,0.7942
+"23b unrelated, normal",11,previous,203,787,none,47.58,,,0,0,,1,,0.7942
+"23b unrelated, normal",11,back,203,787,none,36.6,,,,,,,,0.7942
+"23b unrelated, normal",12,new,214,1090,none,58.18,,,0,0,,1,,0.4828
+"23b unrelated, normal",12,previous,214,1090,none,45.04,,,0,0,,1,,0.4828
+"23b unrelated, normal",12,back,214,1090,none,58.22,,,,,,,,0.4828
+"23b unrelated, normal",13,new,215,783,none,42.11,,,0,0,,1,,1.9237
+"23b unrelated, normal",13,previous,215,783,none,49.85,,,0,0,,1,,1.9237
+"23b unrelated, normal",13,back,215,783,none,50.78,,,,,,,,1.9237
+"23b unrelated, normal",14,new,194,751,none,48.43,,,0,0,,1,,1.1922
+"23b unrelated, normal",14,previous,194,751,none,49.3,,,0,0,,1,,1.1922
+"23b unrelated, normal",14,back,194,751,none,36.29,,,,,,,,1.1922
+"23b unrelated, normal",15,new,216,714,none,35.63,,,0,0,,1,,0.8685
+"23b unrelated, normal",15,previous,216,714,none,80.96,,,0,0,,1,,0.8685
+"23b unrelated, normal",15,back,216,714,none,52.91,,,,,,,,0.8685
+"23b unrelated, normal",16,new,203,1036,none,62.83,,,0,0,,1,,1.1791
+"23b unrelated, normal",16,previous,203,1036,none,50.84,,,0,0,,1,,1.1791
+"23b unrelated, normal",16,back,203,1036,none,42.48,,,,,,,,1.1791
+"23b unrelated, normal",17,new,190,869,none,38.18,,,0,0,,1,,0.5984
+"23b unrelated, normal",17,previous,190,869,none,55.36,,,0,0,,1,,0.5984
+"23b unrelated, normal",17,back,190,869,none,56.09,,,,,,,,0.5984
+"23b unrelated, normal",18,new,205,958,none,42.93,,,0,0,,1,,0.2322
+"23b unrelated, normal",18,previous,205,958,none,61.1,,,0,0,,1,,0.2322
+"23b unrelated, normal",18,back,205,958,none,40.17,,,,,,,,0.2322
+"23b unrelated, normal",19,new,222,746,none,39.87,,,0,0,,1,,0.4568
+"23b unrelated, normal",19,previous,222,746,none,54.85,,,0,0,,1,,0.4568
+"23b unrelated, normal",19,back,222,746,none,53.04,,,,,,,,0.4568
+"23c unrelated, many",0,new,3235,13152,none,36.83,,,0,0,,1,,0.6418
+"23c unrelated, many",0,previous,3235,13152,none,53.16,,,0,0,,1,,0.6418
+"23c unrelated, many",0,back,3235,13152,none,85.97,,,,,,,,0.6418
+"23c unrelated, many",1,new,3214,12404,none,46.17,,,0,0,,1,,0.3693
+"23c unrelated, many",1,previous,3214,12404,none,43.34,,,0,0,,1,,0.3693
+"23c unrelated, many",1,back,3214,12404,none,70.94,,,,,,,,0.3693
+"23c unrelated, many",2,new,3242,14481,none,33.35,,,0,0,,1,,1.2487
+"23c unrelated, many",2,previous,3242,14481,none,34.29,,,0,0,,1,,1.2487
+"23c unrelated, many",2,back,3242,14481,none,73.74,,,,,,,,1.2487
+"23c unrelated, many",3,new,3234,13122,none,32.49,,,0,0,,1,,0.3618
+"23c unrelated, many",3,previous,3234,13122,none,40.97,,,0,0,,1,,0.3618
+"23c unrelated, many",3,back,3234,13122,none,79.09,,,,,,,,0.3618
+"23c unrelated, many",4,new,3240,12542,none,32.67,,,0,0,,1,,0.249
+"23c unrelated, many",4,previous,3240,12542,none,40.62,,,0,0,,1,,0.249
+"23c unrelated, many",4,back,3240,12542,none,87.78,,,,,,,,0.249
+"23c unrelated, many",5,new,3303,14847,none,34.51,,,0,0,,1,,0.485
+"23c unrelated, many",5,previous,3303,14847,none,60.9,,,0,0,,1,,0.485
+"23c unrelated, many",5,back,3303,14847,none,90.66,,,,,,,,0.485
+"23c unrelated, many",6,new,3244,15947,none,41.71,,,0,0,,1,,0.2099
+"23c unrelated, many",6,previous,3244,15947,none,49.86,,,0,0,,1,,0.2099
+"23c unrelated, many",6,back,3244,15947,none,85.14,,,,,,,,0.2099
+"23c unrelated, many",7,new,3209,13852,none,37.6,,,0,0,,1,,1.2193
+"23c unrelated, many",7,previous,3209,13852,none,48.12,,,0,0,,1,,1.2193
+"23c unrelated, many",7,back,3209,13852,wrong,94.28,,,,3,1600,4,,1.2193
+"23c unrelated, many",8,new,3290,10755,none,45.94,,,0,0,,1,,0.7399
+"23c unrelated, many",8,previous,3290,10755,none,59.15,,,0,0,,1,,0.7399
+"23c unrelated, many",8,back,3290,10755,none,85.15,,,,,,,,0.7399
+"23c unrelated, many",9,new,3232,15190,none,44.4,,,0,0,,1,,0.4275
+"23c unrelated, many",9,previous,3232,15190,none,51.08,,,0,0,,1,,0.4275
+"23c unrelated, many",9,back,3232,15190,none,105.56,,,,,,,,0.4275
+"23c unrelated, many",10,new,3231,15478,none,39.55,,,0,0,,1,,0.8532
+"23c unrelated, many",10,previous,3231,15478,none,54.94,,,0,0,,1,,0.8532
+"23c unrelated, many",10,back,3231,15478,none,83.53,,,,,,,,0.8532
+"23c unrelated, many",11,new,3283,12982,none,54.53,,,0,0,,1,,1.9587
+"23c unrelated, many",11,previous,3283,12982,none,59.16,,,0,0,,1,,1.9587
+"23c unrelated, many",11,back,3283,12982,none,87.31,,,,,,,,1.9587
+"23c unrelated, many",12,new,3229,11062,none,34.73,,,0,0,,1,,1.1
+"23c unrelated, many",12,previous,3229,11062,none,51.31,,,0,0,,1,,1.1
+"23c unrelated, many",12,back,3229,11062,none,97.82,,,,,,,,1.1
+"23c unrelated, many",13,new,3216,13196,none,37.45,,,0,0,,1,,0.6682
+"23c unrelated, many",13,previous,3216,13196,none,52.33,,,0,0,,1,,0.6682
+"23c unrelated, many",13,back,3216,13196,none,85.99,,,,,,,,0.6682
+"23c unrelated, many",14,new,3283,15168,none,61.6,,,0,0,,1,,0.2623
+"23c unrelated, many",14,previous,3283,15168,none,50.71,,,0,0,,1,,0.2623
+"23c unrelated, many",14,back,3283,15168,none,96.5,,,,,,,,0.2623
+"23c unrelated, many",15,new,3263,10370,none,46.44,,,0,0,,1,,0.6279
+"23c unrelated, many",15,previous,3263,10370,none,65.16,,,0,0,,1,,0.6279
+"23c unrelated, many",15,back,3263,10370,none,119.18,,,,,,,,0.6279
+"23c unrelated, many",16,new,3157,15070,none,42.82,,,0,0,,1,,1.6586
+"23c unrelated, many",16,previous,3157,15070,none,61.05,,,0,0,,1,,1.6586
+"23c unrelated, many",16,back,3157,15070,none,89.49,,,,,,,,1.6586
+"23c unrelated, many",17,new,3300,15361,none,42.8,,,0,0,,1,,0.7071
+"23c unrelated, many",17,previous,3300,15361,none,86.57,,,0,0,,1,,0.7071
+"23c unrelated, many",17,back,3300,15361,none,93.42,,,,,,,,0.7071
+"23c unrelated, many",18,new,3194,10602,none,50.73,,,0,0,,1,,0.5027
+"23c unrelated, many",18,previous,3194,10602,none,59.58,,,0,0,,1,,0.5027
+"23c unrelated, many",18,back,3194,10602,none,87.96,,,,,,,,0.5027
+"23c unrelated, many",19,new,3303,12907,none,44.44,,,0,0,,1,,0.6408
+"23c unrelated, many",19,previous,3303,12907,none,55.45,,,0,0,,1,,0.6408
+"23c unrelated, many",19,back,3303,12907,none,103.79,,,,,,,,0.6408

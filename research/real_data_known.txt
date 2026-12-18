@@ -1,0 +1,32 @@
+20 trials per pair, known pixel scale: correct (wrong) of 20, median ms
+SOFI J-J: 1142 / 1147 stars, 859 true pairs
+SOFI-HAWKI: 1147 / 801 stars, 447 true pairs
+SMC K-K: 2264 / 2470 stars, 1444 true pairs
+FS001-Gaia: 83 / 27 stars, 19 true pairs
+
+scenario            field                SOFI J-J          SOFI-HAWKI             SMC K-K          FS001-Gaia
+full                normal          20 (0)      3       20 (0)      4       20 (0)      3       20 (0)      4
+full                mirrored        20 (0)      3       20 (0)      4       20 (0)      4       20 (0)      5
+crop 1/16           normal          20 (0)     22       20 (0)     63       20 (0)     25                   -
+crop 1/16           mirrored        20 (0)     18       20 (0)     51       20 (0)     19                   -
+crop 1/36           normal          20 (0)     25       19 (0)     78       20 (0)     72                   -
+crop 1/36           mirrored        20 (0)     26       19 (0)     73       20 (0)     70                   -
+15 stars            normal          20 (0)      8       20 (0)     37       19 (0)      8                   -
+15 stars            mirrored        20 (0)      6       20 (0)     32       19 (0)      9                   -
+10 stars            normal          20 (0)     38       19 (0)     98       19 (0)     63                   -
+10 stars            mirrored        20 (0)     37       18 (0)     85       19 (0)     58                   -
+8 stars             normal          20 (0)     37       18 (0)     82       19 (0)     75                   -
+8 stars             mirrored        20 (0)     41       17 (0)     93       18 (0)     83                   -
+overlap 50%         normal          20 (0)      7       20 (0)      7       20 (0)     15                   -
+overlap 50%         mirrored        20 (0)     11       20 (0)      9       20 (0)     14                   -
+overlap 25%         normal          20 (0)     13       17 (0)     23       19 (0)     27                   -
+overlap 25%         mirrored        20 (0)     12       17 (0)     16       20 (0)     18                   -
+overlap 10%         normal           1 (0)     19       18 (0)     21        0 (0)     20                   -
+overlap 10%         mirrored         1 (0)     19       18 (0)     21        0 (0)     18                   -
+Gaia-like           normal          20 (0)      7       20 (0)     10       20 (0)      8                   -
+Gaia-like           mirrored        20 (0)      7       20 (0)     10       20 (0)     11                   -
+Gaia-like 12 stars  normal          19 (0)     30       13 (0)     31       18 (0)     45                   -
+Gaia-like 12 stars  mirrored        18 (0)     31       13 (0)     27       18 (0)     48                   -
+normal: 618 correct, 0 wrong of 680
+mirrored: 615 correct, 0 wrong of 680
+unrelated: 2 false models of 320, median 49, max 665 ms
