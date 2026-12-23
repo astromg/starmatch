@@ -2,8 +2,9 @@
 
 The history of the code, the three engines it went through, and how the current one was written – by the authors
 with Claude (Claude Code, Anthropic's coding assistant). The older engines are not in the package any more; this
-document is what remains of them. To run them, check out the commit before their removal (`starmatch_lib.py` and
-`engine_back.py` are both in the first commit of branch `research/statistics` that contains this file).
+document is what remains of them. To run them, check out commit `3fc4fe8` (version 0.4.0, branch `developement`):
+`git checkout 3fc4fe8`, then `starmatch/starmatch_lib.py`, `starmatch/engine_back.py` and
+`research/compare_engines.py` are there.
 
 What the current engine does and why its settings are what they are: [ALGORITHM.md](ALGORITHM.md),
 [BENCHMARKS.md](BENCHMARKS.md), [MODEL.md](MODEL.md).

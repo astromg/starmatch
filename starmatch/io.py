@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-import re  # claude
+import re
 from io import BytesIO  # claude
 from pathlib import Path
 
@@ -21,10 +21,9 @@ log = logging.getLogger(__name__)
 
 DAOPHOT_FILES_EXTENSIONS = [".coo", ".ap", ".als", ".out", ".nst", ".pk"]
 CATALOG_RADIUS_STEPS = [5, 10, 15, 20, 30, 45, 60, 90, 120]   # arcmin
-# claude: CDS na koncu (awaria od 11.2026), dodany mirror IDIA
-VIZIER_SERVERS = ["vizier.cfa.harvard.edu", "vizier.idia.ac.za", "vizier.cds.unistra.fr"]
+VIZIER_SERVERS = ["vizier.cds.unistra.fr", "vizier.cfa.harvard.edu", "vizier.idia.ac.za"]
 GAIA_SERVER = "https://gea.esac.esa.int/tap-server/tap/sync"  # claude
-REF_CATALOG = {"name": "I/355/gaiadr3", "band": "G", "epoch": 2016.0,
+REF_CATALOG_FORMAT = {"name": "I/355/gaiadr3", "band": "G", "epoch": 2016.0,
                "columns" : {
                    "id" : "Source",
                    "ra" : "RA_ICRS",
@@ -35,10 +34,7 @@ REF_CATALOG = {"name": "I/355/gaiadr3", "band": "G", "epoch": 2016.0,
                     }
                }
 
-
-# --------------------------------------------------------------------------- wcs
-
-
+# ----- WCS -------
 def save_wcs(path, wcs: WCS) -> Path:
     """Save a WCS (``match``/``match_sky`` result ``.wcs``) as a text FITS header; SIP kept (``relax=True``)."""
     path = Path(path)
@@ -47,42 +43,10 @@ def save_wcs(path, wcs: WCS) -> Path:
 
 
 def load_wcs(path) -> WCS:
-    """Read a WCS saved by :func:`save_wcs` (or any text FITS header)."""
+    """Read a WCS saved by :func:`save_wcs` or any text FITS header."""
     return WCS(fits.Header.fromtextfile(path))
 
-
-# mg ok, nie modyfikowac claudem
-def load_reference_file(file,columns = None, daophot_f_ext=DAOPHOT_FILES_EXTENSIONS):
-    file_path = Path(file)
-    extension = file_path.suffix
-    if extension in daophot_f_ext:
-        try:
-            reference = load_daophot_file(file)
-            return reference     # pierwsza zwrotka, daophot
-        except ValueError:
-            pass
-    if columns is None:
-        reference = Table.read(file_path, format="ascii", fill_values=[("--", "0"), ("", "0")])
-        for k in ("x", "y", "mag", "ra", "dec", "pmra", "pmdec"):
-            if k in reference.colnames and hasattr(reference[k], "mask"):
-                reference[k] = reference[k].filled(np.nan)  # uzupelnia nan tam gdzie pusty
-        return reference    # druga zwrotka, plik z normalnymi naglowkami
-
-    else:
-        if {"x", "y", "mag"} <= set(columns) or {"ra", "dec", "mag"} <= set(columns):
-            if all(isinstance(v,(int)) for v in columns.values()):
-                reference = Table.read(file_path, format="ascii", fill_values=[("--", "0"), ("", "0")])
-                for k in columns.keys():
-                    reference.rename_column(reference.colnames[columns[k]], k)
-                for k in ("x", "y", "mag", "ra", "dec", "pmra", "pmdec"):
-                    if k in reference.colnames and hasattr(reference[k], "mask"):
-                        reference[k] = reference[k].filled(np.nan)  # uzupelnia nan tam gdzie pusty
-                return reference    # trzecia zwrotka, sami podajemy numery kolumn
-
-    raise ValueError(f"{file}: cant load file")
-
-
-# mg ok - nie modyfikowac claudem
+# --------- loading filed and reference files ---------
 def load_field_file(file,columns = None, daophot_f_ext=DAOPHOT_FILES_EXTENSIONS):
 
     file_path = Path(file)
@@ -115,9 +79,35 @@ def load_field_file(file,columns = None, daophot_f_ext=DAOPHOT_FILES_EXTENSIONS)
 
 
 
+def load_reference_file(file,columns = None, daophot_f_ext=DAOPHOT_FILES_EXTENSIONS):
+    file_path = Path(file)
+    extension = file_path.suffix
+    if extension in daophot_f_ext:
+        try:
+            reference = load_daophot_file(file)
+            return reference     # pierwsza zwrotka, daophot
+        except ValueError:
+            pass
+    if columns is None:
+        reference = Table.read(file_path, format="ascii", fill_values=[("--", "0"), ("", "0")])
+        for k in ("x", "y", "mag", "ra", "dec", "pmra", "pmdec"):
+            if k in reference.colnames and hasattr(reference[k], "mask"):
+                reference[k] = reference[k].filled(np.nan)  # uzupelnia nan tam gdzie pusty
+        return reference    # druga zwrotka, plik z normalnymi naglowkami
 
+    else:
+        if {"x", "y", "mag"} <= set(columns) or {"ra", "dec", "mag"} <= set(columns):
+            if all(isinstance(v,(int)) for v in columns.values()):
+                reference = Table.read(file_path, format="ascii", fill_values=[("--", "0"), ("", "0")])
+                for k in columns.keys():
+                    reference.rename_column(reference.colnames[columns[k]], k)
+                for k in ("x", "y", "mag", "ra", "dec", "pmra", "pmdec"):
+                    if k in reference.colnames and hasattr(reference[k], "mask"):
+                        reference[k] = reference[k].filled(np.nan)  # uzupelnia nan tam gdzie pusty
+                return reference    # trzecia zwrotka, sami podajemy numery kolumn
 
-# mg ok - nie modyfikowac claudem
+    raise ValueError(f"{file}: cant load file")
+
 def load_daophot_file(file, daophot_f_ext=DAOPHOT_FILES_EXTENSIONS):
     file_path = Path(file)
     extension = file_path.suffix
@@ -164,8 +154,9 @@ def load_daophot_file(file, daophot_f_ext=DAOPHOT_FILES_EXTENSIONS):
         raise ValueError(f"{file}: not recognised as a daophot file ({extension})")
 
 
-# mg ok - nie modyfikowac claudem
-def get_reference(ra,dec,radius, reference_catalog = REF_CATALOG, max_stars = 50000, max_mag = None,
+# ----- online or cache query for reference data --------------
+
+def get_reference(ra,dec,radius, reference_catalog = REF_CATALOG_FORMAT, max_stars = 50000, max_mag = None,
                   servers = VIZIER_SERVERS, timeout=60, cache="~/.cache/starmatch/"):
 
     save_cache = None
@@ -177,7 +168,6 @@ def get_reference(ra,dec,radius, reference_catalog = REF_CATALOG, max_stars = 50
     if cache is not None:
         cache_dir = Path(cache).expanduser() / reference_catalog["name"].replace("/", "_")
         save_cache = True
-        # claude: tylko pliki z nazwa ra..._dec..._r... (inne pliki w katalogu sa pomijane)
         files = [f for f in cache_dir.glob("*.ecsv") if re.fullmatch(r"ra\d+\.\d+_dec[+-]\d+\.\d+_r\d+\.\d+", f.stem)]
         names = [f.stem.split("_") for f in files]
         f_ra = np.array([float(n[0][2:]) for n in names])
@@ -198,7 +188,7 @@ def get_reference(ra,dec,radius, reference_catalog = REF_CATALOG, max_stars = 50
         reference = query_vizier(ra, dec, download_radius, reference_catalog = reference_catalog, max_stars = max_stars,
                                  max_mag = max_mag, servers = servers, timeout=timeout)
     except ConnectionError:
-        if not servers or reference_catalog != REF_CATALOG:
+        if not servers or reference_catalog != REF_CATALOG_FORMAT:
             raise
         log.warning("no VizieR server answered, trying the ESA Gaia archive")
         reference = query_gaia(ra, dec, download_radius, max_stars = max_stars, max_mag = max_mag, timeout=timeout)
@@ -215,8 +205,8 @@ def get_reference(ra,dec,radius, reference_catalog = REF_CATALOG, max_stars = 50
     catalog = reference[sep <= radius]
     return catalog
 
-# mg ok - nie modyfikowac claudem
-def query_vizier(ra,dec,radius, reference_catalog = REF_CATALOG, max_stars = 50000, max_mag = None,
+
+def query_vizier(ra,dec,radius, reference_catalog = REF_CATALOG_FORMAT, max_stars = 50000, max_mag = None,
                  servers = VIZIER_SERVERS, timeout=60):
 
     columns = reference_catalog["columns"]
@@ -226,27 +216,28 @@ def query_vizier(ra,dec,radius, reference_catalog = REF_CATALOG, max_stars = 500
     if max_mag is not None: # bo moze byc max_mag = 0
         q_filters[columns["mag"]] = f"<{max_mag}"
 
-    result = None  # claude: None = zaden serwer nie odpowiedzial
+    result = None  # None = zaden serwer nie odpowiedzial
     for server in servers:
         try:
             vizier = Vizier(columns=q_columns, column_filters=q_filters, row_limit=int(max_stars),
                             vizier_server=server, timeout=timeout)
             result = vizier.query_region(SkyCoord(ra, dec, unit="deg"), radius=radius * u.arcmin,
                                          catalog=reference_catalog["name"], cache=False)
-            if len(result) > 0:  # claude: pusty wynik - probuje nastepny serwer
-                log.info(f"{server}: {len(result[0])} stars")  # claude: skad przyszly dane
+            if len(result) > 0: # mamy result - katalog
+                log.info(f"{server}: {len(result[0])} stars")
                 break
-            log.warning(f"{server}: no stars")  # claude
+            log.warning(f"{server}: no stars")
         except requests.exceptions.RequestException as e:
             log.warning(f"{server}: {e}")
         # claude: serwer zglasza blad bazy; FileNotFoundError = blad astroquery przy cache=False (kasuje brakujacy plik)
         except (RemoteServiceError, FileNotFoundError):
             log.warning(f"{server}: server error (database not available?)")
-    else:
-        if result is None:  # claude
+    else:   # cala iteracja for po serwerach poszla bez breaka (czyli bez pozyskania katalogu)
+        if result is None:
             raise ConnectionError("no VizieR server answered.")
-        # claude: serwer odpowiedzial, ale pusto (np. bardzo maly promien)
-        raise ValueError(f"no stars from {reference_catalog['name']} at ({ra}, {dec}), r={radius}'")
+        else:
+            # serwer odpowiedzial, ale pusto (np. bardzo maly promien)
+            raise ValueError(f"no stars from {reference_catalog['name']} at ({ra}, {dec}), r={radius}'")
 
     # czytanie katalogu
     catalog = result[0]
@@ -286,13 +277,12 @@ def query_gaia(ra, dec, radius, max_stars=50000, max_mag=None, timeout=60):
             catalog[k] = catalog[k].filled(np.nan)
 
     log.info(f"ESA Gaia archive: {len(catalog)} stars")
-    catalog.meta = {"epoch": REF_CATALOG["epoch"]}
+    catalog.meta = {"epoch": REF_CATALOG_FORMAT["epoch"]}
     if len(catalog) >= max_stars:
-        log.warning(f"limit of {max_stars} stars reached: catalogue not complete.")
+        log.warning(f"limit of {max_stars} stars reached: catalogue may be not complete.")
     return catalog
 
 
-# mg ok - nie modyfikowac claudem
 def ra2deg(ra) -> float:
     ra_init = ra
     try:
@@ -303,7 +293,6 @@ def ra2deg(ra) -> float:
         raise ValueError(f"{ra_init} is not a valid ra")
     return ra
 
-# mg ok - nie modyfikowac claudem
 def dec2deg(dec) -> float:
     dec_init = dec
     try:
